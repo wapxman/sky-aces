@@ -1,0 +1,266 @@
+{
+"shoot_a": [
+"shoot_a_0.ogg",
+"shoot_a_1.ogg"
+],
+"shoot_b": [
+"shoot_b_0.ogg",
+"shoot_b_1.ogg"
+],
+"rocket": [
+"rocket_0.ogg",
+"rocket_1.ogg"
+],
+"beam": [
+"beam_0.ogg",
+"beam_1.ogg"
+],
+"hit": [
+"hit_0.ogg",
+"hit_1.ogg",
+"hit_2.ogg",
+"hit_3.ogg",
+"hit_4.ogg"
+],
+"hit_boss": [
+"hit_boss_0.ogg",
+"hit_boss_1.ogg",
+"hit_boss_2.ogg",
+"hit_boss_3.ogg",
+"hit_boss_4.ogg"
+],
+"clank": [
+"clank_0.ogg",
+"clank_1.ogg",
+"clank_2.ogg"
+],
+"boom_small": [
+"boom_small_0.ogg",
+"boom_small_1.ogg",
+"boom_small_2.ogg"
+],
+"boom_big": [
+"boom_big_0.ogg",
+"boom_big_1.ogg"
+],
+"pop": [
+"pop_0.ogg",
+"pop_1.ogg"
+],
+"bdysh": [
+"bdysh_0.ogg",
+"bdysh_1.ogg"
+],
+"boing": [
+"boing_0.ogg",
+"boing_1.ogg",
+"boing_2.ogg",
+"boing_3.ogg"
+],
+"fall": [
+"fall_0.ogg",
+"fall_1.ogg"
+],
+"bonk": [
+"bonk_0.ogg"
+],
+"whistle": [
+"whistle_0.ogg"
+],
+"poof": [
+"poof_0.ogg",
+"poof_1.ogg",
+"poof_2.ogg"
+],
+"coin": [
+"coin_0.ogg",
+"coin_1.ogg"
+],
+"powerup": [
+"powerup_0.ogg",
+"powerup_1.ogg"
+],
+"shield_break": [
+"shield_break_0.ogg"
+],
+"super": [
+"super_0.ogg"
+],
+"alarm": [
+"alarm_0.ogg"
+],
+"honk": [
+"honk_0.ogg",
+"honk_1.ogg"
+],
+"caw": [
+"caw_0.ogg"
+],
+"dive": [
+"dive_0.ogg"
+],
+"drip": [
+"drip_0.ogg",
+"drip_1.ogg",
+"drip_2.ogg"
+],
+"buzz": [
+"buzz_0.ogg"
+],
+"cannon": [
+"cannon_0.ogg",
+"cannon_1.ogg"
+],
+"throw": [
+"throw_0.ogg",
+"throw_1.ogg"
+],
+"notes": [
+"notes_0.ogg",
+"notes_1.ogg",
+"notes_2.ogg"
+],
+"whoosh": [
+"whoosh_0.ogg"
+],
+"chirp": [
+"chirp_0.ogg"
+],
+"squeak": [
+"squeak_0.ogg"
+],
+"bubble": [
+"bubble_0.ogg"
+],
+"chain": [
+"chain_0.ogg",
+"chain_1.ogg"
+],
+"splash": [
+"splash_0.ogg"
+],
+"inhale": [
+"inhale_0.ogg"
+],
+"thunder_warn": [
+"thunder_warn_0.ogg"
+],
+"thunder": [
+"thunder_0.ogg"
+],
+"hail": [
+"hail_0.ogg",
+"hail_1.ogg",
+"hail_2.ogg"
+],
+"wind": [
+"wind_0.ogg"
+],
+"rain": [
+"rain_0.ogg"
+],
+"sun": [
+"sun_0.ogg"
+],
+"win_jingle": [
+"win_jingle_0.ogg"
+],
+"lose": [
+"lose_0.ogg"
+],
+"click": [
+"click_0.ogg",
+"click_1.ogg"
+],
+"star": [
+"star_0.ogg"
+],
+"page": [
+"page_0.ogg",
+"page_1.ogg"
+],
+"select": [
+"select_0.ogg"
+],
+"voice_hurt_tosha": [
+"voice_hurt_tosha_0.ogg",
+"voice_hurt_tosha_1.ogg"
+],
+"voice_super_tosha": [
+"voice_super_tosha_0.ogg"
+],
+"voice_power_tosha": [
+"voice_power_tosha_0.ogg"
+],
+"voice_win_tosha": [
+"voice_win_tosha_0.ogg"
+],
+"voice_hurt_murka": [
+"voice_hurt_murka_0.ogg",
+"voice_hurt_murka_1.ogg"
+],
+"voice_super_murka": [
+"voice_super_murka_0.ogg"
+],
+"voice_power_murka": [
+"voice_power_murka_0.ogg"
+],
+"voice_win_murka": [
+"voice_win_murka_0.ogg"
+],
+"voice_hurt_kvak": [
+"voice_hurt_kvak_0.ogg",
+"voice_hurt_kvak_1.ogg"
+],
+"voice_super_kvak": [
+"voice_super_kvak_0.ogg"
+],
+"voice_power_kvak": [
+"voice_power_kvak_0.ogg"
+],
+"voice_win_kvak": [
+"voice_win_kvak_0.ogg"
+],
+"voice_baron1": [
+"voice_baron1_0.ogg"
+],
+"voice_baron2": [
+"voice_baron2_0.ogg"
+],
+"voice_baron3": [
+"voice_baron3_0.ogg"
+],
+"voice_goose": [
+"voice_goose_0.ogg"
+],
+"voice_sun": [
+"voice_sun_0.ogg"
+],
+"engine_a": [
+"engine_a.ogg"
+],
+"engine_b": [
+"engine_b.ogg"
+],
+"engine_c": [
+"engine_c.ogg"
+],
+"mus_menu": [
+"mus_menu.ogg"
+],
+"mus_level": [
+"mus_level.ogg"
+],
+"mus_level2": [
+"mus_level2.ogg"
+],
+"mus_level3": [
+"mus_level3.ogg"
+],
+"mus_boss": [
+"mus_boss.ogg"
+],
+"mus_win": [
+"mus_win.ogg"
+]
+}
