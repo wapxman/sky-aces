@@ -81,7 +81,11 @@ function drawMap() {
     const ic = 'mapi_' + ('00' + n).slice(-3);
     if (has(ic)) spr(ic, 0, p.x, y, 170 * pulse, { alpha: open ? 1 : 0.55 });
     else spr('ui_parts', 2, p.x, y, 120 * pulse, { alpha: open ? 1 : 0.6 });
-    if (open) text('' + n, p.x, y - 2, n > 99 ? 40 : 50, '#fff3d6', { font: 'n' });
+    if (has(ic)) {
+      spr('ui_parts', 2, p.x + 62, y + 58, 58);
+      text('' + n, p.x + 62, y + 56, n > 99 ? 22 : 28, '#fff3d6', { font: 'n' });
+      if (!open) spr('ui_parts', 8, p.x, y, 56);
+    } else if (open) text('' + n, p.x, y - 2, n > 99 ? 40 : 50, '#fff3d6', { font: 'n' });
     else spr('ui_parts', 8, p.x, y, 60);
     const side = p.x > W / 2 ? -1 : 1;
     const lx = clamp(p.x + side * 150, 150, W - 150);

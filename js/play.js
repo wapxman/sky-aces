@@ -155,7 +155,11 @@ function newGame(num, opts) {
   const cfg1 = { pilot: o.pilot || SAVE.pilot, plane: o.plane || SAVE.plane, attack: o.attack || SAVE.attack, supers: o.supers || SAVE.supers };
   G.players.push(makePlayer(0, cfg1));
   if (coop) {
-    const p2 = makePlayer(1, SAVE.p2);
+    const c2 = Object.assign({}, SAVE.p2);
+    if (QS.get('p2pilot')) c2.pilot = QS.get('p2pilot');
+    if (QS.get('p2plane')) c2.plane = QS.get('p2plane');
+    if (!c2.supers.some(x => x)) c2.supers = defaultSupers();
+    const p2 = makePlayer(1, c2);
     p2.ctrl = coop === 1 ? 'bot' : 'touch';
     G.players.push(p2);
     G.players[0].x = W * 0.35; G.players[1].x = W * 0.65;
