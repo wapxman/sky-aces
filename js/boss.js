@@ -516,7 +516,9 @@ Object.assign(ATK, {
     if (every(a, [0.2])) {
       b.pose = true; bossVoice(b, 'hit');
       const pool = Object.keys(G.edefs).filter(k => G.edefs[k].own); const t = pool.length ? pick(pool) : pick(['cloudlet', 'bee', 'crow']);
-      a.spawn = [0.3, 0.6, 0.9, 1.2]; a.type = t;
+      // 05.12 баланс: не копить толпу — подмога только если на экране мало врагов
+      const live = G.enemies.filter(e => !e.dead).length;
+      a.spawn = live >= 5 ? [] : (b.anger ? [0.3, 0.6, 0.9] : [0.3, 0.7]); a.type = t;
     }
     if (a.spawn) while (a.spawn.length && a.t >= a.spawn[0]) { a.spawn.shift(); const x = rnd(110, W - 110); const d = G.edefs[a.type]; const beh = d && d.arche === 'dive' || a.type === 'crow' ? 'dive' : 'form'; spawnEnemy(a.type, x, -70, beh, { ax: x, ay: rnd(150, 300), wave: -1 }); }
     if (a.t > 0.6) b.pose = false;
@@ -548,7 +550,7 @@ Object.assign(ATK, {
   shotgun(b, a) {
     const k = every(a, [0.4, 1.0, b.anger ? 1.5 : 99]);
     b.pose = a.t < 1.6;
-    if (k) { const p = tgt(b.x, b.y), an = Math.atan2(p.y - b.y, p.x - b.x); for (let i = 0; i < 9; i++) { const d = rnd(-0.45, 0.45), s = rnd(220, 330); ebullet(bk('small'), b.x, b.y + 40, Math.cos(an + d) * bsp(s), Math.sin(an + d) * bsp(s)); } sfx('cannon', { vol: 0.8 }); G.shake = Math.max(G.shake, 4); }
+    if (k) { const p = tgt(b.x, b.y), an = Math.atan2(p.y - b.y, p.x - b.x); for (let i = 0, n = b.anger ? 8 : 6; i < n; i++) { const d = rnd(-0.45, 0.45), s = rnd(220, 330); ebullet(bk('small'), b.x, b.y + 40, Math.cos(an + d) * bsp(s), Math.sin(an + d) * bsp(s)); } sfx('cannon', { vol: 0.8 }); G.shake = Math.max(G.shake, 4); }
     return a.t > 1.8;
   },
   meteor(b, a) {
@@ -569,7 +571,8 @@ Object.assign(ATK, {
   },
   sweep(b, a, dt) {
     b.pose = 1; a.acc = (a.acc || 0) + dt;
-    while (a.acc > 0.07) { a.acc -= 0.07; const u = clamp(a.t / 1.8, 0, 1), dir = (a.dir = a.dir || (Math.random() < 0.5 ? 1 : -1)); const an = Math.PI / 2 + dir * (u * 2 - 1) * 1.1; ebullet(bk('med'), b.x, b.y + 40, Math.cos(an) * bsp(260), Math.sin(an) * bsp(260)); }
+    if (a.gap === undefined) a.gap = rnd(0.25, 0.75); // 05.12 баланс: в веере есть «окно», реже пули
+    while (a.acc > 0.1) { a.acc -= 0.1; const u = clamp(a.t / 1.8, 0, 1), dir = (a.dir = a.dir || (Math.random() < 0.5 ? 1 : -1)); if (Math.abs(u - a.gap) < 0.11) continue; const an = Math.PI / 2 + dir * (u * 2 - 1) * 1.1; ebullet(bk('med'), b.x, b.y + 40, Math.cos(an) * bsp(260), Math.sin(an) * bsp(260)); }
     if (every(a, [0.05])) sfx('whoosh', { vol: 0.5 });
     return a.t > 1.9;
   },
