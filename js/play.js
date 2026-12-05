@@ -184,10 +184,13 @@ function scaleWaves(waves, dens) {
 }
 
 // ---------- фон ----------
+// объекты-брак, которые не показываем (похожи на чужих персонажей и т. п.)
+const BAD_OBJ = { w005_obj: [2] };
 function spawnObj(y) {
-  const n = nFrames(G.lv.obj);
+  const n = nFrames(G.lv.obj), bad = BAD_OBJ[G.lv.obj] || [];
   let f = rndi(0, n - 1);
   if (G.lastObj === f) f = (f + 1) % n;
+  for (let k = 0; k < n && bad.includes(f); k++) f = (f + 1) % n;
   G.lastObj = f;
   const side = Math.random() < 0.5 ? -1 : 1;
   G.objs.push({ f, x: W / 2 + side * rnd(160, 330), y: y === undefined ? -220 : y, size: rnd(170, 240), sp: rnd(0.9, 1.1), flip: Math.random() < 0.4 });
