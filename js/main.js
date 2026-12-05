@@ -437,7 +437,9 @@ function frame(now) {
     if (SCENES[SCENE.name]) SCENES[SCENE.name][0]();
     else if (SCENE.name === 'results') { if (G) updateFx(G.fx, 0); drawResults(); }
     else if (SCENE.name === 'play' && G) {
-      for (let i = 0; i < ts; i++) updateGame(dt);
+      // медленный кадр (<30 к/с) догоняем несколькими шагами, а не замедляем игру
+      const sub = Math.min(4, Math.ceil(dt * 30 - 1e-6) || 1);
+      for (let i = 0; i < ts; i++) for (let j = 0; j < sub; j++) updateGame(dt / sub);
       if (SCENE.name === 'play' && G) { drawGame(); if (G.paused) drawPause(); }
     }
     if (SCENE.name !== 'play') drawMsg(dt);

@@ -216,7 +216,12 @@ function drawBg() {
   if (img) {
     const th = W * img.height / img.width;
     let off = (G.scroll * 0.45) % th;
-    for (let y = off - th; y < H; y += th) ctx.drawImage(img, 0, Math.floor(y), W, Math.ceil(th) + 1);
+    // фон печётся один раз в размер экрана — иначе телефон каждый кадр масштабирует 1024×1536 (60 % времени кадра)
+    const hh = Math.ceil(th) + 1;
+    const key = 'bg:' + G.lv.bg;
+    if (G.bgKey !== key) { for (const k of [...BAKE.keys()]) if (k.startsWith('bg:') && k !== key) BAKE.delete(k); G.bgKey = key; }
+    const c = baked(key, W, hh, g => { g.drawImage(img, 0, 0, W, hh); return true; });
+    for (let y = off - th; y < H; y += th) blit(c, 0, Math.floor(y), W, hh);
   } else { ctx.fillStyle = '#7ec8e3'; ctx.fillRect(0, 0, W, H); }
   for (const o of G.objs) spr(G.lv.obj, o.f, o.x, o.y, o.size, { flip: o.flip });
   if (G.lv.tint) { ctx.fillStyle = G.lv.tint; ctx.fillRect(0, 0, W, H); }
