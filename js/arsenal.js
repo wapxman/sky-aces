@@ -572,7 +572,11 @@ function updateSupers(dt) {
   G.sups = G.sups.filter(a => !a.done);
   if (G.sups.some(a => a.eff === 'slowmo' || a.eff === 'timestop')) { for (const a of G.sups) if (a.eff === 'slowmo' || a.eff === 'timestop') SUPER[a.eff].update(a, dt); }
 }
-function drawSupers() { for (const a of G.sups) if (SUPER[a.eff].draw) SUPER[a.eff].draw(a); }
+function drawSupers() {
+  // одинаковые заливки экрана (остановка времени) рисуем один раз, а не по разу на каждый супер
+  let ts = false;
+  for (const a of G.sups) { if (a.eff === 'timestop') { if (ts) continue; ts = true; } if (SUPER[a.eff].draw) SUPER[a.eff].draw(a); }
+}
 function chargeSupers(p, dmg) {
   if (!p) return;
   // быстрее копится: у сильных суперов (S.chg) и у лучших самолётов (Pl.chg)

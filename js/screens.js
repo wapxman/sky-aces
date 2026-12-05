@@ -179,7 +179,8 @@ function drawTourInfo(num) {
   text(T.name, W / 2, y - 340, 50, '#e2432a');
   text(T.sub || Wd.name, W / 2, y - 290, 26, '#5a3a1a', { stroke: 0 });
   text('Босс: ' + T.boss.name, W / 2, y - 240, 32, '#c2410c', { stroke: 0 });
-  wrapText(T.boss.char || '', W / 2, y - 200, 22, 560, '#7a5a3a', 28, { stroke: 0 });
+  const nl = wrapText(T.boss.char || '', W / 2, y - 200, 22, 560, '#7a5a3a', 28, { stroke: 0 });
+  if (T.boss.r) wrapText(T.boss.r.about, W / 2, y - 200 + nl * 28 + 2, 20, 580, '#9a4a1a', 24, { stroke: 0, font: 'n' });
   // снаряжение
   const P = planeDef(SAVE.plane), A = attackDef(SAVE.attack);
   spr(P.fly, Math.floor(SCENE.t * 14) % 4, W / 2 - 200, y - 60, 150);
@@ -369,12 +370,12 @@ function itemRow(c, x, y, w, h, own, cur) {
   text('Ур. ' + lv, tx, y - h / 2 + 62, 19, '#7a3a1a', { stroke: 0, align: 'left', font: 'n' });
   for (let s = 0; s < 5; s++) spr('ui_parts', s < Math.ceil(lv / 2) ? 6 : 7, tx + 78 + s * 22, y - h / 2 + 62, 20);
   if (it.rating) {
-    text('Сила ' + it.rating, x + w / 2 - 22, y - h / 2 + 30, 23, '#c2410c', { stroke: 0, align: 'right', font: 'n' });
+    text('Сила ' + it.rating, x + w / 2 - 50, y - h / 2 + 32, 23, '#c2410c', { stroke: 0, align: 'right', font: 'n' });
     if (cur && cur.rating && cur.id !== it.id) {
       const dlt = it.rating / cur.rating - 1;
-      if (Math.abs(dlt) >= 0.03) text((dlt > 0 ? '▲ +' : '▼ ') + Math.round(dlt * 100) + '%', x + w / 2 - 22, y - h / 2 + 60, 20, dlt > 0 ? '#1f9d3a' : '#d12a1a', { stroke: 0, align: 'right', font: 'n' });
-      else text('= как ваше', x + w / 2 - 22, y - h / 2 + 60, 18, '#7a5a3a', { stroke: 0, align: 'right', font: 'n' });
-    } else if (cur && cur.id === it.id) text('✓ стоит', x + w / 2 - 22, y - h / 2 + 60, 20, '#1f9d3a', { stroke: 0, align: 'right', font: 'n' });
+      if (Math.abs(dlt) >= 0.03) text((dlt > 0 ? '▲ +' : '▼ ') + Math.round(dlt * 100) + '%', x + w / 2 - 50, y - h / 2 + 62, 20, dlt > 0 ? '#1f9d3a' : '#d12a1a', { stroke: 0, align: 'right', font: 'n' });
+      else text('= как ваше', x + w / 2 - 50, y - h / 2 + 62, 18, '#7a5a3a', { stroke: 0, align: 'right', font: 'n' });
+    } else if (cur && cur.id === it.id) text('✓ стоит', x + w / 2 - 50, y - h / 2 + 62, 20, '#1f9d3a', { stroke: 0, align: 'right', font: 'n' });
   }
   const bw = w - 180, by = y - h / 2 + 90;
   if (c.kind === 'attacks') {
@@ -475,13 +476,14 @@ function drawShop() {
       spr(fr.k, fr.i, W / 2 - 120, cy - 10 + Math.sin(t * 2.4) * 8, 300, { flip: bank > 0 && fr.k === c.it.moves });
       if (lux >= 35) for (let i = 0; i < (lux >= 1000 ? 5 : 3); i++) spr('fx_small', Math.floor(t * 12 + i) % 4, W / 2 - 120 + Math.cos(t * 1.5 + i * 2) * 150, cy - 10 + Math.sin(t * 2 + i * 1.3) * 110, 40, { rot: t * 4 });
       text(c.it.name, W / 2 + 160, cy - 140, 36, lux >= 1000 ? '#ff7ab8' : lux >= 35 ? '#ffd34d' : '#9fe3ff');
-      text(classRu(c.it.cls) + ' · ' + planeLives(c.it) + ' ♥', W / 2 + 160, cy - 95, 26, '#3b2210', { stroke: 0, font: 'n' });
+      text(classRu(c.it.cls) + ' · ' + planeLives(c.it) + ' ♥' + (c.it.rating ? ' · Сила ' + c.it.rating : ''), W / 2 + 145, cy - 95, 21, '#3b2210', { stroke: 0, font: 'n' });
       wrapText(c.it.about || '', W / 2 + 160, cy - 50, 21, 300, '#5a3a1a', 25, { stroke: 0 });
       if (own) text('Ваш! ✓', W / 2 + 160, cy + 140, 36, '#2a8a3a', { stroke: 0 });
       else { button('buy:' + c.kind + ':' + c.it.id, W / 2 + 160, cy + 140, 260, 86, 'Купить ' + lux + ' $', { size: 32 }); }
     } else {
       drawItemIcon(c.kind, c.it, 100, cy, 110);
       text(c.it.name, 200, cy - 45, 28, '#c2410c', { stroke: 0, align: 'left' });
+      if (c.it.rating) text('Ур. ' + (c.it.lvl || 1) + ' · Сила ' + c.it.rating, W - 40, cy - 45, 20, '#7a3a1a', { stroke: 0, align: 'right', font: 'n' });
       wrapText(itemAboutShort(c.kind, c.it), 200 + 175, cy - 5, 20, 350, '#5a3a1a', 24, { stroke: 0 });
       if (own) text('✓', W - 80, cy, 44, '#2a8a3a', { stroke: 0 });
       else button('buy:' + c.kind + ':' + c.it.id, W - 100, cy + 40, 150, 64, lux + ' $', { size: 28 });

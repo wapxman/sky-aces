@@ -16,6 +16,7 @@
    "armor": 0.0,
    "shield": 0,
    "chg": 1.0,
+   "lvl": 1,
    "rating": 100
   },
   {
@@ -34,6 +35,7 @@
    "armor": 0.0,
    "shield": 0,
    "chg": 1.05,
+   "lvl": 1,
    "rating": 95
   },
   {
@@ -52,6 +54,7 @@
    "armor": 0.03,
    "shield": 0,
    "chg": 1.0,
+   "lvl": 1,
    "rating": 107
   },
   {
@@ -70,6 +73,7 @@
    "armor": 0.1,
    "shield": 4,
    "chg": 1.2,
+   "lvl": 3,
    "rating": 108
   },
   {
@@ -88,6 +92,7 @@
    "armor": 0.1,
    "shield": 3,
    "chg": 1.15,
+   "lvl": 4,
    "rating": 121
   },
   {
@@ -106,6 +111,7 @@
    "armor": 0.18,
    "shield": 5,
    "chg": 1.3,
+   "lvl": 5,
    "rating": 123
   },
   {
@@ -124,6 +130,7 @@
    "armor": 0.18,
    "shield": 5,
    "chg": 1.35,
+   "lvl": 6,
    "rating": 126
   },
   {
@@ -142,6 +149,7 @@
    "armor": 0.2,
    "shield": 6,
    "chg": 1.3,
+   "lvl": 6,
    "rating": 134
   },
   {
@@ -160,6 +168,7 @@
    "armor": 0.22,
    "shield": 6,
    "chg": 1.4,
+   "lvl": 9,
    "rating": 148
   },
   {
@@ -178,6 +187,7 @@
    "armor": 0.22,
    "shield": 7,
    "chg": 1.45,
+   "lvl": 9,
    "rating": 151
   },
   {
@@ -196,6 +206,7 @@
    "armor": 0.3,
    "shield": 8,
    "chg": 1.6,
+   "lvl": 10,
    "rating": 169
   }
  ],
@@ -4692,7 +4703,7 @@
       "title": "Повелитель тучек",
       "char": "Самая большая и обидчивая туча: дуется на всех, кто улыбается.",
       "draw": "a huge grumpy grey storm cloud king with a tiny golden crown, puffy cheeks, white gloved rubber hose arms, raindrops dripping, floating downward and facing the viewer, 1930s cartoon villain",
-      "hp": 1100,
+      "hp": 700,
       "phases": 1,
       "atks": [
        "rain",
@@ -4887,7 +4898,7 @@
       "title": "Морской ворчун",
       "char": "Ворчливый морж: считает всё море своей личной ванной.",
       "draw": "a huge grumpy walrus sea admiral with long white tusks and a captain hat, flying in a bathtub-shaped airship with a propeller, holding a rubber duck, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 1110,
+      "hp": 710,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -4951,7 +4962,7 @@
       "title": "Желейная леди",
       "char": "Прозрачная медуза в шляпке: обожает всех щекотать щупальцами.",
       "draw": "a giant pink jellyfish lady with a flowery sun hat and a pearl necklace, floating down with wiggly tentacles in white gloves, pie-cut eyes, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1110,
+      "hp": 720,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -5022,7 +5033,7 @@
       "title": "Гроза причалов",
       "char": "Восьмирукий хитрец: каждой рукой ворует по фонарику.",
       "draw": "a gigantic purple octopus wearing a pirate bandana, eight rubber hose arms in white gloves holding stolen lanterns and little cannons, big pie-cut eyes, flying downward, facing the viewer, 1930s cartoon",
-      "hp": 1120,
+      "hp": 720,
       "phases": 1,
       "atks": [
        "cannons",
@@ -5168,7 +5179,7 @@
       "title": "Луговой хулиган",
       "char": "Рогатый обжора: жуёт цветы и бодает облака.",
       "draw": "a big white billy goat with curly horns and a chewed daisy in his mouth, flying a wooden hay wagon with a propeller, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1120,
+      "hp": 730,
       "phases": 1,
       "atks": [
        "charge",
@@ -5232,7 +5243,7 @@
       "title": "Капризная танцовщица",
       "char": "Огромная бабочка: танцует вальс и требует аплодисментов.",
       "draw": "a giant butterfly lady with white and yellow polka dot wings, a frilly tutu, long eyelashes and white gloves, twirling downward toward the viewer, 1930s rubber hose cartoon",
-      "hp": 1130,
+      "hp": 730,
       "phases": 1,
       "atks": [
        "ring",
@@ -5303,7 +5314,7 @@
       "title": "Огородный страж",
       "char": "Соломенное чучело: страшно обижено, что его никто не боится.",
       "draw": "a towering straw scarecrow with a patched hat and button eyes, flying on a giant spinning pitchfork propeller, black crows sitting on his arms, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1130,
+      "hp": 730,
       "phases": 1,
       "atks": [
        "crows",
@@ -5449,7 +5460,7 @@
       "title": "Садовый воришка",
       "char": "Ёж-воришка: катает яблоки на иголках и хихикает.",
       "draw": "a round hedgehog with apples stuck on his spines, wearing goggles, flying a wooden barrel airplane with a propeller, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1140,
+      "hp": 740,
       "phases": 1,
       "atks": [
        "balls",
@@ -5513,7 +5524,7 @@
       "title": "Кислый учёный",
       "char": "Зелёное яблоко-профессор: учит всех морщиться.",
       "draw": "a giant sour green apple with a monocle, a bushy mustache and a tiny graduation cap, a wrinkled sour face, flying on a leaf propeller, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1150,
+      "hp": 750,
       "phases": 1,
       "atks": [
        "snipe",
@@ -5584,7 +5595,7 @@
       "title": "Хозяин пресса",
       "char": "Огромная бочка-давилка: всё, что видит, хочет выжать в сок.",
       "draw": "a giant wooden barrel press machine with an angry face, iron hoops and a big screw press on top, two rubber hose arms in white gloves, propellers on the sides, facing the viewer, 1930s cartoon",
-      "hp": 1160,
+      "hp": 750,
       "phases": 1,
       "atks": [
        "cannons",
@@ -5738,7 +5749,7 @@
       "title": "Бессонный ворчун",
       "char": "Медведь, которого разбудили зимой, и он этим очень недоволен.",
       "draw": "a huge sleepy brown bear in striped pajamas and a nightcap, flying a wooden bed with propellers, holding a pillow in white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1160,
+      "hp": 760,
       "phases": 1,
       "atks": [
        "balls",
@@ -5802,7 +5813,7 @@
       "title": "Хозяйка вьюги",
       "char": "Снежная дама: взбивает перины так, что весь лес в пуху.",
       "draw": "a tall snow lady with a fluffy white fur coat and an icy tiara, beating a giant feather pillow, snow swirling around, white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1170,
+      "hp": 760,
       "phases": 1,
       "atks": [
        "feathers",
@@ -5873,7 +5884,7 @@
       "title": "Лесной генерал",
       "char": "Важный лось в мундире: командует ёлками и сугробами.",
       "draw": "a giant moose general in a blue military coat with gold buttons, huge antlers hung with icicles, riding a flying sleigh with propellers, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1180,
+      "hp": 770,
       "phases": 1,
       "atks": [
        "charge",
@@ -6027,7 +6038,7 @@
       "title": "Караванный грубиян",
       "char": "Двугорбый ворчун: на всех плюётся и всем недоволен.",
       "draw": "a giant grumpy two-humped camel with droopy eyelids and a striped saddle blanket, propellers spinning on both humps, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1190,
+      "hp": 770,
       "phases": 1,
       "atks": [
        "shotgun",
@@ -6091,7 +6102,7 @@
       "title": "Песчаная обманщица",
       "char": "Дрожащая песчаная дама: показывает то, чего нет.",
       "draw": "a wavy shimmering lady made of golden sand dust with a long veil, three blurry copies of herself around her, white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1200,
+      "hp": 780,
       "phases": 1,
       "atks": [
        "summon",
@@ -6162,7 +6173,7 @@
       "title": "Пустынный атаман",
       "char": "Скорпион-задира: щёлкает клешнями и рисует хвостом на песке.",
       "draw": "a giant orange scorpion with a pirate mustache and big snapping claws in white gloves, a curled stinger tail, flying on dragonfly wings, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1210,
+      "hp": 780,
       "phases": 1,
       "atks": [
        "snipe",
@@ -6316,7 +6327,7 @@
       "title": "Банановая проказница",
       "char": "Хулиганка-обезьянка: обожает подкладывать кожуру.",
       "draw": "a giant cheeky monkey girl with a flower behind her ear, juggling bananas with white gloves, hanging from a flying vine helicopter, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1220,
+      "hp": 790,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -6380,7 +6391,7 @@
       "title": "Липучий обнимака",
       "char": "Удав, который любит всех обнимать — очень крепко.",
       "draw": "a huge long green boa snake with a sleepy smile and a polka dot bow tie, coiling in loops through the sky, white gloved hands, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1230,
+      "hp": 790,
       "phases": 1,
       "atks": [
        "spiral",
@@ -6451,7 +6462,7 @@
       "title": "Речной громила",
       "char": "Огромный крокодил с моторчиком: хватает всё, что блестит.",
       "draw": "a giant green crocodile wearing a safari helmet, riding a flying river steamboat with a red paddle wheel, huge toothy grin, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1240,
+      "hp": 800,
       "phases": 1,
       "atks": [
        "charge",
@@ -6606,7 +6617,7 @@
       "title": "Снежная торопыга",
       "char": "Огромный снежный ком в платочке: катится и не может остановиться.",
       "draw": "a huge rolling snowball lady with a knitted headscarf, rosy cheeks and pie-cut eyes, tumbling down through the sky with snow spraying, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1250,
+      "hp": 810,
       "phases": 1,
       "atks": [
        "bounce",
@@ -6670,7 +6681,7 @@
       "title": "Пилот-долбила",
       "char": "Дятел-хулиган: долбит всё подряд, даже облака.",
       "draw": "a large red-crested woodpecker in an aviator helmet, flying a little plane with a drill-shaped nose, beak tapping, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1260,
+      "hp": 810,
       "phases": 1,
       "atks": [
        "snipe",
@@ -6741,7 +6752,7 @@
       "title": "Снежный дядюшка",
       "char": "Лохматый снежный великан: стесняется, поэтому кидается снежками.",
       "draw": "a giant shaggy white yeti with big blue eyes and a tiny red scarf, holding a huge snowball in white gloves, flying on an ice block with propellers, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1270,
+      "hp": 820,
       "phases": 1,
       "atks": [
        "hail",
@@ -6895,7 +6906,7 @@
       "title": "Клювастый гондольер",
       "char": "Пеликан в полосатой рубашке: прячет в клюв всё подряд.",
       "draw": "a big white pelican gondolier in a striped shirt and straw hat, huge pouch beak full of stolen things, flying a gondola with propellers, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1280,
+      "hp": 820,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -6959,7 +6970,7 @@
       "title": "Маскарадный хитрец",
       "char": "Ожившая карнавальная маска: строит рожи и всех обманывает.",
       "draw": "a giant floating golden carnival mask with colorful feathers and a wide sly grin, two rubber hose arms in white gloves holding smaller masks, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1290,
+      "hp": 830,
       "phases": 1,
       "atks": [
        "summon",
@@ -7030,7 +7041,7 @@
       "title": "Канальный тиран",
       "char": "Огромный сом: шевельнёт усами — и вода выходит из берегов.",
       "draw": "a gigantic catfish with very long whiskers and a monocle, flying inside a round brass diving bell airship with portholes, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1300,
+      "hp": 840,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -7184,7 +7195,7 @@
       "title": "Пыльный дядюшка",
       "char": "Мельник весь в муке: чихает так, что мельницы крутятся.",
       "draw": "a giant plump miller made of flour sacks with a dusty mustache and a flat cap, flying on a windmill sail propeller, flour clouds puffing around, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1310,
+      "hp": 840,
       "phases": 1,
       "atks": [
        "hail",
@@ -7248,7 +7259,7 @@
       "title": "Сырная модница",
       "char": "Крыса-модница в шляпке из сыра: ворует сыр целыми головками.",
       "draw": "a large elegant rat lady with a hat made of a cheese wedge, a pearl necklace and a long tail, flying a cheese wheel airplane, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1330,
+      "hp": 850,
       "phases": 1,
       "atks": [
        "bounce",
@@ -7319,7 +7330,7 @@
       "title": "Мельничный граф",
       "char": "Ожившая мельница в треуголке: машет лопастями и устраивает ураганы.",
       "draw": "a giant living windmill with a stern face and a tricorn hat on its roof, four huge spinning sails as arms with white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1340,
+      "hp": 850,
       "phases": 1,
       "atks": [
        "tornado",
@@ -7473,7 +7484,7 @@
       "title": "Бамбуковый обжора",
       "char": "Пухлая панда: съела полрощи и требует добавки.",
       "draw": "a giant chubby panda with a bamboo stalk in his mouth and a round belly, flying on a bamboo raft with a propeller, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1350,
+      "hp": 860,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -7544,7 +7555,7 @@
       "title": "Прудовая барыня",
       "char": "Важная золотая рыба-барыня: исполняет только свои желания.",
       "draw": "a giant golden koi fish lady with flowing fins like a silk dress and a tiny jeweled hairpin, floating in a flying bubble of water, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1360,
+      "hp": 870,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -7615,7 +7626,7 @@
       "title": "Простуженный дракон",
       "char": "Длинный дракон с насморком: чихает огоньками и молниями.",
       "draw": "a long green and gold dragon with curly whiskers, a red runny nose and a knitted scarf, coiling through the clouds, white gloved claws, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1380,
+      "hp": 870,
       "phases": 1,
       "atks": [
        "spiral",
@@ -7769,7 +7780,7 @@
       "title": "Базарный упрямец",
       "char": "Ослик-упрямец: не сдвинется с места, пока не дадут морковку.",
       "draw": "a giant stubborn gray donkey with long ears and a striped saddlebag full of melons, flying a wooden cart with propellers, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1390,
+      "hp": 880,
       "phases": 1,
       "atks": [
        "balls",
@@ -7840,7 +7851,7 @@
       "title": "Главная повариха",
       "char": "Огромная повариха с поварёшкой: кормит всех насильно.",
       "draw": "a giant cheerful cook lady with a huge ladle, a patterned headscarf and an apron, flying on a giant steaming cauldron, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1400,
+      "hp": 880,
       "phases": 1,
       "atks": [
        "shotgun",
@@ -7911,7 +7922,7 @@
       "title": "Сочный граф",
       "char": "Огромный гранат: трещит от злости и сыплет зёрнами.",
       "draw": "a giant red pomegranate with a crown-like top, an angry face and a cracked belly full of ruby seeds, flying with small turquoise wings, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1420,
+      "hp": 890,
       "phases": 1,
       "atks": [
        "shotgun",
@@ -8065,7 +8076,7 @@
       "title": "Полярная мамаша",
       "char": "Белая медведица в пуховом платке: всех укутывает и не отпускает.",
       "draw": "a giant white polar bear mother in a fluffy knitted shawl and earmuffs, flying on a big ice floe with propellers, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1430,
+      "hp": 900,
       "phases": 1,
       "atks": [
        "hail",
@@ -8136,7 +8147,7 @@
       "title": "Ночная модница",
       "char": "Белая сова, которая носит сияние, как шарфик.",
       "draw": "a large snowy white owl wearing a glowing green aurora scarf and round spectacles, wide yellow eyes, flying down facing the viewer, white gloves, 1930s rubber hose cartoon",
-      "hp": 1440,
+      "hp": 900,
       "phases": 1,
       "atks": [
        "feathers",
@@ -8207,7 +8218,7 @@
       "title": "Арктический адмирал",
       "char": "Нарвал с рогом-шпагой: вызывает на дуэль даже льдины.",
       "draw": "a giant gray spotted narwhal with a long spiral horn like a sword and an admiral hat, flying with propeller fins through aurora light, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1460,
+      "hp": 910,
       "phases": 1,
       "atks": [
        "charge",
@@ -8361,7 +8372,7 @@
       "title": "Огненный ящерок",
       "char": "Ящерица-саламандра: глотает угольки, как конфетки.",
       "draw": "a big orange salamander lizard with black spots and a fireman helmet, sitting on a flying stone slab with propellers, licking a glowing coal, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1470,
+      "hp": 920,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -8432,7 +8443,7 @@
       "title": "Кипящая леди",
       "char": "Чугунный чайник-дама: свистит от возмущения по любому поводу.",
       "draw": "a giant cast-iron teapot lady with a flowery lid hat, steam whistling from her spout, flying on puffs of steam, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1490,
+      "hp": 920,
       "phases": 1,
       "atks": [
        "rain",
@@ -8503,7 +8514,7 @@
       "title": "Каменный громила",
       "char": "Каменный великан с лавой внутри: злится — и трескается.",
       "draw": "a giant cracked black rock golem with glowing orange lava in the cracks, a tiny smoking volcano on his head, flying with stone wings, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1500,
+      "hp": 930,
       "phases": 1,
       "atks": [
        "meteor",
@@ -8657,7 +8668,7 @@
       "title": "Цирковая прима",
       "char": "Слониха-балерина на мячике: дует из хобота, как из пушки.",
       "draw": "a giant pink elephant ballerina in a tutu, balancing on a huge striped ball, trunk raised high, flying on tiny wings, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1520,
+      "hp": 930,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -8728,7 +8739,7 @@
       "title": "Тортометатель",
       "char": "Клоун, который смеётся над своими шутками громче всех.",
       "draw": "a giant clown with a big red nose, tufts of orange hair and a polka dot suit, holding cream pies in white gloves, flying a tiny clown car with propellers, facing the viewer, 1930s cartoon",
-      "hp": 1530,
+      "hp": 940,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -8799,7 +8810,7 @@
       "title": "Царь манежа",
       "char": "Лев с завитой гривой: рычит грозно, но втайне боится мышей.",
       "draw": "a giant lion with a curly permed mane, a tilted gold crown and a red ringmaster jacket, leaping through a flaming hoop in the sky, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1550,
+      "hp": 950,
       "phases": 1,
       "atks": [
        "charge",
@@ -8953,7 +8964,7 @@
       "title": "Ватная тётушка",
       "char": "Дама из сахарной ваты: липнет ко всем с поцелуями.",
       "draw": "a giant fluffy pink cotton candy lady on a paper stick, a big lipstick smile and curly sugar hair, flying down with candy sparkles, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1560,
+      "hp": 950,
       "phases": 1,
       "atks": [
        "flower",
@@ -9024,7 +9035,7 @@
       "title": "Тировой селезень",
       "char": "Жестяной селезень из тира: устал быть мишенью и стреляет сам.",
       "draw": "a giant tin duck target with painted rings on its chest and a sailor cap, mounted on a flying track with gears, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1580,
+      "hp": 960,
       "phases": 1,
       "atks": [
        "ducks",
@@ -9095,7 +9106,7 @@
       "title": "Хозяин горок",
       "char": "Бобёр-механик: строит горки, где все петли кверху ногами.",
       "draw": "a giant beaver mechanic with goggles and a wrench, sitting in a roller coaster loop machine with gears and flashing bulbs, flying, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1590,
+      "hp": 970,
       "phases": 1,
       "atks": [
        "spiral",
@@ -9249,7 +9260,7 @@
       "title": "Комковатый ворчун",
       "char": "Первый неудачный блин: обиделся на весь белый свет.",
       "draw": "a giant lumpy pancake with a sulky face and burnt edges, floating on a cloud of butter steam, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1610,
+      "hp": 970,
       "phases": 1,
       "atks": [
        "bounce",
@@ -9320,7 +9331,7 @@
       "title": "Медный дядюшка",
       "char": "Пузатый медный самовар: угощает так, что не убежать.",
       "draw": "a giant shiny copper samovar with a bushy mustache, a row of bagels on his chest like medals, a teapot hat, steam puffing, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1620,
+      "hp": 980,
       "phases": 1,
       "atks": [
        "rain",
@@ -9391,7 +9402,7 @@
       "title": "Вареньевая барыня",
       "char": "Огромная банка варенья в чепце: хочет всех закатать на зиму.",
       "draw": "a giant glass jar of raspberry jam with a frilly cloth cap and a ribbon, a smiling greedy face, wooden spoon arms in white gloves, flying down facing the viewer, 1930s cartoon",
-      "hp": 1640,
+      "hp": 990,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -9545,7 +9556,7 @@
       "title": "Мягкий стражник",
       "char": "Огромная зефирина-охранник: мягкий, но очень упрямый.",
       "draw": "a giant pink and white marshmallow guard with a tiny candy cane spear and a wafer helmet, squishy body, flying on sugar wings, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1660,
+      "hp": 990,
       "phases": 1,
       "atks": [
        "bounce",
@@ -9616,7 +9627,7 @@
       "title": "Хрустящая модница",
       "char": "Воздушная безе-дама: важничает и рассыпается от каждого слова.",
       "draw": "a giant white meringue lady with a swirly peak hairdo, a cherry on top as a hat and a lacy pink dress, floating down, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1670,
+      "hp": 1000,
       "phases": 1,
       "atks": [
        "flower",
@@ -9687,7 +9698,7 @@
       "title": "Сахарная царица",
       "char": "Капризная королева-торт: требует, чтобы ей все пели.",
       "draw": "a giant three-tier birthday cake queen with candles as a crown, a pink icing dress and cherry earrings, holding a candy cane scepter in white gloves, flying down facing the viewer, 1930s cartoon",
-      "hp": 1690,
+      "hp": 1010,
       "phases": 1,
       "atks": [
        "ring",
@@ -9841,7 +9852,7 @@
       "title": "Кружащая барыня",
       "char": "Юла-плясунья: кружится так, что у всех голова кругом.",
       "draw": "a giant striped spinning top lady with a ruffled skirt edge and a tiny bow, spinning fast with motion lines, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1710,
+      "hp": 1010,
       "phases": 1,
       "atks": [
        "spiral",
@@ -9912,7 +9923,7 @@
       "title": "Коробочный сюрприз",
       "char": "Игрушка на пружине: выскакивает в самый неподходящий момент.",
       "draw": "a giant grinning jester head on a long springy coil, popping out of a polka dot box with a crank, flying, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1720,
+      "hp": 1020,
       "phases": 1,
       "atks": [
        "charge",
@@ -9983,7 +9994,7 @@
       "title": "Деревянный кавалерист",
       "char": "Огромная лошадка-качалка: скачет на месте, но очень грозно.",
       "draw": "a giant wooden rocking horse with a yarn mane, a painted red saddle and a tin knight helmet, rocking through the sky on curved runners with propellers, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1740,
+      "hp": 1030,
       "phases": 1,
       "atks": [
        "charge",
@@ -10137,7 +10148,7 @@
       "title": "Строгая хранительница",
       "char": "Очковая змея-библиотекарша: шикает так, что сдувает самолёты.",
       "draw": "a giant tall cobra librarian with round spectacles, a hair bun and a strict lace collar, holding a stack of books in white gloves, swaying down toward the viewer, 1930s cartoon",
-      "hp": 1760,
+      "hp": 1030,
       "phases": 1,
       "atks": [
        "honk",
@@ -10208,7 +10219,7 @@
       "title": "Всезнайка в переплёте",
       "char": "Толстенная энциклопедия: знает всё, кроме того, когда замолчать.",
       "draw": "a giant thick encyclopedia book with a long white beard, half-moon glasses and a mortarboard cap, blank pages flapping like wings, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1770,
+      "hp": 1040,
       "phases": 1,
       "atks": [
        "swarm",
@@ -10279,7 +10290,7 @@
       "title": "Злой сочинитель",
       "char": "Огромный кальмар-писатель: сочиняет злые сказки всеми щупальцами.",
       "draw": "a giant blue squid writer with a feather quill in each tentacle, a beret and a monocle, ink dripping, flying down in an ink cloud, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1790,
+      "hp": 1050,
       "phases": 1,
       "atks": [
        "rain",
@@ -10433,7 +10444,7 @@
       "title": "Качающийся дядюшка",
       "char": "Важный маятник: качается туда-сюда и никак не решит, куда лететь.",
       "draw": "a giant brass pendulum with a round disc face and a long mustache, swinging left and right on a chain from a flying gear, white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1810,
+      "hp": 1050,
       "phases": 1,
       "atks": [
        "sweep",
@@ -10504,7 +10515,7 @@
       "title": "Часовая сплетница",
       "char": "Кукушка-сплетница: кукует не время, а слухи.",
       "draw": "a giant wooden cuckoo bird lady with a carved feather hat and a lace collar, bursting out of a little clock house on a spring, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1830,
+      "hp": 1060,
       "phases": 1,
       "atks": [
        "eggs",
@@ -10575,7 +10586,7 @@
       "title": "Повелитель минут",
       "char": "Огромные ожившие часы: опаздывать не разрешают никому.",
       "draw": "a giant living tower clock with a blank round face, angry eyebrows, clock hands as a mustache, brass gear wings and pendulum legs, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1850,
+      "hp": 1070,
       "phases": 1,
       "atks": [
        "ring",
@@ -10729,7 +10740,7 @@
       "title": "Первая скрипка",
       "char": "Длинноногий кузнечик-скрипач, играет так, что вянут уши.",
       "draw": "a tall skinny green grasshopper violinist in a tailcoat flying on a giant violin, bow raised like a sword, pie-cut eyes, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1860,
+      "hp": 1070,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -10800,7 +10811,7 @@
       "title": "Барабанщица",
       "char": "Пухлая бегемотиха, барабанит по всему, что видит.",
       "draw": "a plump pink hippo lady in a marching band hat flying on a huge drum with propellers, two drumsticks in white gloves, facing the viewer, 1930s cartoon",
-      "hp": 1880,
+      "hp": 1080,
       "phases": 1,
       "atks": [
        "bounce",
@@ -10871,7 +10882,7 @@
       "title": "Главный дирижёр",
       "char": "Важный пингвин во фраке, дирижирует громом и молниями.",
       "draw": "a huge pompous penguin conductor in a tailcoat flying on a floating golden podium with organ pipes blasting smoke, baton in white glove, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1900,
+      "hp": 1090,
       "phases": 1,
       "atks": [
        "honk",
@@ -11025,7 +11036,7 @@
       "title": "Хозяин клада",
       "char": "Живой сундук на ножках, жадно хлопает крышкой.",
       "draw": "a big living wooden treasure chest with a pirate hat, lid opening like a mouth full of gold coins, small balloon and propellers, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1920,
+      "hp": 1090,
       "phases": 1,
       "atks": [
        "cannons",
@@ -11096,7 +11107,7 @@
       "title": "Корабельный кок",
       "char": "Повариха-осьминог: восемь рук, и в каждой поварёшка.",
       "draw": "a purple octopus pirate cook lady in a chef hat flying in a giant cooking pot balloon, eight arms waving ladles and pans, facing the viewer, 1930s cartoon",
-      "hp": 1940,
+      "hp": 1100,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -11167,7 +11178,7 @@
       "title": "Гроза облаков",
       "char": "Ворчливая акула в треуголке, грызёт облака на завтрак.",
       "draw": "a huge grumpy grey shark admiral in a tricorn hat and gold epaulettes, riding a giant flying pirate galleon with black sails and cannons, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1960,
+      "hp": 1110,
       "phases": 1,
       "atks": [
        "cannons",
@@ -11322,7 +11333,7 @@
       "title": "Рыцарь кухни",
       "char": "Рыцарь в доспехах из кастрюль, гремит на всё небо.",
       "draw": "a clumsy knight in armor made of pots and pans, colander helmet, riding a flying rocking horse with propellers, ladle as a lance, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 1980,
+      "hp": 1110,
       "phases": 1,
       "atks": [
        "charge",
@@ -11393,7 +11404,7 @@
       "title": "Дама-рыцарь",
       "char": "Строгая черепаха-рыцарь, панцирь вместо щита.",
       "draw": "a stern turtle lady knight with her shell painted like a heraldic shield, feathered helmet, flying on a jousting lance with wings, facing the viewer, 1930s cartoon",
-      "hp": 1990,
+      "hp": 1120,
       "phases": 1,
       "atks": [
        "wall",
@@ -11464,7 +11475,7 @@
       "title": "Непобедимый",
       "char": "Огромный носорог в латах, считает себя победителем заранее.",
       "draw": "a huge rhinoceros knight in shining silver plate armor with the horn poking through the helmet, riding a flying armored castle tower with flags, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2010,
+      "hp": 1130,
       "phases": 1,
       "atks": [
        "sweep",
@@ -11618,7 +11629,7 @@
       "title": "Травоядный танк",
       "char": "Огромная бронтозавриха, добрая, но вечно голодная — ест облака.",
       "draw": "a big chubby purple long-necked dinosaur lady with a flower behind her ear, flying with tiny propeller wings, chewing a cloud, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2030,
+      "hp": 1140,
       "phases": 1,
       "atks": [
        "eggs",
@@ -11689,7 +11700,7 @@
       "title": "Рогатый ворчун",
       "char": "Старый трицератопс, бодает всё, что летает.",
       "draw": "a grumpy old triceratops with three horns and round spectacles, flying on a giant cracked egg shell with propellers, facing the viewer, 1930s cartoon",
-      "hp": 2050,
+      "hp": 1140,
       "phases": 1,
       "atks": [
        "charge",
@@ -11760,7 +11771,7 @@
       "title": "Гроза долины",
       "char": "Громадный тираннозавр, страшный, но обидчивый из-за коротких лапок.",
       "draw": "a gigantic red tyrannosaurus with tiny arms in white gloves, huge toothy grin, flying on a smoking volcano rocket, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2070,
+      "hp": 1150,
       "phases": 1,
       "atks": [
        "meteor",
@@ -11914,7 +11925,7 @@
       "title": "Желейная дама",
       "char": "Прозрачная медуза, трясётся от страха и жжётся от нервов.",
       "draw": "a big wobbly translucent pink jellyfish lady with a frilly bonnet and long tickly tentacles, nervous pie-cut eyes, floating down toward the viewer, 1930s cartoon",
-      "hp": 2090,
+      "hp": 1160,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -11985,7 +11996,7 @@
       "title": "Колючий торгаш",
       "char": "Рыба-шар, торгуется до последней иголки и надувается от жадности.",
       "draw": "a spiky round pufferfish merchant inflated like a balloon, bowler hat and an abacus in white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2110,
+      "hp": 1160,
       "phases": 1,
       "atks": [
        "shotgun",
@@ -12056,7 +12067,7 @@
       "title": "Хозяин глубин",
       "char": "Огромный рыба-удильщик: приманивает фонариком, а потом чавкает.",
       "draw": "a gigantic dark blue anglerfish with a glowing lantern on its head, huge grin with crooked teeth, tiny captain hat, swimming down toward the viewer through bubbles, 1930s cartoon",
-      "hp": 2130,
+      "hp": 1170,
       "phases": 1,
       "atks": [
        "snipe",
@@ -12210,7 +12221,7 @@
       "title": "Коралловый страж",
       "char": "Гордый морской конёк, уверен, что он скаковой.",
       "draw": "a proud yellow seahorse wearing a jockey cap and a tiny saddle, curly tail, riding on bubbles, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2150,
+      "hp": 1180,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -12281,7 +12292,7 @@
       "title": "Старейшина рифа",
       "char": "Двухсотлетняя черепаха, вяжет из водорослей и раздаёт подзатыльники.",
       "draw": "an ancient sea turtle granny with knitting needles and round glasses, shell covered in corals, flapping big flippers, facing the viewer, 1930s cartoon",
-      "hp": 2170,
+      "hp": 1180,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -12352,7 +12363,7 @@
       "title": "Крабовый генерал",
       "char": "Огромный красный краб в эполетах, ходит боком и командует тоже боком.",
       "draw": "a gigantic red crab general with gold epaulettes and a medal, huge claws in white gloves, sitting on a flying coral fortress, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2190,
+      "hp": 1190,
       "phases": 1,
       "atks": [
        "sweep",
@@ -12506,7 +12517,7 @@
       "title": "Пятнистый задира",
       "char": "Красный мухомор в горошек, хвастается каждым пятнышком.",
       "draw": "a large red toadstool with white polka dots and a big curly mustache, standing on a flying mossy stump, waving white gloves, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2210,
+      "hp": 1200,
       "phases": 1,
       "atks": [
        "balls",
@@ -12577,7 +12588,7 @@
       "title": "Хозяйка росы",
       "char": "Улитка с виду добрая, но после неё всё липнет.",
       "draw": "a big friendly snail lady with a lace bonnet and a striped shell house with a tiny chimney, riding a leaf, leaving a shiny slime trail, facing the viewer, 1930s cartoon",
-      "hp": 2230,
+      "hp": 1210,
       "phases": 1,
       "atks": [
        "rain",
@@ -12648,7 +12659,7 @@
       "title": "Грибной владыка",
       "char": "Самый большой гриб леса: важный, как дуб, и толстый, как бочка.",
       "draw": "a gigantic brown porcini mushroom with a fat stem, a crown of acorns, bushy eyebrows, floating on a cloud of glowing spores, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2260,
+      "hp": 1210,
       "phases": 1,
       "atks": [
        "swarm",
@@ -12802,7 +12813,7 @@
       "title": "Болотная модница",
       "char": "Тощая цапля-модница, стоит на одной ноге и задирает клюв.",
       "draw": "a tall skinny white heron lady with a pearl necklace and a tiny hat, standing on one leg on a flying lily pad, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2280,
+      "hp": 1220,
       "phases": 1,
       "atks": [
        "feathers",
@@ -12873,7 +12884,7 @@
       "title": "Болотный дед",
       "char": "Ворчливый дед из тины с бородой из водорослей.",
       "draw": "a chubby green swamp grandpa made of mud with a long seaweed beard and a lily pad hat, rising from a flying swamp puddle, facing the viewer, 1930s cartoon",
-      "hp": 2300,
+      "hp": 1230,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -12944,7 +12955,7 @@
       "title": "Болотная прима",
       "char": "Огромная бородавчатая жаба-певица, от её кваканья лопаются пузыри.",
       "draw": "a huge warty toad opera singer in a feather boa and a crown of lilies, giant throat sac inflating, sitting on a flying stump with a gramophone horn, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2320,
+      "hp": 1230,
       "phases": 1,
       "atks": [
        "honk",
@@ -13098,7 +13109,7 @@
       "title": "Хозяйка дупла",
       "char": "Рыжая белка, прячет орехи даже в облаках.",
       "draw": "a fluffy red squirrel lady with a huge tail and an apron full of nuts, flying on a giant acorn with a propeller, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2340,
+      "hp": 1240,
       "phases": 1,
       "atks": [
        "balls",
@@ -13169,7 +13180,7 @@
       "title": "Полевой сторож",
       "char": "Соломенное пугало, которое само боится ворон.",
       "draw": "a lanky straw scarecrow in a patched hat and coat, button eyes, straw sticking out, riding a flying pitchfork, facing the viewer, 1930s cartoon",
-      "hp": 2360,
+      "hp": 1250,
       "phases": 1,
       "atks": [
        "feathers",
@@ -13240,7 +13251,7 @@
       "title": "Осенний ветродуй",
       "char": "Сварливый старик-ветер с щеками-мехами, сдувает всё подряд.",
       "draw": "a gigantic old wind spirit with puffed cheeks, a long beard made of swirling leaves and a wool scarf, blowing a huge gust, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2380,
+      "hp": 1260,
       "phases": 1,
       "atks": [
        "tornado",
@@ -13394,7 +13405,7 @@
       "title": "Главный электрик",
       "char": "Взъерошенный ёжик-электрик, иголки торчат от тока.",
       "draw": "a frazzled hedgehog electrician with spiky quills crackling with sparks, rubber gloves and goggles, flying on a giant spark plug, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2400,
+      "hp": 1260,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -13465,7 +13476,7 @@
       "title": "Начальница цеха",
       "char": "Строгая розетка на ножках, требует, чтобы все в неё включались.",
       "draw": "a stern living wall socket lady with two round holes as a surprised face, lipstick, tiny hat and a curly power cord tail, riding a coiled cable, facing the viewer, 1930s cartoon",
-      "hp": 2430,
+      "hp": 1270,
       "phases": 1,
       "atks": [
        "snipe",
@@ -13536,7 +13547,7 @@
       "title": "Учёный-грозодел",
       "char": "Лысый профессор-сом с усами-проводами, обожает молнии.",
       "draw": "a gigantic catfish professor in a lab coat with long whiskers made of sparking wires, riding a huge humming generator with coils and lightning, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2450,
+      "hp": 1280,
       "phases": 1,
       "atks": [
        "lightning",
@@ -13690,7 +13701,7 @@
       "title": "Мастер маскировки",
       "char": "Хамелеон, который меняет цвет от каждого чиха.",
       "draw": "a goofy chameleon with swirly eyes and a curly tail, body changing colors in stripes, holding a paint bucket, riding a rainbow streak, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2470,
+      "hp": 1280,
       "phases": 1,
       "atks": [
        "spiral",
@@ -13761,7 +13772,7 @@
       "title": "Художница",
       "char": "Капризная лама-художница, плюётся красками, если картина не удалась.",
       "draw": "a fluffy white llama lady artist with a beret and a giant wooden palette, spitting colorful paint, flying on an easel with a propeller, facing the viewer, 1930s cartoon",
-      "hp": 2490,
+      "hp": 1290,
       "phases": 1,
       "atks": [
        "rain",
@@ -13832,7 +13843,7 @@
       "title": "Радужный змей",
       "char": "Длинный радужный дракон, мечтает съесть радугу целиком.",
       "draw": "a gigantic long dragon with scales in seven rainbow stripes, fluffy cloud mane and a big silly grin, coiling down toward the viewer, 1930s rubber hose cartoon",
-      "hp": 2510,
+      "hp": 1300,
       "phases": 1,
       "atks": [
        "laser",
@@ -13987,7 +13998,7 @@
       "title": "Ночной бродяга",
       "char": "Сонный медвежонок-лунатик, летает с закрытыми глазами.",
       "draw": "a sleepwalking bear cub in striped pajamas and a nightcap, eyes closed, arms out, holding a candle, floating on a pillow with wings, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2540,
+      "hp": 1310,
       "phases": 1,
       "atks": [
        "bounce",
@@ -14058,7 +14069,7 @@
       "title": "Звёздная швея",
       "char": "Летучая мышь-швея, пришивает звёзды к небу серебряной ниткой.",
       "draw": "a bat lady seamstress with big ears, spectacles and a thimble hat, sewing stars with a long silver thread, flying down toward the viewer, 1930s cartoon",
-      "hp": 2560,
+      "hp": 1310,
       "phases": 1,
       "atks": [
        "snipe",
@@ -14129,7 +14140,7 @@
       "title": "Хозяин ночи",
       "char": "Важный енот в плаще из звёздного неба, ворует лунный свет.",
       "draw": "a gigantic pompous raccoon count in a cape made of starry night sky, monocle, holding a sack of stolen moonlight, flying on a black crescent moon, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2580,
+      "hp": 1320,
       "phases": 1,
       "atks": [
        "meteor",
@@ -14283,7 +14294,7 @@
       "title": "Мышиная кухарка",
       "char": "Пухлая мышь-кухарка, натирает на тёрке всех, кто мешает.",
       "draw": "a plump mouse lady cook with a big apron and a giant cheese grater, riding a frying pan rocket, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2610,
+      "hp": 1330,
       "phases": 1,
       "atks": [
        "hail",
@@ -14354,7 +14365,7 @@
       "title": "Тянучий стрелок",
       "char": "Тянучий сырный солдат: тянется, но не сдаётся.",
       "draw": "a stretchy white cheese soldier with a long stretching body, tiny helmet and medals, riding a cheese cannon on a little rocket, facing the viewer, 1930s cartoon",
-      "hp": 2630,
+      "hp": 1340,
       "phases": 1,
       "atks": [
        "cannons",
@@ -14425,7 +14436,7 @@
       "title": "Лунный скряга",
       "char": "Толстый крыс-жадина в бархатном халате, обнюхивает каждую крошку.",
       "draw": "a gigantic fat rat miser in a velvet robe and a nightcap, long whiskers, sitting on a giant wheel of blue cheese with rocket engines, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2650,
+      "hp": 1340,
       "phases": 1,
       "atks": [
        "meteor",
@@ -14579,7 +14590,7 @@
       "title": "Звездочёт",
       "char": "Рассеянный старый пеликан-звездочёт, всё теряет в собственном клюве.",
       "draw": "an absent-minded old pelican astronomer with tiny round glasses and a pointed starry hat, a telescope stuck in his beak pouch, flying on a brass orbit ring, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2670,
+      "hp": 1350,
       "phases": 1,
       "atks": [
        "eggs",
@@ -14650,7 +14661,7 @@
       "title": "Ракетная дама",
       "char": "Корова-космонавтка, однажды прыгнула через Луну и так и не вернулась.",
       "draw": "a spotted cow lady astronaut in a round glass helmet and a riveted spacesuit, cowbell on her neck, riding a big bell-shaped rocket, facing the viewer, 1930s cartoon",
-      "hp": 2700,
+      "hp": 1360,
       "phases": 1,
       "atks": [
        "bounce",
@@ -14721,7 +14732,7 @@
       "title": "Повелитель орбит",
       "char": "Гигантский жук, катает планеты, как шарики, и жульничает.",
       "draw": "a gigantic shiny blue beetle in a brass helmet with long antennae, rolling a big striped planet with white gloves, rocket boosters on its back, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2720,
+      "hp": 1360,
       "phases": 1,
       "atks": [
        "meteor",
@@ -14875,7 +14886,7 @@
       "title": "Заводной мастер",
       "char": "Старый робот-бульдог, сам себя заводит ключиком.",
       "draw": "an old bulldog-shaped tin robot with a big wind-up key on his back, a monocle and a wrench, flying on a steam-powered conveyor platform, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2740,
+      "hp": 1370,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -14946,7 +14957,7 @@
       "title": "Сварщица",
       "char": "Бойкая робот-сварщица в маске, всё сваривает намертво.",
       "draw": "a sturdy tin robot lady welder with a welding mask pushed up, curly copper wire hair, welding torch arm shooting sparks, flying on a jet pipe, facing the viewer, 1930s cartoon",
-      "hp": 2770,
+      "hp": 1380,
       "phases": 1,
       "atks": [
        "spiral",
@@ -15017,7 +15028,7 @@
       "title": "Железный великан",
       "char": "Громадный робот-генерал, грохочет шарнирами и путает право и лево.",
       "draw": "a gigantic boxy riveted robot general with a tin helmet, antenna, searchlight eyes, levers on the chest and rocket boots, flying down toward the viewer, 1930s rubber hose cartoon",
-      "hp": 2790,
+      "hp": 1390,
       "phases": 1,
       "atks": [
        "laser",
@@ -15171,7 +15182,7 @@
       "title": "Проверка билетов",
       "char": "Строгий барсук-контролёр, компостирует всех подряд.",
       "draw": "a strict badger ticket inspector in a conductor cap with a ticket puncher, flying on a little railway handcar with wings, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2810,
+      "hp": 1390,
       "phases": 1,
       "atks": [
        "snipe",
@@ -15242,7 +15253,7 @@
       "title": "Хозяйка развилки",
       "char": "Сварливая коза-стрелочница с фонарём, путает пути нарочно.",
       "draw": "a grumpy old goat lady in a shawl with a railway lantern and a big switch lever, flying on a rail switch platform, facing the viewer, 1930s cartoon",
-      "hp": 2840,
+      "hp": 1400,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -15313,7 +15324,7 @@
       "title": "Стальной экспресс",
       "char": "Огромный живой паровоз с усами из пара, тормозить не умеет.",
       "draw": "a gigantic black living steam locomotive with a big angry face, steam mustache, red cow catcher teeth, flying on cloud rails with wings, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2860,
+      "hp": 1410,
       "phases": 1,
       "atks": [
        "charge",
@@ -15467,7 +15478,7 @@
       "title": "Курьер",
       "char": "Деловой аист, доставляет всё, даже то, что не просили.",
       "draw": "a busy stork courier with a postman cap and a huge bundle hanging from his beak, long legs dangling, flying down toward the viewer, 1930s rubber hose cartoon",
-      "hp": 2890,
+      "hp": 1420,
       "phases": 1,
       "atks": [
        "eggs",
@@ -15538,7 +15549,7 @@
       "title": "Начальница почтамта",
       "char": "Строгая сорока-начальница, прячет себе всё блестящее из посылок.",
       "draw": "a strict magpie lady postmaster with half-moon glasses and a huge rubber stamp, sitting on a flying stack of letters, facing the viewer, 1930s cartoon",
-      "hp": 2910,
+      "hp": 1420,
       "phases": 1,
       "atks": [
        "snipe",
@@ -15609,7 +15620,7 @@
       "title": "Грозный груз",
       "char": "Огромная живая посылка с руками из верёвок, внутри что-то тикает.",
       "draw": "a gigantic living cardboard parcel tied with string, string arms with white gloves, a red wax seal nose, springs bursting out of torn corners, flying on wings made of stamps, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2940,
+      "hp": 1430,
       "phases": 1,
       "atks": [
        "mines",
@@ -15763,7 +15774,7 @@
       "title": "Прачка",
       "char": "Бобриха-прачка, полощет всё подряд, даже то, что чистое.",
       "draw": "a chubby beaver lady laundress with rolled sleeves and a headscarf, scrubbing on a washboard, flying in a foamy washtub, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 2960,
+      "hp": 1440,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -15834,7 +15845,7 @@
       "title": "Гладильный мастер",
       "char": "Горячий утюг-ворчун, гладит всё и всех разглаживает.",
       "draw": "a grumpy old cast iron flat iron with a mustached face and steam puffing from holes, flying on an ironing board with propellers, facing the viewer, 1930s cartoon",
-      "hp": 2980,
+      "hp": 1450,
       "phases": 1,
       "atks": [
        "sweep",
@@ -15905,7 +15916,7 @@
       "title": "Крутильный великан",
       "char": "Гигантская стиральная машина с люком-пастью, обожает крутить и выжимать.",
       "draw": "a gigantic old washing machine with a round porthole mouth full of swirling foam, wringer rollers as arms and rattling legs, flying down toward the viewer, 1930s rubber hose cartoon",
-      "hp": 3010,
+      "hp": 1450,
       "phases": 1,
       "atks": [
        "tornado",
@@ -16059,7 +16070,7 @@
       "title": "Огородная ракета",
       "char": "Длинная морковка-ракета, всегда торопится и машет ботвой.",
       "draw": "a tall orange carrot lady with leafy green hair like a ponytail, rocket flames from her tip, white gloves, flying down toward the viewer, 1930s rubber hose cartoon",
-      "hp": 3030,
+      "hp": 1460,
       "phases": 1,
       "atks": [
        "charge",
@@ -16130,7 +16141,7 @@
       "title": "Тепличный задира",
       "char": "Пузатый помидор, краснеет от любой ерунды.",
       "draw": "a fat round red tomato with a green leafy hat, blushing cheeks and a mustache, bouncing on a flying vine, white gloves, facing the viewer, 1930s cartoon",
-      "hp": 3060,
+      "hp": 1470,
       "phases": 1,
       "atks": [
        "bounce",
@@ -16201,7 +16212,7 @@
       "title": "Подземный садовод",
       "char": "Огромный крот в каске, роет грядки прямо в небе.",
       "draw": "a gigantic mole in a miner helmet with a lamp and round dark glasses, huge digging claws in white gloves, flying on a giant shovel trailing dirt clouds, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3080,
+      "hp": 1480,
       "phases": 1,
       "atks": [
        "meteor",
@@ -16355,7 +16366,7 @@
       "title": "Медовый воришка",
       "char": "Длинноносый муравьед, слизывает мёд и всех вокруг.",
       "draw": "a long-nosed anteater with a super long sticky tongue, a napkin around his neck and a honey pot, flying on a floating honeycomb, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3110,
+      "hp": 1480,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -16426,7 +16437,7 @@
       "title": "Модница полей",
       "char": "Огромная бабочка-модница, сыплет пыльцой с крыльев.",
       "draw": "a big elegant butterfly lady with polka dot wings, long eyelashes and a pearl necklace, sprinkling pollen, flying down toward the viewer, 1930s cartoon",
-      "hp": 3130,
+      "hp": 1490,
       "phases": 1,
       "atks": [
        "flower",
@@ -16497,7 +16508,7 @@
       "title": "Хозяйка улья",
       "char": "Огромная пчелиная королева, строгая, но страшная сладкоежка.",
       "draw": "a gigantic queen bee with a tiny golden crown, fuzzy striped body, a royal cape of honeycomb and a honey dipper scepter, surrounded by worker bees, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3160,
+      "hp": 1500,
       "phases": 1,
       "atks": [
        "summon",
@@ -16651,7 +16662,7 @@
       "title": "Хозяйка кипятка",
       "char": "Вечно свистит и обижается, если её чай не хвалят.",
       "draw": "a plump porcelain teapot lady with a flowery hat, steam puffing from her spout, rubber hose arms holding a tiny saucer, flying down facing the viewer, 1930s rubber hose cartoon style",
-      "hp": 3180,
+      "hp": 1510,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -16722,7 +16733,7 @@
       "title": "Кислый вельможа",
       "char": "Морщится от всего на свете и от себя тоже.",
       "draw": "a big round yellow lemon count with a monocle and a curly mustache, green leaf cape, white gloves, squinting sourly, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3210,
+      "hp": 1510,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -16793,7 +16804,7 @@
       "title": "Хозяин бурлящей чашки",
       "char": "Огромная чашка-корабль, мечтает утопить всё небо в чае.",
       "draw": "a gigantic porcelain teacup airship with a spoon mast and a sugar bowl turret, angry eyes painted on its side, steam stacks puffing, flying down facing the viewer, 1930s cartoon villain",
-      "hp": 3240,
+      "hp": 1520,
       "phases": 1,
       "atks": [
        "tornado",
@@ -16947,7 +16958,7 @@
       "title": "Главный по хлебу",
       "char": "Добрый, но жутко чёрствый по утрам.",
       "draw": "a long chubby baguette uncle with a tall baker hat and a flour mustache, rubber hose arms, white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3260,
+      "hp": 1530,
       "phases": 1,
       "atks": [
        "balls",
@@ -17018,7 +17029,7 @@
       "title": "Пышная дама",
       "char": "Всё время растёт и пухнет от собственной важности.",
       "draw": "a huge puffy dough blob lady overflowing a wooden tub, apron and kerchief, sticky stretchy arms, big eyelashes, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3290,
+      "hp": 1540,
       "phases": 1,
       "atks": [
        "wall",
@@ -17089,7 +17100,7 @@
       "title": "Огнедышащая печь",
       "char": "Чугунная печь-генерал, печёт всё, что видит, даже облака.",
       "draw": "a giant black cast iron oven general on stubby legs, open glowing door like a mouth, chimney helmet, medals made of cookies, flying down facing the viewer, 1930s cartoon villain",
-      "hp": 3310,
+      "hp": 1540,
       "phases": 1,
       "atks": [
        "meteor",
@@ -17243,7 +17254,7 @@
       "title": "Сливочная дама",
       "char": "Добрая, но обнимает так, что все замерзают.",
       "draw": "a round vanilla ice cream scoop lady in a waffle cone skirt, cherry hat, frosty pink cheeks, wide arms in white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3340,
+      "hp": 1550,
       "phases": 1,
       "atks": [
        "hail",
@@ -17314,7 +17325,7 @@
       "title": "Липкий дирижёр",
       "char": "Дирижирует струями сиропа и всех склеивает.",
       "draw": "a tall chocolate syrup bottle conductor with a bow tie and a wafer baton, drips on his chin, white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3360,
+      "hp": 1560,
       "phases": 1,
       "atks": [
        "rain",
@@ -17385,7 +17396,7 @@
       "title": "Ледяной изобретатель",
       "char": "Холодильник-учёный, хочет заморозить даже Солнышко.",
       "draw": "a giant mint green refrigerator professor with frosty goggles and an ice beard, door open like a mouth full of ice cubes, rubber hose arms, flying down facing the viewer, 1930s cartoon villain",
-      "hp": 3390,
+      "hp": 1570,
       "phases": 1,
       "atks": [
        "hail",
@@ -17539,7 +17550,7 @@
       "title": "Башня на ножках",
       "char": "Ходит только прямо и очень этим гордится.",
       "draw": "a stout stone chess rook tower knight with battlements on his head, tiny arms with white gloves, stern bushy eyebrows, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3420,
+      "hp": 1570,
       "phases": 1,
       "atks": [
        "cannons",
@@ -17610,7 +17621,7 @@
       "title": "Диагональный слон",
       "char": "Смотрит только наискосок и поэтому вечно промахивается мимо двери.",
       "draw": "a tall chess bishop piece with a slanted cut hat, crossed eyes looking sideways, robe with diagonal stripes, white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3440,
+      "hp": 1580,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -17681,7 +17692,7 @@
       "title": "Ферзь всех клеток",
       "char": "Ходит куда хочет и обыгрывает всех, кроме собственной совести.",
       "draw": "a giant elegant chess queen piece with a spiky crown and a long checkered gown, a monocle, a scepter like a pointer, gliding down facing the viewer, 1930s cartoon villain",
-      "hp": 3470,
+      "hp": 1590,
       "phases": 1,
       "atks": [
        "laser",
@@ -17835,7 +17846,7 @@
       "title": "Мастерица колоды",
       "char": "Тасует всё подряд: карты, облака и чужие носки.",
       "draw": "a chubby lady made of a fanned deck of cards with a tiara, many quick white gloved hands shuffling cards, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3500,
+      "hp": 1600,
       "phases": 1,
       "atks": [
        "shotgun",
@@ -17906,7 +17917,7 @@
       "title": "Шляпный хулиган",
       "char": "Кролик, который сам достаёт фокусников из шляпы.",
       "draw": "a big white rabbit in a tuxedo riding a giant black top hat like a flying saucer, a magic wand in a white glove, smug grin, flying down facing the viewer, 1930s cartoon",
-      "hp": 3520,
+      "hp": 1610,
       "phases": 1,
       "atks": [
        "summon",
@@ -17977,7 +17988,7 @@
       "title": "Великий иллюзионист",
       "char": "Фокусник-хвастун, исчезает при первом же вопросе про долги.",
       "draw": "a huge magician with a curly mustache and a cape full of stars, a tall top hat with glowing eyes peeking inside, magic wand, riding a floating trick box, facing the viewer, 1930s cartoon villain",
-      "hp": 3550,
+      "hp": 1610,
       "phases": 1,
       "atks": [
        "mines",
@@ -18131,7 +18142,7 @@
       "title": "Кукла на ниточках",
       "char": "Танцует красиво, но только если кто-то дёргает за нитки.",
       "draw": "a tall wooden ballerina marionette with painted rosy cheeks and a pink tutu, strings rising up from her limbs, spinning, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3580,
+      "hp": 1620,
       "phases": 1,
       "atks": [
        "spiral",
@@ -18202,7 +18213,7 @@
       "title": "Перчаточный буян",
       "char": "Огромная варежка-кукла, уверен, что он настоящий кулак.",
       "draw": "a giant knitted red mitten puppet with button eyes and a yarn mustache, clenched like a fist, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3600,
+      "hp": 1630,
       "phases": 1,
       "atks": [
        "charge",
@@ -18273,7 +18284,7 @@
       "title": "Хозяин ниточек",
       "char": "Кукловод-великан, мечтает подвесить на нитки весь мир.",
       "draw": "a giant wooden puppeteer with a long pointy nose, a top hat and a red coat, holding crossed control bars in four white gloved hands, strings everywhere, flying down facing the viewer, 1930s cartoon villain",
-      "hp": 3630,
+      "hp": 1640,
       "phases": 1,
       "atks": [
        "sweep",
@@ -18427,7 +18438,7 @@
       "title": "Пудреница с крылышками",
       "char": "Пудрит всех подряд, даже тех, кто убегает.",
       "draw": "a round powder compact lady with a fluffy puff hat, a big mirror face with long lashes, makeup brushes in white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3660,
+      "hp": 1640,
       "phases": 1,
       "atks": [
        "rain",
@@ -18498,7 +18509,7 @@
       "title": "Отчаянный каскадёр",
       "char": "Кенгуру-каскадёр, прыгает выше прожекторов и громко хвастается.",
       "draw": "a kangaroo stuntman in a leather helmet and goggles with a cape, big springs on his feet, thumbs up in white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3690,
+      "hp": 1650,
       "phases": 1,
       "atks": [
        "bounce",
@@ -18569,7 +18580,7 @@
       "title": "Великий постановщик",
       "char": "Бульдог-режиссёр в берете, кричит в рупор и требует ещё дубль.",
       "draw": "a huge bulldog film director in a beret and riding pants, a megaphone horn used as a cannon, sitting on a flying camera crane, facing the viewer, 1930s cartoon villain",
-      "hp": 3710,
+      "hp": 1660,
       "phases": 1,
       "atks": [
        "honk",
@@ -18723,7 +18734,7 @@
       "title": "Колючий закон",
       "char": "Кактус-шериф, обнимается только с врагами — им больнее.",
       "draw": "a tall green cactus sheriff with a star badge and a wide hat, a mustache of spines, toy revolvers in white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3740,
+      "hp": 1670,
       "phases": 1,
       "atks": [
        "shotgun",
@@ -18794,7 +18805,7 @@
       "title": "Старательница",
       "char": "Старушка-старательница, кидается всем, что блестит.",
       "draw": "an old prospector lady in a bonnet riding a flying mine cart, a pickaxe and a gold pan in white gloves, one shiny gold tooth, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3770,
+      "hp": 1670,
       "phases": 1,
       "atks": [
        "balls",
@@ -18865,7 +18876,7 @@
       "title": "Гроза прерий",
       "char": "Бизон-бандит в маске, грабит паровозы и чужие обеды.",
       "draw": "a huge brown bison outlaw with a bandana mask and a big hat, curled horns like handlebars, riding a flying steam locomotive, facing the viewer, 1930s cartoon villain",
-      "hp": 3800,
+      "hp": 1680,
       "phases": 1,
       "atks": [
        "charge",
@@ -19019,7 +19030,7 @@
       "title": "Корабль пустыни",
       "char": "Плюётся по любому поводу и считает это вежливостью.",
       "draw": "a tall camel with two humps wearing a fez and a striped saddle cloth, puffed cheeks ready to spit, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3820,
+      "hp": 1690,
       "phases": 1,
       "atks": [
        "rain",
@@ -19090,7 +19101,7 @@
       "title": "Кошка-загадка",
       "char": "Каменная кошка, сама забыла ответы на свои загадки.",
       "draw": "a huge stone sphinx cat lady with a striped headdress, sly half closed eyes, curled tail, paws in white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3850,
+      "hp": 1700,
       "phases": 1,
       "atks": [
        "ring",
@@ -19161,7 +19172,7 @@
       "title": "Владыка песков",
       "char": "Хомяк-фараон, проспал три тысячи лет и проснулся очень голодным.",
       "draw": "a giant hamster pharaoh with a striped golden headdress and a curled beard, chubby cheeks stuffed with seeds, riding a flying golden sarcophagus, facing the viewer, 1930s cartoon villain",
-      "hp": 3880,
+      "hp": 1710,
       "phases": 1,
       "atks": [
        "tornado",
@@ -19315,7 +19326,7 @@
       "title": "Ластоногая хозяйка",
       "char": "Нерпа-домохозяйка, ругает всех за мокрые следы.",
       "draw": "a plump spotted seal lady in an apron and curlers, holding a rolling pin in a white glove, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3910,
+      "hp": 1710,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -19386,7 +19397,7 @@
       "title": "Пингвин-командир",
       "char": "Самый важный пингвин, хотя ростом с чайник.",
       "draw": "a short stout emperor penguin general in a tall bicorne hat with medals, a sword shaped like a fish, white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3940,
+      "hp": 1720,
       "phases": 1,
       "atks": [
        "ducks",
@@ -19457,7 +19468,7 @@
       "title": "Ледяной исполин",
       "char": "Кит изо льда, вздыхает так, что вокруг идёт снег.",
       "draw": "a giant whale made of cracked blue ice with a frozen spout fountain, sleepy grumpy eyes, icicle teeth, flying down facing the viewer, 1930s cartoon villain",
-      "hp": 3960,
+      "hp": 1730,
       "phases": 1,
       "atks": [
        "hail",
@@ -19611,7 +19622,7 @@
       "title": "Тёрщица",
       "char": "Трёт всех до блеска, хотят они того или нет.",
       "draw": "a big fluffy loofah sponge lady in a shower cap with a bow, scrubbing brush arms in white gloves, foamy grin, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 3990,
+      "hp": 1740,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -19682,7 +19693,7 @@
       "title": "Берёзовый банщик",
       "char": "Добрый веник, но хлещет от всей души.",
       "draw": "a big leafy birch broom uncle with a felt bath hat and a bushy twig mustache, swinging himself around, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4020,
+      "hp": 1740,
       "phases": 1,
       "atks": [
        "sweep",
@@ -19753,7 +19764,7 @@
       "title": "Резиновый флотоводец",
       "char": "Гигантская резиновая утка, командует флотом мыльниц.",
       "draw": "a giant yellow rubber duck admiral in a navy captain hat with a squeaky orange beak, sailing a flying bathtub with a fleet of soap dishes, facing the viewer, 1930s cartoon villain",
-      "hp": 4050,
+      "hp": 1750,
       "phases": 1,
       "atks": [
        "ducks",
@@ -19907,7 +19918,7 @@
       "title": "Мудрая рыбка",
       "char": "Огромный карп, говорит медленно и всё время зевает.",
       "draw": "a big orange and white koi fish lady with long whiskers and a tiny paper umbrella, sleepy eyelids, fins like white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4080,
+      "hp": 1760,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -19978,7 +19989,7 @@
       "title": "Садовник-перфекционист",
       "char": "Подстригает облака под квадратик и плачет от красоты.",
       "draw": "a tall thin pair of garden shears in a straw hat and round spectacles, a tiny comb in a white glove, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4110,
+      "hp": 1770,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -20049,7 +20060,7 @@
       "title": "Древний бонсай",
       "char": "Тысячелетнее деревце, обижается, когда его называют маленьким.",
       "draw": "a giant ancient bonsai tree with a twisted trunk face, a long moss beard, roots like legs, standing in a flying clay pot, facing the viewer, 1930s cartoon villain",
-      "hp": 4130,
+      "hp": 1780,
       "phases": 1,
       "atks": [
        "flower",
@@ -20203,7 +20214,7 @@
       "title": "Изба на ножках",
       "char": "Избушка на курьих ножках, крутится и не может решить, куда повернуться.",
       "draw": "a wooden hut lady on long chicken legs with shutter eyelashes and a smoking chimney hat, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4160,
+      "hp": 1780,
       "phases": 1,
       "atks": [
        "eggs",
@@ -20274,7 +20285,7 @@
       "title": "Речной ворчун",
       "char": "Огромный сом, живёт в киселе и всех зовёт обедать... собой.",
       "draw": "a huge whiskered catfish with a pink jelly crown and a wide toothy grin, splashing milk drops, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4190,
+      "hp": 1790,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -20345,7 +20356,7 @@
       "title": "Скупой владыка",
       "char": "Скупой царь-сундук, прячет внутри всё чужое — и самого себя.",
       "draw": "a giant iron bound treasure chest king with a crown, the lid as a mouth full of gold coins, skinny arms in white gloves, flying down facing the viewer, 1930s cartoon villain",
-      "hp": 4220,
+      "hp": 1800,
       "phases": 1,
       "atks": [
        "meteor",
@@ -20499,7 +20510,7 @@
       "title": "Стручковая барыня",
       "char": "Важная фасолина, растёт на глазах и всех толкает локтями.",
       "draw": "a giant plump bean lady in a leafy bonnet with curly tendrils as hair, elbows out, white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4250,
+      "hp": 1810,
       "phases": 1,
       "atks": [
        "balls",
@@ -20570,7 +20581,7 @@
       "title": "Великанский кашевар",
       "char": "Огромный котёл-повар, варит кашу из облаков.",
       "draw": "a huge black cauldron cook with a chef hat and a ladle in a white glove, porridge bubbling over like a mouth, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4280,
+      "hp": 1810,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -20641,7 +20652,7 @@
       "title": "Хозяин замка",
       "char": "Громадина, который боится только мышей и щекотки.",
       "draw": "a gigantic grumpy giant in a patched vest and a sleeping cap with a tiny crown, huge nostrils, sitting on a flying cloud armchair, facing the viewer, 1930s cartoon villain",
-      "hp": 4310,
+      "hp": 1820,
       "phases": 1,
       "atks": [
        "charge",
@@ -20795,7 +20806,7 @@
       "title": "Светящаяся леди",
       "char": "Медуза-кокетка, щиплется и сразу извиняется.",
       "draw": "a big glowing pink jellyfish lady with a frilly bell cap like a bonnet and long ribbon tentacles, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4340,
+      "hp": 1830,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -20866,7 +20877,7 @@
       "title": "Старый морской волк",
       "char": "Осьминог-боцман, свистит в дудку восемью руками сразу.",
       "draw": "a big purple octopus boatswain in a striped shirt and a sailor cap, a whistle and many tools in white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4370,
+      "hp": 1840,
       "phases": 1,
       "atks": [
        "ring",
@@ -20937,7 +20948,7 @@
       "title": "Владыка затонувших",
       "char": "Кальмар-адмирал на корабле-скелете, коллекционирует чужие якоря.",
       "draw": "a giant green squid admiral with a bicorne hat and an eyepatch, tentacles holding cannons, riding a ghostly sunken galleon with torn sails, facing the viewer, 1930s cartoon villain",
-      "hp": 4400,
+      "hp": 1850,
       "phases": 1,
       "atks": [
        "anchor",
@@ -21091,7 +21102,7 @@
       "title": "Хозяйка ниток",
       "char": "Огромная катушка, всех запутывает и потом сама распутывает.",
       "draw": "a big wooden string spool lady with a ribbon bow and a winding handle, loose strings in white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4430,
+      "hp": 1850,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -21162,7 +21173,7 @@
       "title": "Дуновей",
       "char": "Толстощёкий ветер, дует и сразу простужается.",
       "draw": "a puffy cloud uncle with huge cheeks blowing wind, a knitted scarf and a red nose, white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4460,
+      "hp": 1860,
       "phases": 1,
       "atks": [
        "tornado",
@@ -21233,7 +21244,7 @@
       "title": "Повелитель ветра",
       "char": "Огромный бумажный дракон, хвастается хвостом длиной в неделю.",
       "draw": "a giant red and gold paper dragon kite with a long ribbon tail, painted fierce eyes, bamboo whiskers, swooping down facing the viewer, 1930s cartoon villain",
-      "hp": 4490,
+      "hp": 1870,
       "phases": 1,
       "atks": [
        "spiral",
@@ -21387,7 +21398,7 @@
       "title": "Искристая дама",
       "char": "Бенгальский огонь в юбке, шипит, когда смеётся.",
       "draw": "a tall sparkler lady with a crackling star crown and a frilly skirt of sparks, a sparkling wand in a white glove, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4520,
+      "hp": 1880,
       "phases": 1,
       "atks": [
        "flower",
@@ -21458,7 +21469,7 @@
       "title": "Хлопушечный дед",
       "char": "Старая хлопушка, хлопает от радости, от горя и просто так.",
       "draw": "a fat striped party popper uncle with a paper fringe beard and a string tail, confetti pouring from his top, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4550,
+      "hp": 1890,
       "phases": 1,
       "atks": [
        "swarm",
@@ -21529,7 +21540,7 @@
       "title": "Огненная ракетчица",
       "char": "Огромная ракета-барышня, мечтает взорвать Луну от восторга.",
       "draw": "a giant striped firework rocket lady with a fuse ponytail and glittering star goggles, sparks exploding around her, flying down facing the viewer, 1930s cartoon villain",
-      "hp": 4580,
+      "hp": 1890,
       "phases": 1,
       "atks": [
        "meteor",
@@ -21683,7 +21694,7 @@
       "title": "Мигающая дама",
       "char": "Вечно мигает и забывает, о чём говорила.",
       "draw": "a long coiled string of colored light bulbs forming a lady with a bow, blinking eyes, wire arms in white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4610,
+      "hp": 1900,
       "phases": 1,
       "atks": [
        "ring",
@@ -21754,7 +21765,7 @@
       "title": "Коробка с секретом",
       "char": "Подарок-проказник, внутри у него всегда ещё одна коробка.",
       "draw": "a big wrapped gift box with a huge red bow on top, lid lifting like a mouth with a spring inside, white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4640,
+      "hp": 1910,
       "phases": 1,
       "atks": [
        "bounce",
@@ -21825,7 +21836,7 @@
       "title": "Ледяная макушка",
       "char": "Пятиконечная гордячка, уверена, что ёлка растёт ради неё.",
       "draw": "a giant golden star with five pointy arms, an icy crown of crystals, haughty eyes with long lashes, spinning down facing the viewer, 1930s cartoon villain",
-      "hp": 4670,
+      "hp": 1920,
       "phases": 1,
       "atks": [
        "hail",
@@ -21979,7 +21990,7 @@
       "title": "Старая дверь",
       "char": "Говорящая дверь, скрипит гадости и сама же пугается.",
       "draw": "a creaky old wooden door lady with a keyhole mouth, iron hinge earrings and a doorknob nose, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4700,
+      "hp": 1930,
       "phases": 1,
       "atks": [
        "wall",
@@ -22050,7 +22061,7 @@
       "title": "Танцор-невидимка",
       "char": "Привидение-танцор, наступает на ноги, которых у него нет.",
       "draw": "a tall elegant ghost in a tailcoat and a top hat with a wispy see-through tail, a candelabra in a white glove, waltzing down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4730,
+      "hp": 1930,
       "phases": 1,
       "atks": [
        "spiral",
@@ -22121,7 +22132,7 @@
       "title": "Хозяин замка",
       "char": "Вампир-вегетарианец, кусает только тыквы, но очень грозно.",
       "draw": "a giant cartoon vampire bat count with a tall collar cape, tiny fangs and slicked hair, riding a flying coffin, facing the viewer, 1930s cartoon villain",
-      "hp": 4760,
+      "hp": 1940,
       "phases": 1,
       "atks": [
        "swarm",
@@ -22275,7 +22286,7 @@
       "title": "Вязальщица",
       "char": "Паучиха-рукодельница, вяжет шарфы всем — даже тем, кто против.",
       "draw": "a big fluffy purple spider lady with granny glasses and knitting needles in four white gloved hands, a ball of yarn, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4790,
+      "hp": 1950,
       "phases": 1,
       "atks": [
        "ring",
@@ -22346,7 +22357,7 @@
       "title": "Ночной фонарщик",
       "char": "Светлячок-зануда, светит всем прямо в глаза.",
       "draw": "a big chubby firefly with a glowing green bulb tail, a lamplighter cap and a long pole in white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4820,
+      "hp": 1960,
       "phases": 1,
       "atks": [
        "laser",
@@ -22417,7 +22428,7 @@
       "title": "Ткач тьмы",
       "char": "Огромный паук-скряга, ловит в сети облака и пересчитывает их.",
       "draw": "a giant hairy black and red spider with eight long legs in white gloves, a top hat and a monocle, hanging from a glowing web, descending toward the viewer, 1930s cartoon villain",
-      "hp": 4850,
+      "hp": 1970,
       "phases": 1,
       "atks": [
        "mines",
@@ -22571,7 +22582,7 @@
       "title": "Тяжеловоз",
       "char": "Возит крошки и уверен, что рог у него для красоты.",
       "draw": "a big shiny brown rhinoceros beetle with a proud horn, pushing a flying wheelbarrow full of bread crumbs, propeller on its back, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4880,
+      "hp": 1970,
       "phases": 1,
       "atks": [
        "charge",
@@ -22642,7 +22653,7 @@
       "title": "Сладкоежка",
       "char": "Ест всё сладкое и делится только крошками.",
       "draw": "a chubby round pale green aphid lady with a frilly bonnet and lace apron, sticky honeydew drops on her cheeks, tiny wings, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4910,
+      "hp": 1980,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -22713,7 +22724,7 @@
       "title": "Командирша кучи",
       "char": "Командует ста тысячами муравьёв и всеми, кто мимо пролетал.",
       "draw": "a huge stern queen ant general with a feathered helmet, golden epaulettes and a long baton, big transparent wings, an army of tiny ants around her, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 4940,
+      "hp": 1990,
       "phases": 1,
       "atks": [
        "summon",
@@ -22868,7 +22879,7 @@
       "title": "Сам себе брат",
       "char": "Вечно спорит со своим отражением и всегда проигрывает.",
       "draw": "a chubby mustached penguin in a top hat flying back to back with his identical mirror twin, both facing the viewer, white gloves, twin propellers, 1930s rubber hose cartoon style",
-      "hp": 4980,
+      "hp": 2000,
       "phases": 1,
       "atks": [
        "ring",
@@ -22939,7 +22950,7 @@
       "title": "Кривое зеркало",
       "char": "Делает всех то длинными, то круглыми и хохочет до икоты.",
       "draw": "a tall wavy funhouse mirror lady with a curly golden frame like hair, ruby lipstick, rubber hose arms, her glass bending and stretching, flying down facing the viewer, 1930s cartoon",
-      "hp": 5010,
+      "hp": 2010,
       "phases": 1,
       "atks": [
        "laser",
@@ -23010,7 +23021,7 @@
       "title": "Мастер зеркал",
       "char": "Каждый раз, глядя в зеркало, влюбляется в себя заново.",
       "draw": "a huge vain peacock count with a fanned tail made of round hand mirrors, monocle, purple velvet waistcoat, beams of reflected light around him, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5040,
+      "hp": 2010,
       "phases": 1,
       "atks": [
        "laser",
@@ -23164,7 +23175,7 @@
       "title": "Пещерный сторож",
       "char": "Боится темноты, поэтому развесил кристаллы по всей пещере.",
       "draw": "a fuzzy round bat with huge ears and a tiny miner helmet with a lamp, wings spread wide, purple crystals in its claws, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5070,
+      "hp": 2020,
       "phases": 1,
       "atks": [
        "swarm",
@@ -23235,7 +23246,7 @@
       "title": "Ювелирша",
       "char": "Носит на себе столько бус, что еле летает.",
       "draw": "a plump mole lady in a velvet dress covered with gem necklaces and earrings, a jeweler loupe on one eye, flapping little bat wings, flying toward the viewer, 1930s rubber hose cartoon",
-      "hp": 5100,
+      "hp": 2030,
       "phases": 1,
       "atks": [
        "shotgun",
@@ -23306,7 +23317,7 @@
       "title": "Живой кристалл",
       "char": "Звенит от каждого чиха и ужасно обидчивый.",
       "draw": "a giant living amethyst crystal golem with a faceted purple body, glowing white eyes, tiny rubber hose arms in white gloves, sparkling shards orbiting, floating down facing the viewer, 1930s cartoon",
-      "hp": 5130,
+      "hp": 2040,
       "phases": 1,
       "atks": [
        "laser",
@@ -23460,7 +23471,7 @@
       "title": "Хранитель минут",
       "char": "Вечно опаздывает, хотя сам заводит все часы на свете.",
       "draw": "an old grumpy tortoise with a big hourglass on his shell, spectacles, a pocket watch on a chain, a propeller cap, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5170,
+      "hp": 2050,
       "phases": 1,
       "atks": [
        "balls",
@@ -23531,7 +23542,7 @@
       "title": "Тётя-будильник",
       "char": "Звенит когда вздумается и будит всех не вовремя.",
       "draw": "a round twin bell alarm clock lady with a frilly bonnet, fluttering eyelashes, rubber hose legs kicking, flying down facing the viewer, 1930s cartoon",
-      "hp": 5200,
+      "hp": 2050,
       "phases": 1,
       "atks": [
        "honk",
@@ -23602,7 +23613,7 @@
       "title": "Часовщик пустыни",
       "char": "Катает песочные часы, как жук-навозник шарик, и страшно этим гордится.",
       "draw": "a giant golden scarab beetle rolling a huge glass hourglass in front of it, jeweled shell, angry eyebrows, sand pouring all around, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5230,
+      "hp": 2060,
       "phases": 1,
       "atks": [
        "tornado",
@@ -23756,7 +23767,7 @@
       "title": "Начальник смены",
       "char": "Пыхтит громче всех труб и требует перерыв каждые пять минут.",
       "draw": "a stout walrus foreman in overalls and a hard hat, a whistle in his mouth, riding a flying steam boiler, white steam puffs, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5260,
+      "hp": 2070,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -23827,7 +23838,7 @@
       "title": "Взбивальщица",
       "char": "Взбивает облака, как подушки, а непослушных стучит скалкой.",
       "draw": "a plump sheep granny with curly wool hair and an apron, a giant egg whisk in one hand and a rolling pin in the other, riding a puffy cloud toward the viewer, 1930s cartoon",
-      "hp": 5290,
+      "hp": 2080,
       "phases": 1,
       "atks": [
        "bounce",
@@ -23898,7 +23909,7 @@
       "title": "Котёл-великан",
       "char": "Огромный паровой котёл, который мечтает стать настоящей грозой.",
       "draw": "a huge riveted steam boiler machine with angry pressure gauge eyes, a smokestack hat, pipe arms ending in white gloves, belching gray storm clouds, flying down facing the viewer, 1930s cartoon",
-      "hp": 5320,
+      "hp": 2090,
       "phases": 1,
       "atks": [
        "lightning",
@@ -24052,7 +24063,7 @@
       "title": "Учёный сухарь",
       "char": "Предсказывает погоду и ни разу не угадал.",
       "draw": "a skinny stork professor in a lab coat and goggles, holding a barometer and test tubes, propeller backpack, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5360,
+      "hp": 2090,
       "phases": 1,
       "atks": [
        "rain",
@@ -24123,7 +24134,7 @@
       "title": "Ветродуйка",
       "char": "Открывает все форточки и сама же жалуется на холод.",
       "draw": "a round-cheeked electric fan lady with a polka dot headscarf, spinning blades framing her face, puffing her cheeks, flying down facing the viewer, 1930s cartoon",
-      "hp": 5390,
+      "hp": 2100,
       "phases": 1,
       "atks": [
        "tornado",
@@ -24194,7 +24205,7 @@
       "title": "Безумный метеоролог",
       "char": "Хочет, чтобы каждый день был понедельником с ливнем.",
       "draw": "a huge mad scientist octopus with wild white hair and goggles, each tentacle holding a different weather gadget, sparks and little clouds around, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5420,
+      "hp": 2110,
       "phases": 1,
       "atks": [
        "lightning",
@@ -24348,7 +24359,7 @@
       "title": "Собиратель железок",
       "char": "Тащит к себе всё блестящее и ничего не отдаёт.",
       "draw": "a big round badger with a giant red horseshoe magnet on his back, pots, spoons and keys stuck to his fur, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5450,
+      "hp": 2120,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -24419,7 +24430,7 @@
       "title": "Неразлучные спорщицы",
       "char": "Две сестры-курицы: одна всех притягивает, другая отталкивает.",
       "draw": "two twin hen sisters joined at the wings, one bright red and one bright blue, sharing one propeller plane and pulling in opposite directions, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5490,
+      "hp": 2130,
       "phases": 1,
       "atks": [
        "eggs",
@@ -24490,7 +24501,7 @@
       "title": "Магнитный великан",
       "char": "Ржавеет от слёз, но поплакать очень любит.",
       "draw": "a giant iron golem built of bolts and horseshoe magnets with rusty orange patches, one red and one blue glowing hand, nails orbiting him, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5520,
+      "hp": 2130,
       "phases": 1,
       "atks": [
        "mines",
@@ -24644,7 +24655,7 @@
       "title": "Продавец зонтов",
       "char": "Продаёт зонтики с дырками и уверяет, что так сейчас модно.",
       "draw": "a lanky soggy otter shop clerk in a striped vest and bow tie, holding a dozen open umbrellas fanned out, rain falling around him, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5550,
+      "hp": 2140,
       "phases": 1,
       "atks": [
        "rain",
@@ -24715,7 +24726,7 @@
       "title": "Хозяйка луж",
       "char": "Обожает, когда все промочили ноги.",
       "draw": "a big gray hippo lady in a yellow raincoat and rain hat, rubber boots on all four feet, splashing muddy puddle water, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5580,
+      "hp": 2150,
       "phases": 1,
       "atks": [
        "ducks",
@@ -24786,7 +24797,7 @@
       "title": "Зонтичный маэстро",
       "char": "Самый большой зонт Барона, оживший от скуки.",
       "draw": "a gigantic living black umbrella with a curved handle mustache, angry eyes on the canopy, spokes as arms with white gloves, pouring rain all around, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5620,
+      "hp": 2160,
       "phases": 1,
       "atks": [
        "rain",
@@ -24941,7 +24952,7 @@
       "title": "Туманный горн",
       "char": "Гудит так, что чайки падают в обморок.",
       "draw": "a huge brass foghorn creature with a walrus mustache, a tiny propeller on top, white gloves cupped around its mouth, sound waves rippling, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5650,
+      "hp": 2170,
       "phases": 1,
       "atks": [
        "honk",
@@ -25012,7 +25023,7 @@
       "title": "Хитрый маячник",
       "char": "Мигает фонарём наоборот, чтобы все заблудились.",
       "draw": "a tall old pelican lighthouse keeper in a striped sweater and captain cap, holding a giant lantern with a bright beam, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5680,
+      "hp": 2180,
       "phases": 1,
       "atks": [
        "laser",
@@ -25083,7 +25094,7 @@
       "title": "Туманный капитан",
       "char": "Командует кораблём из тумана, вечно чихает и теряет треуголку.",
       "draw": "a giant misty translucent seal admiral with a bicorne hat and gold epaulettes, steering a sailing ship made of cloud, fog trails behind, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5720,
+      "hp": 2180,
       "phases": 1,
       "atks": [
        "anchor",
@@ -25237,7 +25248,7 @@
       "title": "Сажный мальчик",
       "char": "Всегда в саже и уверен, что это загар.",
       "draw": "a sooty little raccoon blacksmith apprentice with an oversized leather apron and goggles, swinging a hammer, riding a flying anvil toward the viewer, 1930s rubber hose cartoon",
-      "hp": 5750,
+      "hp": 2190,
       "phases": 1,
       "atks": [
        "balls",
@@ -25308,7 +25319,7 @@
       "title": "Хозяйка мехов",
       "char": "Раздувает огонь и сплетни одинаково хорошо.",
       "draw": "a chubby hedgehog granny in a headscarf, pumping huge leather bellows, sparks flying from her quills, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5780,
+      "hp": 2200,
       "phases": 1,
       "atks": [
        "tornado",
@@ -25379,7 +25390,7 @@
       "title": "Кузнец-громила",
       "char": "Бьёт молотом без промаха — правда, всегда по своей ноге.",
       "draw": "a huge muscular bull blacksmith with a nose ring and a leather apron, a giant glowing hammer, riding a flying anvil, sparks everywhere, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5820,
+      "hp": 2210,
       "phases": 1,
       "atks": [
        "meteor",
@@ -25533,7 +25544,7 @@
       "title": "Копуша",
       "char": "Копает день и ночь, а находит только свои старые носки.",
       "draw": "a scruffy old prospector goat with a long beard, a pickaxe and a gold pan, a lantern hanging from his horn, riding a propeller mine cart toward the viewer, 1930s rubber hose cartoon",
-      "hp": 5850,
+      "hp": 2220,
       "phases": 1,
       "atks": [
        "balls",
@@ -25604,7 +25615,7 @@
       "title": "Рудничная машинистка",
       "char": "Возит золото и никогда не тормозит.",
       "draw": "a tiny cheerful-angry steam locomotive lady with long eyelashes and a bow on her chimney, pulling carts of gold, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5880,
+      "hp": 2220,
       "phases": 1,
       "atks": [
        "charge",
@@ -25675,7 +25686,7 @@
       "title": "Хранитель сундуков",
       "char": "Огромный сундук на ножках, который кусает за пальцы.",
       "draw": "a giant living treasure chest with golden teeth, spilling coins, tiny wings and rubber hose legs, angry eyebrows, flying down facing the viewer, 1930s cartoon",
-      "hp": 5920,
+      "hp": 2230,
       "phases": 1,
       "atks": [
        "shotgun",
@@ -25829,7 +25840,7 @@
       "title": "Хитрый торговец",
       "char": "Продаёт ковры, которые улетают через минуту после покупки.",
       "draw": "a round fox merchant with a big turban and curly slippers, holding an abacus, riding a stack of flying carpets, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 5950,
+      "hp": 2240,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -25900,7 +25911,7 @@
       "title": "Хозяйка специй",
       "char": "Сыплет перец во всё, даже в компот.",
       "draw": "a plump camel lady in a colorful headscarf and big hoop earrings, jars of spices hanging from her humps, riding a carpet toward the viewer, 1930s rubber hose cartoon",
-      "hp": 5980,
+      "hp": 2250,
       "phases": 1,
       "atks": [
        "spiral",
@@ -25971,7 +25982,7 @@
       "title": "Ковровый владыка",
       "char": "Огромный ковёр, который больше всего на свете боится моли.",
       "draw": "a gigantic living flying carpet with ornate red and gold patterns, a tasseled mustache, curling edges as arms with white gloves, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6020,
+      "hp": 2260,
       "phases": 1,
       "atks": [
        "sweep",
@@ -26125,7 +26136,7 @@
       "title": "Каменный дед",
       "char": "Молчал тысячу лет, а теперь не может остановиться.",
       "draw": "a huge stone head with a long nose and heavy brows, moss patches, a palm leaf propeller on top, rubber hose arms waving, flying down facing the viewer, 1930s cartoon",
-      "hp": 6050,
+      "hp": 2270,
       "phases": 1,
       "atks": [
        "balls",
@@ -26196,7 +26207,7 @@
       "title": "Болтливый страж",
       "char": "Повторяет всё за всеми и путает слова.",
       "draw": "a big colorful macaw parrot with a feathered headdress, holding coconuts in both wings, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6090,
+      "hp": 2270,
       "phases": 1,
       "atks": [
        "feathers",
@@ -26267,7 +26278,7 @@
       "title": "Танцующий идол",
       "char": "Каменный идол, который пляшет так, что трясётся весь остров.",
       "draw": "a towering carved stone idol with a drum belly, a grass skirt, hair of bubbling lava, rubber hose arms drumming on his belly, flying down facing the viewer, 1930s cartoon",
-      "hp": 6120,
+      "hp": 2280,
       "phases": 1,
       "atks": [
        "meteor",
@@ -26421,7 +26432,7 @@
       "title": "Бородатый гребец",
       "char": "Заплетает в бороду всё подряд: рыбу, вёсла и друзей.",
       "draw": "a burly brown bear sea rover with a huge braided red beard and a horned helmet, rowing a flying longship, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6150,
+      "hp": 2290,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -26492,7 +26503,7 @@
       "title": "Хозяйка водопадов",
       "char": "Обливает холодной водой всех, кто зевает.",
       "draw": "a big round seal lady with long icy braids and a fur cape, pouring water from a giant wooden bucket, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6190,
+      "hp": 2300,
       "phases": 1,
       "atks": [
        "rain",
@@ -26563,7 +26574,7 @@
       "title": "Пожиратель селёдки",
       "char": "Морской змей, который ест только селёдку под шубой.",
       "draw": "a giant green sea serpent with a horned helmet and a droopy mustache, coils looping out of the clouds, big friendly fangs, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6220,
+      "hp": 2310,
       "phases": 1,
       "atks": [
        "anchor",
@@ -26717,7 +26728,7 @@
       "title": "Ледяной лакей",
       "char": "Подаёт всем мороженое, даже когда просят горячий чай.",
       "draw": "a tall thin penguin butler in a tailcoat and white gloves, carrying a silver tray of ice cream cones, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6260,
+      "hp": 2320,
       "phases": 1,
       "atks": [
        "hail",
@@ -26788,7 +26799,7 @@
       "title": "Хозяйка бала",
       "char": "Кружится в вальсе и замораживает всех партнёров.",
       "draw": "a graceful white arctic fox lady in a sparkling ice ballgown and a tiara, twirling with snowflakes swirling around, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6290,
+      "hp": 2320,
       "phases": 1,
       "atks": [
        "spiral",
@@ -26859,7 +26870,7 @@
       "title": "Ледяной владыка",
       "char": "Мёрзнет даже в шубе и поэтому заморозил всех вокруг.",
       "draw": "a gigantic polar bear king with an icicle crown and a frosty fur cloak, sitting on a flying ice throne, frozen breath puffing out, facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6330,
+      "hp": 2330,
       "phases": 1,
       "atks": [
        "hail",
@@ -27013,7 +27024,7 @@
       "title": "Колючий путник",
       "char": "Перекати-поле, которое всю жизнь мечтает где-нибудь остановиться.",
       "draw": "a big round tumbleweed creature in a battered wide hat and a bandana, rubber hose arms swinging a lasso, rolling down through the air facing the viewer, 1930s cartoon",
-      "hp": 6360,
+      "hp": 2340,
       "phases": 1,
       "atks": [
        "bounce",
@@ -27084,7 +27095,7 @@
       "title": "Хозяйка метлы",
       "char": "Метёт пыль не из дома, а прямо в небо.",
       "draw": "a scrawny old ostrich lady with a headscarf and goggles, sweeping with a giant broom, long dust trails, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6400,
+      "hp": 2350,
       "phases": 1,
       "atks": [
        "sweep",
@@ -27155,7 +27166,7 @@
       "title": "Командир бури",
       "char": "Огромный вихрь в мундире, у которого вечно сухо во рту.",
       "draw": "a colossal swirling sand tornado wearing a general cap and epaulettes, a big mustache of dust, angry eyes, rubber hose arms in white gloves, facing the viewer, 1930s cartoon",
-      "hp": 6430,
+      "hp": 2360,
       "phases": 1,
       "atks": [
        "tornado",
@@ -27309,7 +27320,7 @@
       "title": "Ночной дежурный",
       "char": "Думает, что уже ночь, и требует, чтобы все спали.",
       "draw": "a big round sleepy owl in a nightcap and striped pajamas, holding a candle lantern, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6460,
+      "hp": 2360,
       "phases": 1,
       "atks": [
        "feathers",
@@ -27380,7 +27391,7 @@
       "title": "Ночная мотылица",
       "char": "Зажигает фонари и гасит их, когда ей скучно.",
       "draw": "a slender purple moth lady with big dusty wings, a lampshade hat, glowing antennae, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6500,
+      "hp": 2370,
       "phases": 1,
       "atks": [
        "swarm",
@@ -27451,7 +27462,7 @@
       "title": "Пожиратель света",
       "char": "Огромная тень, которая боится только карманного фонарика.",
       "draw": "a gigantic dark shadow creature shaped like a round ink blot with glowing yellow eyes and a fiery corona ring behind it, long rubber hose arms, facing the viewer, 1930s cartoon",
-      "hp": 6530,
+      "hp": 2380,
       "phases": 1,
       "atks": [
        "laser",
@@ -27605,7 +27616,7 @@
       "title": "Ловец комет",
       "char": "Смотрит в телескоп и ничего не видит, потому что забыл снять крышку.",
       "draw": "a chubby hamster astronomer in a starry robe and a pointed cap, holding a giant brass telescope, sitting on a little rocket, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6570,
+      "hp": 2390,
       "phases": 1,
       "atks": [
        "snipe",
@@ -27676,7 +27687,7 @@
       "title": "Космическая снежница",
       "char": "Лепит снежки из звёздной пыли и кидается без предупреждения.",
       "draw": "a round fluffy white space yeti girl in a striped scarf and a glass fishbowl helmet, holding glowing blue snowballs, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6600,
+      "hp": 2400,
       "phases": 1,
       "atks": [
        "hail",
@@ -27747,7 +27758,7 @@
       "title": "Небесная гонщица",
       "char": "Носится по небу и обижается, если её не замечают.",
       "draw": "a giant blazing comet lady with a fiery face, a long streaming blue and gold tail like flowing hair, goggles on her forehead, rubber hose arms, rushing down facing the viewer, 1930s cartoon",
-      "hp": 6640,
+      "hp": 2410,
       "phases": 1,
       "atks": [
        "meteor",
@@ -27901,7 +27912,7 @@
       "title": "Хозяин колец",
       "char": "Крутит кольца планеты и сам давно закружился.",
       "draw": "a dizzy lemur ringmaster in a striped tailcoat with spiral eyes, spinning hula hoops on his arms and tail, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6670,
+      "hp": 2410,
       "phases": 1,
       "atks": [
        "ring",
@@ -27972,7 +27983,7 @@
       "title": "Космическая модница",
       "char": "Носит на шее семь колец и мечтает о восьмом.",
       "draw": "a giant elegant space snail lady with a ringed planet as her shell, a pearl necklace, sunglasses on her eyestalks, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6710,
+      "hp": 2420,
       "phases": 1,
       "atks": [
        "hail",
@@ -28043,7 +28054,7 @@
       "title": "Сонная планета",
       "char": "Огромная планета, которую разбудили посреди тысячелетнего сна.",
       "draw": "a gigantic ringed planet with a grumpy sleepy face and a nightcap, its rings spinning like a belt full of rocks, rubber hose arms in white gloves, floating down facing the viewer, 1930s cartoon",
-      "hp": 6750,
+      "hp": 2430,
       "phases": 1,
       "atks": [
        "meteor",
@@ -28197,7 +28208,7 @@
       "title": "Небесный уборщик",
       "char": "Засасывает всё подряд, а потом ищет свои тапочки.",
       "draw": "a big old-fashioned 1930s vacuum cleaner creature with a long hose trunk, angry headlight eyes, a dust bag belly, socks swirling around, flying down facing the viewer, rubber hose cartoon",
-      "hp": 6780,
+      "hp": 2440,
       "phases": 1,
       "atks": [
        "tornado",
@@ -28268,7 +28279,7 @@
       "title": "Собирательница всего",
       "char": "Подбирает всё потерянное и ни за что не отдаёт.",
       "draw": "a large magpie lady in a shawl with a carpet bag overflowing with mittens, keys, buttons and teacups, flying down facing the viewer, 1930s rubber hose cartoon",
-      "hp": 6820,
+      "hp": 2450,
       "phases": 1,
       "atks": [
        "shotgun",
@@ -28339,7 +28350,7 @@
       "title": "Повелитель вихря",
       "char": "Крутится волчком так давно, что забыл, как остановиться.",
       "draw": "a gigantic spinning top villain with a dark purple swirl body, a monocle and a top hat, a cape fluttering in the vortex, rubber hose arms, glowing eyes, facing the viewer, 1930s cartoon",
-      "hp": 6850,
+      "hp": 2460,
       "phases": 1,
       "atks": [
        "spiral",
@@ -28493,7 +28504,7 @@
       "title": "Мастер путаницы",
       "char": "Старый крот, который говорит «здравствуйте», когда уходит.",
       "draw": "a plump brown mole in a striped nightcap flying upside down on an inverted umbrella, round spectacles worn on his chin, white gloves, cheeky grin, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 6890,
+      "hp": 2460,
       "phases": 1,
       "atks": [
        "bounce",
@@ -28564,7 +28575,7 @@
       "title": "Цирковая акробатка",
       "char": "Фламинго, которая сто лет стоит на голове и всем советует.",
       "draw": "a pink flamingo acrobat standing on her head atop a spinning striped trapeze plane, frilly tutu, long eyelashes, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 6920,
+      "hp": 2470,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -28635,7 +28646,7 @@
       "title": "Учёный навыворот",
       "char": "Филин-изобретатель, вывернувший мир наизнанку ради научного интереса.",
       "draw": "a huge grey owl professor in an inside-out lab coat flying an upside-down gyrocopter with propellers underneath, glasses upside down, tangled wires, giant goggles, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 6960,
+      "hp": 2480,
       "phases": 1,
       "atks": [
        "spiral",
@@ -28789,7 +28800,7 @@
       "title": "Великий стиратель",
       "char": "Резиновый ластик, который стирает всё, что ему не нравится, — а не нравится ему всё.",
       "draw": "a chunky pink rubber eraser with angry pie-cut eyes and a tiny moustache, flying on crumbs of rubber, white gloves rubbing hands, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7000,
+      "hp": 2490,
       "phases": 1,
       "atks": [
        "sweep",
@@ -28860,7 +28871,7 @@
       "title": "Каллиграфиня",
       "char": "Строгая перьевая ручка, ставит двойки даже облакам.",
       "draw": "a tall elegant fountain pen lady with a golden nib nose, wearing a lace collar and tiny spectacles, dripping ink, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7030,
+      "hp": 2500,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -28931,7 +28942,7 @@
       "title": "Художник тьмы",
       "char": "Огромная чернильница, мечтает нарисовать мир без единого цветного пятнышка.",
       "draw": "a giant round glass inkwell with a beret and a curly moustache, ink sloshing inside, waving many brushes with long rubber arms, spilling black waves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7070,
+      "hp": 2510,
       "phases": 1,
       "atks": [
        "swarm",
@@ -29085,7 +29096,7 @@
       "title": "Портниха-ножницы",
       "char": "Острые ножницы, которые вырезают снежинки из всего подряд.",
       "draw": "a pair of shiny silver scissors with a flowery bonnet and ruby red handles shaped like round eyeglasses, snipping wildly with white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7100,
+      "hp": 2510,
       "phases": 1,
       "atks": [
        "snipe",
@@ -29156,7 +29167,7 @@
       "title": "Складной командир",
       "char": "Бумажная гармошка-генерал, раздувается от важности и громко хлопает.",
       "draw": "a long folded paper accordion soldier with a paper hat and paper medals, stretching and squashing as he flies, white gloves saluting, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7140,
+      "hp": 2520,
       "phases": 1,
       "atks": [
        "mines",
@@ -29227,7 +29238,7 @@
       "title": "Тысяча складок",
       "char": "Бумажный дракон, сложенный из ста тысяч квитанций Барона.",
       "draw": "a giant red and gold origami dragon with sharp folded scales, paper lantern eyes glowing, long fluttering paper tail, flying downward with jaws open, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7180,
+      "hp": 2530,
       "phases": 1,
       "atks": [
        "spiral",
@@ -29381,7 +29392,7 @@
       "title": "Мастерица петель",
       "char": "Бабуля, которая вяжет носки для всего неба и не даёт никому улететь без шарфика.",
       "draw": "a sweet old sheep granny in a rocking chair airship, two huge knitting needles clacking, round glasses, shawl flapping, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7210,
+      "hp": 2540,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -29452,7 +29463,7 @@
       "title": "Шерстяная гурманша",
       "char": "Моль, для которой любой свитер — праздничный торт.",
       "draw": "a fat fluffy grey moth with lacy wings full of holes, napkin tied around her neck, holding a knife and fork, big hungry pie-cut eyes, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7250,
+      "hp": 2550,
       "phases": 1,
       "atks": [
        "swarm",
@@ -29523,7 +29534,7 @@
       "title": "Свитерный исполин",
       "char": "Огромный вязаный медведь, распускает дороги ниточка за ниточкой.",
       "draw": "a giant knitted teddy bear villain made of patchwork wool, button eyes glaring, loose threads flying, holding a giant crochet hook, flying downward on a yarn balloon, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7290,
+      "hp": 2560,
       "phases": 1,
       "atks": [
        "bounce",
@@ -29677,7 +29688,7 @@
       "title": "Мастер слепков",
       "char": "Пластилиновый бегемот, который лепит себе новый нос каждые пять минут.",
       "draw": "a round lavender plasticine hippo with a lopsided hand-sculpted nose and fingerprint dents, flying on clay wings, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7320,
+      "hp": 2570,
       "phases": 1,
       "atks": [
        "bounce",
@@ -29748,7 +29759,7 @@
       "title": "Скульпторша",
       "char": "Острая лопаточка для лепки, всех режет на ровные кусочки.",
       "draw": "a tall wooden sculpting tool lady with a sharp wavy blade, wearing an artist smock and beret, clay smudges everywhere, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7360,
+      "hp": 2570,
       "phases": 1,
       "atks": [
        "sweep",
@@ -29819,7 +29830,7 @@
       "title": "Пластилиновый вождь",
       "char": "Огромный разноцветный ком, который всё прилипшее считает своим.",
       "draw": "a giant multicolor plasticine blob with swirled stripes, many stretchy arms and a pirate bandana, stolen objects stuck in its body, angry pie-cut eyes, flying down, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7400,
+      "hp": 2580,
       "phases": 1,
       "atks": [
        "summon",
@@ -29973,7 +29984,7 @@
       "title": "Хозяин пружины",
       "char": "Медный ключик, без конца всех заводит и сам заводится.",
       "draw": "a big brass wind-up key with a round head shaped like a face, twirling its own handle, bow tie and white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7430,
+      "hp": 2590,
       "phases": 1,
       "atks": [
        "spiral",
@@ -30044,7 +30055,7 @@
       "title": "Оперная канарейка",
       "char": "Канарейка-певица, которая берёт такие высокие ноты, что трескаются облака.",
       "draw": "a plump yellow canary opera diva in a ruffled gown and pearl necklace, beak open in a loud aria, sound waves around her, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7470,
+      "hp": 2600,
       "phases": 1,
       "atks": [
        "honk",
@@ -30115,7 +30126,7 @@
       "title": "Барабанный командир",
       "char": "Заводной солдатик-барабанщик размером с дом, марширует даже по воздуху.",
       "draw": "a giant wind-up toy soldier drummer with a tall red busby hat, huge drum on his belly, brass key spinning in his back, drumsticks raised, flying downward, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7510,
+      "hp": 2610,
       "phases": 1,
       "atks": [
        "wall",
@@ -30269,7 +30280,7 @@
       "title": "Сонный сторож",
       "char": "Морж в ночном колпаке, который зевает так, что засыпают даже облака.",
       "draw": "an old sleepy walrus in a long striped nightcap and pajamas flying in a bed with propellers, holding a candle, huge yawn, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7540,
+      "hp": 2620,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -30340,7 +30351,7 @@
       "title": "Королева подушек",
       "char": "Огромная пуховая перина, которая обожает подушечные драки.",
       "draw": "a giant fluffy feather duvet lady with ruffled lace edges and a flowery nightgown pattern, feathers bursting from her, cheeky grin, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7580,
+      "hp": 2620,
       "phases": 1,
       "atks": [
        "feathers",
@@ -30411,7 +30422,7 @@
       "title": "Ночная надзирательница",
       "char": "Огромная сова, которая никогда не спит и всем мешает уснуть.",
       "draw": "a huge midnight blue owl with enormous wide-open glowing yellow eyes, dark circles under them, holding two loud alarm clocks, wings spread wide, flying downward, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7620,
+      "hp": 2630,
       "phases": 1,
       "atks": [
        "snipe",
@@ -30565,7 +30576,7 @@
       "title": "Повелитель скрипов",
       "char": "Длинная тень, которая шуршит в углах и пугает фонариками.",
       "draw": "a tall stretchy purple shadow creature with long rubber arms, glowing white eyes and a big toothy grin, holding a broken flashlight, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7650,
+      "hp": 2640,
       "phases": 1,
       "atks": [
        "zigzag",
@@ -30636,7 +30647,7 @@
       "title": "Хранительница чулана",
       "char": "Мохнатая паучиха с восемью тапочками, ворчит и плетёт страшные сказки.",
       "draw": "a fuzzy black spider aunt with eight fluffy slippers, a hairnet and curlers, knitting a web with four needles, many pie-cut eyes, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7690,
+      "hp": 2650,
       "phases": 1,
       "atks": [
        "swarm",
@@ -30707,7 +30718,7 @@
       "title": "Бука-всебука",
       "char": "Гигантская бука, которая сама до смерти боится щекотки.",
       "draw": "a giant shaggy purple monster with many eyes, horns made of bedsprings, big claws in white gloves, mouth full of goofy teeth, flying down from a dark storm cloud, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7730,
+      "hp": 2660,
       "phases": 1,
       "atks": [
        "summon",
@@ -30861,7 +30872,7 @@
       "title": "Опоздавший рыцарь",
       "char": "Рыцарь, который на тысячу лет опоздал на турнир и очень злится.",
       "draw": "a clumsy armored knight riding a flying rusty steam tram, lance tipped with an alarm clock, visor creaking open, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7770,
+      "hp": 2670,
       "phases": 1,
       "atks": [
        "charge",
@@ -30932,7 +30943,7 @@
       "title": "Робот из будущего",
       "char": "Хромированная дама-робот, всё знает наперёд, но всегда ошибается.",
       "draw": "a shiny chrome robot lady with a fin hairstyle, antenna earrings, round porthole eyes and rocket boots, holding a ray gun with white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7800,
+      "hp": 2680,
       "phases": 1,
       "atks": [
        "laser",
@@ -31003,7 +31014,7 @@
       "title": "Повелитель минут",
       "char": "Гигантские карманные часы, которые решили, что всё время принадлежит им.",
       "draw": "a giant cracked golden pocket watch count with a monocle, clock hands like moustaches, gears spilling out, swinging chain arms, flying downward, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7840,
+      "hp": 2680,
       "phases": 1,
       "atks": [
        "spiral",
@@ -31157,7 +31168,7 @@
       "title": "Пограничник",
       "char": "Железный бульдог-охранник, проверяет пропуска даже у ветра.",
       "draw": "a stocky iron bulldog sergeant in a riveted helmet riding a clanking tin propeller tank, whistle in mouth, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7880,
+      "hp": 2690,
       "phases": 1,
       "atks": [
        "cannons",
@@ -31228,7 +31239,7 @@
       "title": "Сварливая калитка",
       "char": "Огромные ворота-старушка, скрипят на всех, кто проходит мимо.",
       "draw": "a huge creaky iron gate lady with rusty hinges like earrings, a padlock nose and a bonnet of barbed gears, flying on chains, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7920,
+      "hp": 2700,
       "phases": 1,
       "atks": [
        "wall",
@@ -31299,7 +31310,7 @@
       "title": "Начальник бастионов",
       "char": "Гигантский поршневой робот, который пыхтит громче паровоза и командует всеми гайками.",
       "draw": "a giant steam-powered piston robot commander with a tall chimney hat, pistons pumping on his shoulders, glowing furnace belly, gear medals, flying on rotor blades, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7950,
+      "hp": 2710,
       "phases": 1,
       "atks": [
        "cannons",
@@ -31453,7 +31464,7 @@
       "title": "Морской задира",
       "char": "Барракуда-боцман, свистит в дудку и ругается солёными словечками.",
       "draw": "a long toothy barracuda bosun in a sailor cap and striped shirt, blowing a brass whistle, riding a stormy wave airship, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 7990,
+      "hp": 2720,
       "phases": 1,
       "atks": [
        "anchor",
@@ -31524,7 +31535,7 @@
       "title": "Морская колдунья",
       "char": "Хитрая каракатица, прячется в своих чернилах и хихикает.",
       "draw": "a purple cuttlefish witch with a pearl crown, wavy tentacles holding seashell lanterns, squirting dark ink clouds, sly pie-cut eyes, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8030,
+      "hp": 2730,
       "phases": 1,
       "atks": [
        "bubbles",
@@ -31595,7 +31606,7 @@
       "title": "Повелитель штормов",
       "char": "Гигантский кит-броненосец, на спине которого вечно гремит гроза.",
       "draw": "a colossal armored storm whale admiral with a captain hat, cannons on his sides, thundercloud fountain spout with lightning, anchor chains hanging, flying downward, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8070,
+      "hp": 2730,
       "phases": 1,
       "atks": [
        "anchor",
@@ -31749,7 +31760,7 @@
       "title": "Чумазый кочегар",
       "char": "Енот-кочегар, перемазан сажей и обожает подбрасывать угольки.",
       "draw": "a soot-covered raccoon stoker with a shovel full of coals, flying in a smoking coal cart with a chimney, grimy cap, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8110,
+      "hp": 2740,
       "phases": 1,
       "atks": [
        "shotgun",
@@ -31820,7 +31831,7 @@
       "title": "Хозяйка печей",
       "char": "Чугунная кочерга-тётушка, ворошит угли и ворчит на сквозняки.",
       "draw": "a tall black cast-iron poker lady with a hooked nose, an apron of soot, holding a smoking pan, curly smoke hair, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8140,
+      "hp": 2750,
       "phases": 1,
       "atks": [
        "tornado",
@@ -31891,7 +31902,7 @@
       "title": "Огнедышащий пепел",
       "char": "Огромный дракон из золы и углей, всё время кашляет дымом.",
       "draw": "a giant ash dragon made of grey cinders with glowing ember cracks, smoky wings, burning eyes, coughing clouds of smoke, flying downward, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8180,
+      "hp": 2760,
       "phases": 1,
       "atks": [
        "meteor",
@@ -32046,7 +32057,7 @@
       "title": "Хранитель тупиков",
       "char": "Добродушный рогатый бычок, сам сто лет ищет выход и всех путает.",
       "draw": "a fluffy grey storm bull with cloud horns and a lost map in his hands, ring in his nose, confused pie-cut eyes, flying on cloud hooves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8220,
+      "hp": 2770,
       "phases": 1,
       "atks": [
        "charge",
@@ -32117,7 +32128,7 @@
       "title": "Хитрый компас",
       "char": "Компас-обманщица, всегда показывает куда угодно, только не туда.",
       "draw": "a round brass compass lady with a spinning needle nose, wink eye, a feather boa, flying on four little propellers, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8260,
+      "hp": 2780,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -32188,7 +32199,7 @@
       "title": "Туманный страж",
       "char": "Огромная туча с сотней дверей, за каждой из которых — подвох.",
       "draw": "a giant brooding storm cloud guardian covered in many little doors and windows, long misty arms holding lanterns, lightning moustache, glaring eyes, flying downward, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8300,
+      "hp": 2790,
       "phases": 1,
       "atks": [
        "summon",
@@ -32342,7 +32353,7 @@
       "title": "Завскладом",
       "char": "Хомяк-кладовщик, который запасает ядра за щеками.",
       "draw": "a chubby hamster quartermaster with huge cheeks stuffed with cannonballs, clipboard and pencil, flying in an armored supply cart, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8340,
+      "hp": 2790,
       "phases": 1,
       "atks": [
        "balls",
@@ -32413,7 +32424,7 @@
       "title": "Пушечная дама",
       "char": "Пузатая мортира в кружевном чепце, обожает громкие салюты.",
       "draw": "a squat round mortar cannon lady wearing a frilly lace bonnet and pearl necklace, smoke puffing from her mouth, sitting on a wheeled cart with propellers, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8370,
+      "hp": 2800,
       "phases": 1,
       "atks": [
        "cannons",
@@ -32484,7 +32495,7 @@
       "title": "Ходячая крепость",
       "char": "Огромный броненосец-танк, на спине у которого целый склад пушек.",
       "draw": "a giant armadillo field marshal with a riveted armored shell covered in cannons and rocket tubes, spiked helmet, medals, monocle, flying on rumbling rotors, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8410,
+      "hp": 2810,
       "phases": 1,
       "atks": [
        "cannons",
@@ -32638,7 +32649,7 @@
       "title": "Причальный великан",
       "char": "Длинная причальная мачта, привязывает к себе всё, что пролетает мимо.",
       "draw": "a very tall skinny mooring mast creature with a lantern head, long rope arms and anchor hooks, a sailor cap, flying on a small balloon, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8450,
+      "hp": 2820,
       "phases": 1,
       "atks": [
        "anchor",
@@ -32709,7 +32720,7 @@
       "title": "Бортмеханичка",
       "char": "Шустрая стрекоза-механик с пропеллерами вместо крыльев и масленкой в руке.",
       "draw": "a sassy dragonfly mechanic girl with four spinning propellers instead of wings, aviator goggles, oil can and wrench, grease on her cheek, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8490,
+      "hp": 2830,
       "phases": 1,
       "atks": [
        "tornado",
@@ -32780,7 +32791,7 @@
       "title": "Небесный броненосец",
       "char": "Огромный цеппелин-кит с пушками, который пыхтит и раздувается от гордости.",
       "draw": "a colossal grey zeppelin with a grumpy face on its nose, golden rivets, rows of cannons on its gondola, smoke stacks, red fins, tiny crew waving, flying downward, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8530,
+      "hp": 2840,
       "phases": 1,
       "atks": [
        "cannons",
@@ -32934,7 +32945,7 @@
       "title": "Ночной патруль",
       "char": "Старый луноход-ворчун на шести колёсах, светит прожектором всем в глаза.",
       "draw": "a grumpy six-wheeled lunar rover with a searchlight head, antenna eyebrows, robotic claw arms and a tiny rocket booster, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8570,
+      "hp": 2850,
       "phases": 1,
       "atks": [
        "snipe",
@@ -33005,7 +33016,7 @@
       "title": "Тёмный гений",
       "char": "Летучая мышь-учёная, изобрела прибор, который выключает рассвет.",
       "draw": "a slick black bat scientist lady in a lab coat and big round goggles, holding a strange ray device with tubes, test tubes on her belt, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8610,
+      "hp": 2850,
       "phases": 1,
       "atks": [
        "laser",
@@ -33076,7 +33087,7 @@
       "title": "Лунный великан",
       "char": "Огромный каменный лунный голем, проснулся злым и с кратером на лбу.",
       "draw": "a giant grey moon rock golem with glowing blue crater eyes, dusty space cape, holding a huge crescent shaped shield, small meteors orbiting him, flying downward, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8650,
+      "hp": 2860,
       "phases": 1,
       "atks": [
        "meteor",
@@ -33230,7 +33241,7 @@
       "title": "Ветреный хулиган",
       "char": "Хулиганистый смерч-мальчишка, крутит всё подряд и сам кружится до икоты.",
       "draw": "a skinny spinning tornado boy with a backwards cap, mischievous grin, debris swirling around him, stretchy windy arms, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8690,
+      "hp": 2870,
       "phases": 1,
       "atks": [
        "tornado",
@@ -33301,7 +33312,7 @@
       "title": "Хозяйка непогоды",
       "char": "Ворчливая туча-тётушка, всегда в плохом настроении и с градом в сумочке.",
       "draw": "a stout dark storm cloud auntie with a hat full of hailstones, an umbrella that shoots lightning, a scowling face and pearl earrings of ice, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8720,
+      "hp": 2880,
       "phases": 1,
       "atks": [
        "hail",
@@ -33372,7 +33383,7 @@
       "title": "Сердце бури",
       "char": "Громадный грозовой дух, через которого проходят все молнии мира.",
       "draw": "a gigantic thunder spirit made of swirling black clouds with a crown of lightning bolts, glowing yellow eyes, huge windy arms, hailstones orbiting, flying downward, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8760,
+      "hp": 2890,
       "phases": 1,
       "atks": [
        "lightning",
@@ -33527,7 +33538,7 @@
       "title": "Хранительница ключей",
       "char": "Сорока-ключница, у которой связка из тысячи ключей и ни одного правильного.",
       "draw": "a sly magpie key-keeper lady with a huge jangling ring of keys, black and white feathers, a lace apron, a lantern in her claw, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8800,
+      "hp": 2900,
       "phases": 1,
       "atks": [
        "boomerang",
@@ -33598,7 +33609,7 @@
       "title": "Упрямый страж",
       "char": "Полосатый шлагбаум-генерал, говорит только «нельзя» и «не положено».",
       "draw": "a striped red and white barrier gate general with a tall bearskin hat, big moustache, sentry box body, waving a baton, iron boots, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8840,
+      "hp": 2910,
       "phases": 1,
       "atks": [
        "wall",
@@ -33669,7 +33680,7 @@
       "title": "Живые ворота",
       "char": "Гигантские каменные ворота с лицом, которые не открывались тысячу лет.",
       "draw": "giant living stone gates with a scowling carved face, iron bolts like teeth, chains for arms, gargoyles on its shoulders, lightning rods on top, flying downward, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8880,
+      "hp": 2910,
       "phases": 1,
       "atks": [
        "wall",
@@ -33823,7 +33834,7 @@
       "title": "Дворецкий Барона",
       "char": "Надутый попугай-дворецкий, объявляет каждую атаку торжественным голосом.",
       "draw": "a pompous red and green parrot butler in a black tailcoat and white bow tie, carrying a silver tray with thunder bombs, nose held high, monocle, flying on a small storm cloud, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8920,
+      "hp": 2920,
       "phases": 1,
       "atks": [
        "feathers",
@@ -33894,7 +33905,7 @@
       "title": "Гувернантка Барона",
       "char": "Строгая гриф-гувернантка, которая воспитала Барона и до сих пор зовёт его «пупсик».",
       "draw": "a tall stern vulture governess in a high-collared purple dress, hair in a tight bun, holding a lightning umbrella and a ruler, dark mist trailing, white gloves, facing the viewer, 1930s rubber hose cartoon villain",
-      "hp": 8960,
+      "hp": 2930,
       "phases": 1,
       "atks": [
        "crows",
@@ -33965,7 +33976,7 @@
       "title": "Владыка гроз",
       "char": "Финальная форма Барона: огромный грозовой император, который просто очень хотел, чтобы его кто-нибудь любил.",
       "draw": "a colossal moustached villain baron made of black thunderclouds, a crown of lightning, glowing yellow eyes, white gloves, cape of rain, facing the viewer, 1930s cartoon villain",
-      "hp": 9000,
+      "hp": 2940,
       "phases": 1,
       "atks": [
        "lightning",

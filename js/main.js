@@ -419,7 +419,11 @@ function drawResults() {
       ctx.save(); ctx.globalAlpha = a;
       card(W / 2, y0 + 165, 560, 150, true, false);
       if (r.reward.kind !== 'coins') drawRewardIcon(r.reward, W / 2 - 200, y0 + 165, 110, false);
-      wrapText(rewardName(r.reward), W / 2 + 60, y0 + 145, 28, 380, '#c2410c', 32, { stroke: 0 });
+      const nl = wrapText(rewardName(r.reward), W / 2 + 60, y0 + 145, 28, 380, '#c2410c', 32, { stroke: 0 });
+      // насколько награда лучше того, что стоит сейчас
+      const rw = r.reward, it = rw.kind === 'attack' ? attackDef(rw.id) : rw.kind === 'super' ? superDef(rw.id) : rw.kind === 'plane' ? planeDef(rw.id) : null;
+      const cur = rw.kind === 'attack' ? attackDef(SAVE.attack) : rw.kind === 'super' && it ? superDef(SAVE.supers[it.tier - 1]) : rw.kind === 'plane' ? planeDef(SAVE.plane) : null;
+      if (it && it.rating && cur && cur.rating && cur.id !== it.id) { const dl = Math.round((it.rating / cur.rating - 1) * 100); text((dl >= 0 ? '▲ +' : '▼ ') + dl + '% к вашей · Сила ' + it.rating, W / 2 + 60, y0 + 150 + nl * 32, 22, dl >= 0 ? '#1f9d3a' : '#d12a1a', { stroke: 0, font: 'n' }); }
       ctx.restore();
     } else text(r.stars < 3 ? (r.hits > 1 ? '★ за полёт почти без попаданий' : '★ за 70% сбитых врагов') : 'Идеально!', W / 2, y0 + 165, 26, '#7a5a3a', { stroke: 0 });
     if (r.num === 3) text('Барон сбежал в мир 2! В погоню!', W / 2, y0 + 265, 26, '#c2410c', { stroke: 0 });

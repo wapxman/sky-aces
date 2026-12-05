@@ -183,11 +183,11 @@ function bossDmgMul(b, x, y) {
   if (!b.R) return 1;
   let m = 1;
   const W_ = b.R.weak;
-  if (W_ === 'window') m = b.openT > 0 ? 1.5 : 0.45;
-  else if (W_ === 'tired') m = b.tiredT > 0 ? 2.2 : 0.85;
+  if (W_ === 'window') m = b.openT > 0 ? 1.5 : 0.6;
+  else if (W_ === 'tired') m = b.tiredT > 0 ? 2.2 : 0.95;
   else if (W_ === 'spot') {
     const sx = b.x + b.R.spot[0] * b.rx, sy = b.y + b.R.spot[1] * b.ry, rr = Math.max(48, Math.min(b.rx, b.ry) * 0.42);
-    m = x !== undefined && dist2(x, y, sx, sy) < rr * rr ? 2.2 : 0.6;
+    m = x !== undefined && dist2(x, y, sx, sy) < rr * rr ? 2.0 : 0.75;
   }
   if (b.qz) m *= QUIRK[b.qz.name].mul;
   return m;

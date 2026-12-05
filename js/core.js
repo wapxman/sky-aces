@@ -171,17 +171,18 @@ function scClear(prefix) {
   for (const [k, v] of SC.map) if (!prefix || k.startsWith(prefix)) { SC.map.delete(k); SC.px -= v.width * v.height; }
 }
 // холст кадра: f — кадр атласа, ph — высота в пикселях экрана (уже округлена по шагу)
-function frameCanvas(key, i, f, ph, white) {
-  const ck = key + '|' + i + '|' + ph + (white === 'd' ? 'd' : white ? 'w' : '');
+function frameCanvas(key, i, f, ph, white, sq) {
+  sq = sq || 1;   // растяжка по ширине (лучи, лазеры) — тоже печётся заранее
+  const ck = key + '|' + i + '|' + ph + (sq !== 1 ? 'x' + sq.toFixed(3) : '') + (white === 'd' ? 'd' : white ? 'w' : '');
   let c = scGet(ck);
   if (c) return c;
   if (white) {
-    const base = frameCanvas(key, i, f, ph, false); if (!base) return null;
+    const base = frameCanvas(key, i, f, ph, false, sq); if (!base) return null;
     c = darkOrWhite(base, white === 'd');
   } else {
     const img = ATLAS.pages[f.p]; if (!img) return null;
     const k = ph / f.h;
-    c = document.createElement('canvas'); c.width = Math.max(1, Math.round(f.w * k)); c.height = Math.max(1, ph);
+    c = document.createElement('canvas'); c.width = Math.max(1, Math.round(f.w * k * sq)); c.height = Math.max(1, ph);
     const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, c.width, c.height);
   }
@@ -219,9 +220,13 @@ function spr(key, i, x, y, size, opts) {
   // высота в пикселях экрана с учётом растяжения по вертикали, шаг 4 %
   const m = VIEW.scale * VIEW.dpr * Math.abs(o.sy || 1);
   const ph = Math.max(2, Math.round(Math.exp(Math.round(Math.log(Math.max(2, h * m)) / LOG_Q) * LOG_Q)));
-  const c = ph <= 1400 && !NOSC ? frameCanvas(key, i, f, ph, false) : null;
-  const dx = -w / 2 + f.ox * k, dy = -h / 2 + f.oy * k;
-  const sx = (o.sx || 1) * (o.flip ? -1 : 1), sy = o.sy || 1;
+  // растяжка по ширине без поворота — печём уже растянутый кадр (иначе каждый кадр растягивается заливка)
+  const sxa = Math.abs(o.sx || 1), bsx = !o.rot && sxa > 1.04 && sxa < 9 && f.w * k * sxa * VIEW.scale * VIEW.dpr < 2400;
+  const sq = bsx ? Math.exp(Math.round(Math.log(sxa) / LOG_Q) * LOG_Q) : 1;
+  const c = ph <= 1400 && !NOSC ? frameCanvas(key, i, f, ph, false, sq) : null;
+  const ws = c && bsx ? sxa : 1;
+  const dx = (-w / 2 + f.ox * k) * ws, dy = -h / 2 + f.oy * k;
+  const sx = (c && bsx ? 1 : (o.sx || 1)) * (o.flip ? -1 : 1), sy = o.sy || 1;
   const plain = !o.rot && sx === 1 && sy === 1;
   let a0;
   if (plain) { if (o.alpha !== undefined) { a0 = ctx.globalAlpha; ctx.globalAlpha = a0 * o.alpha; } ctx.translate(x, y); }
@@ -231,13 +236,13 @@ function spr(key, i, x, y, size, opts) {
     if (sx !== 1 || sy !== 1) ctx.scale(sx, sy);
     if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
   }
-  if (c && (o.dark || DARK_ICONS)) ctx.drawImage(frameCanvas(key, i, f, ph, 'd') || c, dx, dy, w, h);
-  else if (c) ctx.drawImage(c, dx, dy, w, h);
+  if (c && (o.dark || DARK_ICONS)) ctx.drawImage(frameCanvas(key, i, f, ph, 'd', sq) || c, dx, dy, w * ws, h);
+  else if (c) ctx.drawImage(c, dx, dy, w * ws, h);
   else ctx.drawImage(ATLAS.pages[f.p], f.x, f.y, f.w, f.h, dx, dy, w, h);
   if (o.white) {
-    const wc = c ? frameCanvas(key, i, f, ph, true) : null;
+    const wc = c ? frameCanvas(key, i, f, ph, true, sq) : null;
     if (!c) { const wp = whitePage(f.p); if (wp) { const ga = ctx.globalAlpha; ctx.globalAlpha = ga * o.white; ctx.drawImage(wp, f.x, f.y, f.w, f.h, dx, dy, w, h); ctx.globalAlpha = ga; } }
-    if (wc) { const ga = ctx.globalAlpha; ctx.globalAlpha = ga * o.white; ctx.drawImage(wc, dx, dy, w, h); ctx.globalAlpha = ga; }
+    if (wc) { const ga = ctx.globalAlpha; ctx.globalAlpha = ga * o.white; ctx.drawImage(wc, dx, dy, w * ws, h); ctx.globalAlpha = ga; }
   }
   if (plain) { ctx.translate(-x, -y); if (a0 !== undefined) ctx.globalAlpha = a0; }
   else ctx.restore();
