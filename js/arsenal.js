@@ -20,7 +20,7 @@ function planeLives(pl) { return TUNE.lives[pl.cls] || pl.lives || 4; }
 // что открыто у игрока
 function isOwned(kind, it) {
   if (!it) return false;
-  if (QS.get('dev') === 'all') return true;
+  if (ALL_OPEN) return true;
   if (!it.price && (it.unlock === null || it.unlock === undefined)) return true;
   return SAVE.owned[kind].includes(it.id);
 }
@@ -46,13 +46,13 @@ function projSpr(A) {
 }
 function attackIcon(A, x, y, size) {
   const sh = 'atki' + (1 + Math.floor(A.proj / 16));
-  if (has(sh)) { spr(sh, A.proj % 16, x, y, size); return; }
+  if (has(sh)) { sprIcon(sh, A.proj % 16, x, y, size); return; }
   const ps = projSpr(A);
   spr(ps[0], ps[1], x, y, size * 0.9, { rot: A.pattern === 'homing' ? 0 : 0 });
 }
 function superIcon(S, x, y, size) {
   const sh = 'supi' + (1 + Math.floor(S.icon / 16));
-  if (has(sh)) { spr(sh, S.icon % 16, x, y, size); return; }
+  if (has(sh)) { sprIcon(sh, S.icon % 16, x, y, size); return; }
   const fb = { 1: 14, 2: 13, 3: 12 }[S.tier];
   spr('shots_player', fb, x, y, size * 0.85);
 }

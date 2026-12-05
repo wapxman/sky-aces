@@ -13,10 +13,16 @@ function softHit(t) {
 function scrollUpdate(d, max, key) {
   key = key || 'scroll';
   if (d[key] === undefined) d[key] = 0;
+  const vk = '_v' + key;
   if (INPUT.down && !INPUT.onUi) {
-    if (d._lastY !== undefined && INPUT.moved) d[key] -= (INPUT.y - d._lastY);
+    if (d._lastY !== undefined && INPUT.moved) { const dy = INPUT.y - d._lastY; d[key] -= dy; d[vk] = dy * 0.7 + (d[vk] || 0) * 0.3; }
+    else d[vk] = 0;
     d._lastY = INPUT.y;
-  } else d._lastY = undefined;
+  } else {
+    d._lastY = undefined;
+    // инерция: список докатывается после того, как палец отпущен
+    if (Math.abs(d[vk] || 0) > 0.4) { d[key] -= d[vk]; d[vk] *= 0.93; } else d[vk] = 0;
+  }
   if (INPUT.wheel) { d[key] += INPUT.wheel * 0.8; INPUT.wheel = 0; }
   d[key] = clamp(d[key], 0, Math.max(0, max));
   return d[key];
@@ -24,9 +30,22 @@ function scrollUpdate(d, max, key) {
 
 // ---------- общие кусочки ----------
 function card(x, y, w, h, sel, locked) {
+  const f = frameOf('ui_parts', 3);
+  if (f && ATLAS.pages[f.p]) {
+    const c = baked('card' + w + 'x' + h + (sel ? 's' : '') + (locked ? 'l' : ''), w, h, g => {
+      g.drawImage(ATLAS.pages[f.p], f.x, f.y, f.w, f.h, 0, 0, w, h);
+      g.translate(w / 2, h / 2); cardMarks(g, w, h, sel, locked); return true;
+    });
+    blit(c, x - w / 2, y - h / 2, w, h); return;
+  }
   panel(x, y, w, h);
-  if (sel) { ctx.save(); ctx.strokeStyle = '#ffb23e'; ctx.lineWidth = 7; roundRect(x - w / 2 + 6, y - h / 2 + 6, w - 12, h - 12, 18); ctx.stroke(); ctx.restore(); }
-  if (locked) { ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#2a1608'; roundRect(x - w / 2 + 8, y - h / 2 + 8, w - 16, h - 16, 16); ctx.fill(); ctx.restore(); }
+  ctx.save(); ctx.translate(x, y); cardMarks(ctx, w, h, sel, locked); ctx.restore();
+}
+function cardMarks(g, w, h, sel, locked) {
+  const x = 0, y = 0;
+  const rr = (X, Y, W_, H_, r) => { g.beginPath(); g.moveTo(X + r, Y); g.arcTo(X + W_, Y, X + W_, Y + H_, r); g.arcTo(X + W_, Y + H_, X, Y + H_, r); g.arcTo(X, Y + H_, X, Y, r); g.arcTo(X, Y, X + W_, Y, r); g.closePath(); };
+  if (sel) { g.save(); g.strokeStyle = '#ffb23e'; g.lineWidth = 7; rr(x - w / 2 + 6, y - h / 2 + 6, w - 12, h - 12, 18); g.stroke(); g.restore(); }
+  if (locked) { g.save(); g.globalAlpha = 0.35; g.fillStyle = '#2a1608'; rr(x - w / 2 + 8, y - h / 2 + 8, w - 16, h - 16, 16); g.fill(); g.restore(); }
 }
 function priceTag(price, x, y, size) {
   const col = price >= 1000 ? '#ff7ab8' : price >= 35 ? '#ffd34d' : '#9fe3ff';
@@ -46,8 +65,8 @@ function mapNodePos(n) {       // мир n → координаты на дли�
   return { x: W / 2 + Math.sin(n * 1.25) * 205, y: (100 - n) * MAP_STEP + 380 };
 }
 const MAP_H = 99 * MAP_STEP + 760;
-function worldOpen(n) { return n <= tourWorld(Math.min(300, SAVE.tour)) || QS.get('dev') === 'all'; }
-function tourOpen(num) { return num <= SAVE.tour || QS.get('dev') === 'all'; }
+function worldOpen(n) { return n <= tourWorld(Math.min(300, SAVE.tour)) || ALL_OPEN; }
+function tourOpen(num) { return num <= SAVE.tour || ALL_OPEN; }
 function worldStars(n) { let s = 0; for (let k = 1; k <= 3; k++) s += SAVE.stars[(n - 1) * 3 + k] || 0; return s; }
 
 function drawMap() {
@@ -146,7 +165,7 @@ function drawRewardIcon(rw, x, y, size, got) {
 }
 function pilotPortrait(id, x, y, size) {
   const P = pilotDef(id);
-  if (P.portrait && has(P.portrait[0])) spr(P.portrait[0], P.portrait[1], x, y, size);
+  if (P.portrait && has(P.portrait[0])) sprIcon(P.portrait[0], P.portrait[1], x, y, size);
   else spr('portraits', (P.portrait && P.portrait[0] === 'portraits') ? P.portrait[1] : 0, x, y, size, { alpha: 0.6 });
 }
 function drawTourInfo(num) {
@@ -184,7 +203,7 @@ function drawTourInfo(num) {
   button('pilot', W / 2 - 200, y + 360, 100, 100, null, { icon: 13 });
   button('close', W / 2 + 290, y - 420, 80, 80, null, { icon: 8 });
 }
-function maxDiff() { return Math.min(20, 4 + Math.floor((SAVE.tour - 1) / 3)); }
+function maxDiff() { if (ALL_OPEN) return 20; return Math.min(20, 4 + Math.floor((SAVE.tour - 1) / 3)); }
 function tapMap(id, soft_) {
   const d = SCENE.data;
   if (d.tour !== undefined) {

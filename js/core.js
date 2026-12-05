@@ -23,8 +23,37 @@ function resize() {
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 }
-window.addEventListener('resize', resize);
+window.addEventListener('resize', () => { resize(); BAKE.clear(); });
 resize();
+// временно (тестовая сборка по просьбе Создателя 06.12): открыты все миры, туры, самолёты, пилоты, атаки, суперы
+const ALL_OPEN = true || QS.get('dev') === 'all';
+
+// ---------- запечённые картинки ----------
+// неподвижные куски интерфейса (фон с затемнением, панели, карточки) рисуются один раз в холст
+// размером в пиксели экрана и дальше просто копируются — иначе телефон каждый кадр заново масштабирует большие картинки
+const BAKE = new Map();
+function baked(key, w, h, draw) {
+  let c = BAKE.get(key);
+  if (c) return c;
+  const k = VIEW.scale * VIEW.dpr;
+  c = document.createElement('canvas');
+  c.width = Math.max(1, Math.ceil(w * k)); c.height = Math.max(1, Math.ceil(h * k));
+  const g = c.getContext('2d');
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.setTransform(k, 0, 0, k, 0, 0);
+  if (!draw(g)) return null;    // нечего печь (атлас ещё не готов) — не кладём в кэш
+  if (BAKE.size > 400) BAKE.clear();
+  BAKE.set(key, c);
+  return c;
+}
+// копия запечённого холста точно по пикселям экрана (без пересчёта масштаба — это и есть выигрыш)
+function blit(c, x, y, w, h) {
+  const m = ctx.getTransform();
+  if (m.b || m.c || Math.abs(m.a - VIEW.scale * VIEW.dpr) > 1e-3 || Math.abs(m.d - VIEW.scale * VIEW.dpr) > 1e-3) { ctx.drawImage(c, x, y, w, h); return; }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(c, Math.round(m.a * x + m.e), Math.round(m.d * y + m.f));
+  ctx.restore();
+}
 
 // ---------- математика ----------
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -138,6 +167,14 @@ function spr(key, i, x, y, size, opts) {
     const wp = whitePage(f.p); if (wp) ctx.drawImage(wp, f.x, f.y, f.w, f.h, dx, dy, w, h);
   }
   ctx.restore();
+}
+// неподвижная иконка: запекается под свой размер, дальше копируется по пикселям
+function sprIcon(key, i, x, y, size) {
+  const f = frameOf(key, i);
+  if (!f || !ATLAS.pages[f.p]) return;
+  const k = size / f.H, w = f.w * k, h = f.h * k;
+  const c = baked('i:' + key + ':' + i + ':' + Math.round(size), w, h, g => { g.drawImage(ATLAS.pages[f.p], f.x, f.y, f.w, f.h, 0, 0, w, h); return true; });
+  blit(c, x - w / 2 + f.ox * k, y - h / 2 + f.oy * k, w, h);
 }
 // размеры кадра в логических пикселях для заданной высоты
 function sprSize(key, i, size) {
@@ -405,7 +442,10 @@ function roundRect(x, y, w, h, r) {
 }
 function panel(x, y, w, h) {
   const f = frameOf('ui_parts', 3);
-  if (f && ATLAS.pages[f.p]) { ctx.drawImage(ATLAS.pages[f.p], f.x, f.y, f.w, f.h, x - w / 2, y - h / 2, w, h); return; }
+  if (f && ATLAS.pages[f.p]) {
+    const c = baked('panel' + w + 'x' + h, w, h, g => { g.drawImage(ATLAS.pages[f.p], f.x, f.y, f.w, f.h, 0, 0, w, h); return true; });
+    blit(c, x - w / 2, y - h / 2, w, h); return;
+  }
   ctx.fillStyle = '#f3e2b8'; roundRect(x - w / 2, y - h / 2, w, h, 20); ctx.fill();
 }
 function takeTap() {

@@ -13,10 +13,16 @@ function go(name, data) {
 // фон-картинка «по ширине», с обрезкой по высоте
 function drawCover(img, dim, oy) {
   if (!img) { ctx.fillStyle = '#9fd3e8'; ctx.fillRect(0, 0, W, H); return; }
-  const s = Math.max(W / img.width, H / img.height);
-  const w = img.width * s, h = img.height * s;
-  ctx.drawImage(img, (W - w) / 2, (H - h) * (oy === undefined ? 0.5 : oy), w, h);
-  if (dim) { ctx.fillStyle = 'rgba(30,15,5,' + dim + ')'; ctx.fillRect(0, 0, W, H); }
+  // запекается один раз на экран: масштаб большой картинки + затемнение каждый кадр — главный тормоз меню на телефоне
+  if (!img._bid) img._bid = 'img' + (drawCover.n = (drawCover.n || 0) + 1);
+  const c = baked('cover' + img._bid + ':' + (dim || 0) + ':' + oy + ':' + H, W, H, g => {
+    const s = Math.max(W / img.width, H / img.height);
+    const w = img.width * s, h = img.height * s;
+    g.drawImage(img, (W - w) / 2, (H - h) * (oy === undefined ? 0.5 : oy), w, h);
+    if (dim) { g.fillStyle = 'rgba(30,15,5,' + dim + ')'; g.fillRect(0, 0, W, H); }
+    return true;
+  });
+  blit(c, 0, 0, W, H);
 }
 
 // ---------------- загрузка ----------------
@@ -473,7 +479,7 @@ async function boot() {
   audioInit();
   await loadSounds(SOUND_LIST);
   LOAD_P = 1;
-  if (QS.get('dev') === 'all') { for (const k of ['planes', 'pilots', 'attacks', 'supers']) for (const it of CONTENT[k]) grant(k, it.id); SAVE.newItems = []; }
+  if (QS.get('dev') === 'all' && !ALL_OPEN) { for (const k of ['planes', 'pilots', 'attacks', 'supers']) for (const it of CONTENT[k]) grant(k, it.id); SAVE.newItems = []; }
   if (!SAVE.supers.some(x => x)) { SAVE.supers = defaultSupers(); SAVE.p2.supers = defaultSupers(); }
   if (QS.get('qa')) QA.on = true;
   if (QS.get('bot')) BOT.setup(QS.get('bot'));
