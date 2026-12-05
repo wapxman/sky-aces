@@ -37,7 +37,8 @@ const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
 const easeOutBack = t => { const c1 = 1.70158, c3 = c1 + 1; t = clamp(t, 0, 1); return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 
 // ---------- атласы ----------
-const ATLAS = { pages: [], white: [], spr: {}, ready: false, missing: new Set(), errors: [] };
+// Атлас собирается из групп: core (всегда), gear (ангар), w002…w100 (миры — по требованию).
+const ATLAS = { pages: [], white: [], spr: {}, ready: false, missing: new Set(), errors: [], groups: {} };
 const IMAGES = {};   // отдельные картинки (фоны, комикс, обложка)
 
 function loadImage(src) {
@@ -50,7 +51,7 @@ function loadImage(src) {
 }
 
 function makeWhite(img) {
-  // белый силуэт страницы атласа — для вспышки при попадании
+  // белый силуэт страницы атласа — для вспышки при попадании (делается по требованию)
   const c = document.createElement('canvas');
   c.width = img.width; c.height = img.height;
   const g = c.getContext('2d');
@@ -60,16 +61,49 @@ function makeWhite(img) {
   g.fillRect(0, 0, c.width, c.height);
   return c;
 }
+function whitePage(p) {
+  if (ATLAS.white[p] === undefined) ATLAS.white[p] = ATLAS.pages[p] ? makeWhite(ATLAS.pages[p]) : null;
+  return ATLAS.white[p];
+}
+
+// загрузить группу атласа: man = {pages, sprites, images}
+async function loadGroup(name, file, onProgress) {
+  if (ATLAS.groups[name]) return true;
+  if (ATLAS.avail && !ATLAS.avail.includes(name)) return false;
+  let man;
+  try { man = await fetch('assets/' + file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  catch (e) { return false; }
+  const total = man.pages.length + Object.keys(man.images || {}).length;
+  let done = 0;
+  const step = () => onProgress && onProgress(++done / Math.max(1, total));
+  const imgs = await Promise.all(man.pages.map(p => loadImage('assets/' + p).then(im => { step(); return im; })));
+  const base = ATLAS.pages.length;
+  const pageIdx = [];
+  imgs.forEach((im, i) => { ATLAS.pages.push(im); pageIdx.push(base + i); });
+  const keys = [];
+  for (const [k, frs] of Object.entries(man.sprites)) {
+    ATLAS.spr[k] = frs.map(f => f ? Object.assign({}, f, { p: f.p + base }) : f);
+    keys.push(k);
+  }
+  const ikeys = [];
+  await Promise.all(Object.entries(man.images || {}).map(([k, p]) => loadImage('assets/' + p).then(im => { IMAGES[k] = im; ikeys.push(k); step(); })));
+  ATLAS.groups[name] = { pages: pageIdx, keys, ikeys };
+  return true;
+}
+// выгрузить группу (страницы обнуляются, индексы остальных не сдвигаются)
+function unloadGroup(name) {
+  const g = ATLAS.groups[name];
+  if (!g) return;
+  for (const p of g.pages) { ATLAS.pages[p] = null; ATLAS.white[p] = undefined; }
+  for (const k of g.keys) delete ATLAS.spr[k];
+  for (const k of g.ikeys) delete IMAGES[k];
+  delete ATLAS.groups[name];
+}
 
 async function loadAssets(onProgress) {
-  const man = await fetch('assets/atlas.json').then(r => r.json());
-  const total = man.pages.length + Object.keys(man.images).length;
-  let done = 0;
-  const step = () => onProgress && onProgress(++done / total);
-  ATLAS.pages = await Promise.all(man.pages.map(p => loadImage('assets/' + p).then(im => { step(); return im; })));
-  ATLAS.white = ATLAS.pages.map(im => im ? makeWhite(im) : null);
-  ATLAS.spr = man.sprites;
-  await Promise.all(Object.entries(man.images).map(([k, p]) => loadImage('assets/' + p).then(im => { IMAGES[k] = im; step(); })));
+  try { ATLAS.avail = await fetch('assets/groups.json').then(r => r.json()); } catch (e) { ATLAS.avail = null; }
+  if (ATLAS.avail) ATLAS.avail.push('core');
+  await loadGroup('core', 'atlas.json', onProgress);
   ATLAS.ready = true;
 }
 
@@ -101,7 +135,7 @@ function spr(key, i, x, y, size, opts) {
   ctx.drawImage(img, f.x, f.y, f.w, f.h, dx, dy, w, h);
   if (o.white) {
     ctx.globalAlpha *= o.white;
-    ctx.drawImage(ATLAS.white[f.p], f.x, f.y, f.w, f.h, dx, dy, w, h);
+    const wp = whitePage(f.p); if (wp) ctx.drawImage(wp, f.x, f.y, f.w, f.h, dx, dy, w, h);
   }
   ctx.restore();
 }
@@ -150,15 +184,32 @@ function wrapText(str, x, y, size, maxW, color, lineH, opts) {
 }
 
 // ---------- сохранение ----------
-const SAVE_KEY = 'skyaces_v1';
-const SAVE = Object.assign({
-  unlocked: 1, stars: [0, 0, 0], best: [0, 0, 0], coins: 0, pilot: 'tosha',
-  music: 0.7, sfx: 0.9, seenStory: false, won: false, plays: 0
-}, (() => {
-  // на телефоне прогресс дублируется в SharedPreferences (мост SkySave из APK)
-  try { if (window.SkySave) { const a = JSON.parse(window.SkySave.all()); if (a[SAVE_KEY]) return JSON.parse(a[SAVE_KEY]); } } catch (e) { }
-  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch (e) { return {}; }
-})());
+// v2: туры 1..300, снаряжение, покупки, сложность. Старое сохранение v1 переносится.
+const SAVE_KEY = 'skyaces_v2';
+function readSave(key) {
+  try { if (window.SkySave) { const a = JSON.parse(window.SkySave.all()); if (a[key]) return JSON.parse(a[key]); } } catch (e) { }
+  try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+}
+const SAVE_DEF = () => ({
+  tour: 1, stars: {}, best: {}, coins: 0, music: 0.7, sfx: 0.9, seenStory: false, won: false, plays: 0,
+  pilot: 'tosha', plane: 'ryzhik', attack: 'a01', supers: [null, null, null],
+  p2: { pilot: 'murka', plane: 'lastochka', attack: 'a02', supers: [null, null, null] },
+  owned: { planes: [], pilots: [], attacks: [], supers: [] }, newItems: [],
+  diff: 3, adapt: 1.0, adaptOn: true, coop: 0, deaths: 0, wins: 0, mapY: null
+});
+const SAVE = (() => {
+  const s = Object.assign(SAVE_DEF(), readSave(SAVE_KEY) || {});
+  const v1 = readSave('skyaces_v1');
+  if (v1 && !s.migrated) {
+    s.migrated = true;
+    s.tour = Math.max(s.tour, v1.unlocked || 1);
+    (v1.stars || []).forEach((v, i) => { if (v) s.stars[i + 1] = v; });
+    (v1.best || []).forEach((v, i) => { if (v) s.best[i + 1] = v; });
+    s.coins += v1.coins || 0; s.seenStory = s.seenStory || !!v1.seenStory; s.plays += v1.plays || 0;
+    if (v1.pilot) { s.pilot = v1.pilot; s.plane = { tosha: 'ryzhik', murka: 'lastochka', kvak: 'puzyr' }[v1.pilot] || 'ryzhik'; s.attack = { tosha: 'a01', murka: 'a02', kvak: 'a03' }[v1.pilot] || 'a01'; }
+  }
+  return s;
+})();
 function saveGame() {
   const s = JSON.stringify(SAVE);
   try { localStorage.setItem(SAVE_KEY, s); } catch (e) { }
@@ -181,10 +232,13 @@ function audioInit() {
   comp.threshold.value = -12; comp.ratio.value = 4;
   AUDIO.sfxGain.connect(comp); AUDIO.musicGain.connect(comp); comp.connect(AUDIO.ctx.destination);
 }
-async function loadSounds(list) {
+async function loadSounds(list, filter) {
   audioInit();
   if (!AUDIO.ctx) return;
-  await Promise.all(Object.entries(list).map(async ([k, files]) => {
+  // голоса боссов (vb_*) грузятся по миру — иначе 1200 реплик съедят память телефона
+  const ent = Object.entries(list).filter(([k]) => filter ? filter(k) : !k.startsWith('vb_'));
+  await Promise.all(ent.map(async ([k, files]) => {
+    if (AUDIO.buf[k]) return;
     const arr = Array.isArray(files) ? files : [files];
     AUDIO.buf[k] = [];
     for (const f of arr) {
@@ -196,6 +250,10 @@ async function loadSounds(list) {
     }
   }));
 }
+function loadBossVoices(ids) {
+  for (const k of Object.keys(AUDIO.buf)) if (k.startsWith('vb_') && !ids.some(id => k.startsWith('vb_' + id + '_'))) delete AUDIO.buf[k];
+  return loadSounds(SOUND_LIST, k => ids.some(id => k.startsWith('vb_' + id + '_')));
+}
 function unlockAudio() {
   audioInit();
   if (AUDIO.ctx && AUDIO.ctx.state !== 'running') AUDIO.ctx.resume();
@@ -204,7 +262,7 @@ function unlockAudio() {
 // sfx(name, {vol, rate, vary}) — с защитой от «пулемёта» одинаковых звуков
 function sfx(name, o) {
   if (name.startsWith('voice_')) {
-    const pid = (typeof G !== 'undefined' && G) ? G.pilotId : SAVE.pilot;
+    const pid = (o && o.who) || ((typeof G !== 'undefined' && G && G.player) ? G.player.pilotId : SAVE.pilot);
     if (AUDIO.buf[name + '_' + pid] || !AUDIO.buf[name]) name = name + '_' + pid;
   }
   AUDIO.played[name] = (AUDIO.played[name] || 0) + 1;
@@ -276,7 +334,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---------- ввод ----------
-const INPUT = { down: false, x: 0, y: 0, sx: 0, sy: 0, id: null, taps: [], keys: {} };
+// INPUT — первый палец (меню и игрок 1). INPUT.ptrs — все пальцы: для игры вдвоём на одном экране.
+const INPUT = { down: false, x: 0, y: 0, sx: 0, sy: 0, id: null, taps: [], keys: {}, ptrs: {}, drag: { dy: 0, active: false } };
 function toLogical(e) {
   const r = cv.getBoundingClientRect();
   return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
@@ -285,26 +344,32 @@ cv.addEventListener('pointerdown', e => {
   unlockAudio();
   const p = toLogical(e);
   INPUT.taps.push({ x: p.x, y: p.y, t: performance.now() });
-  INPUT.onUi = BUTTONS.some(b => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h);
+  const onUi = BUTTONS.some(b => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h);
+  INPUT.ptrs[e.pointerId] = { x: p.x, y: p.y, sx: p.x, sy: p.y, onUi, owner: null, t: performance.now() };
   if (INPUT.id === null) {
+    INPUT.onUi = onUi;
     INPUT.id = e.pointerId; INPUT.down = true; INPUT.x = INPUT.sx = p.x; INPUT.y = INPUT.sy = p.y; INPUT.moved = false;
-    try { cv.setPointerCapture(e.pointerId); } catch (err) { }
   }
+  try { cv.setPointerCapture(e.pointerId); } catch (err) { }
   e.preventDefault();
 });
 cv.addEventListener('pointermove', e => {
-  if (e.pointerId !== INPUT.id) return;
   const p = toLogical(e);
+  const q = INPUT.ptrs[e.pointerId];
+  if (q) { q.x = p.x; q.y = p.y; }
+  if (e.pointerId !== INPUT.id) return;
   INPUT.x = p.x; INPUT.y = p.y;
   if (dist2(p.x, p.y, INPUT.sx, INPUT.sy) > 100) INPUT.moved = true;
   e.preventDefault();
 });
 const pointerUp = e => {
+  delete INPUT.ptrs[e.pointerId];
   if (e.pointerId !== INPUT.id) return;
   INPUT.id = null; INPUT.down = false;
 };
 cv.addEventListener('pointerup', pointerUp);
 cv.addEventListener('pointercancel', pointerUp);
+cv.addEventListener('wheel', e => { INPUT.wheel = (INPUT.wheel || 0) + e.deltaY; e.preventDefault(); }, { passive: false });
 window.addEventListener('keydown', e => { INPUT.keys[e.code] = true; unlockAudio(); });
 window.addEventListener('keyup', e => { INPUT.keys[e.code] = false; });
 document.addEventListener('contextmenu', e => e.preventDefault());

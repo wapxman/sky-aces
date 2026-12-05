@@ -6,7 +6,8 @@ let LOAD_P = 0;
 function go(name, data) {
   SCENE = { name, t: 0, data: data || {} };
   STATS.log.push({ scene: name, at: +(performance.now() / 1000).toFixed(1) });
-  if (name === 'title' || name === 'map' || name === 'hangar' || name === 'settings' || name === 'credits') { playMusic('mus_menu'); engineStop(); }
+  if (['title', 'map', 'hangar', 'settings', 'credits', 'shop', 'diff'].includes(name)) { playMusic('mus_menu'); engineStop(); }
+  SOFT = []; INPUT.wheel = 0;
 }
 
 // фон-картинка «по ширине», с обрезкой по высоте
@@ -35,16 +36,21 @@ function drawTitle() {
   const bob = Math.sin(t * 2) * 6;
   if (lf) spr('logo_title', 0, W / 2, H * 0.17 + bob, 300, { rot: Math.sin(t * 1.3) * 0.02 });
   else text('Облачные асы', W / 2, H * 0.17, 80, '#e2432a');
-  const by = H - 330;
+  const by = H - 380;
   button('play', W / 2, by, 380, 120, 'Играть!', { size: 54 });
-  button('hangar', W / 2 - 110, by + 135, 260, 96, 'Ангар');
-  button('settings', W / 2 + 90, by + 135, 96, 96, null, { icon: 5 });
-  button('credits', W / 2 + 200, by + 135, 96, 96, null, { icon: 15 });
-  if (SAVE.won) text('Солнышко спасено! ★', W / 2, H - 40, 28, '#fff3c4');
+  button('hangar', W / 2 - 135, by + 135, 250, 96, 'Ангар');
+  button('shop', W / 2 + 135, by + 135, 250, 96, 'Магазин');
+  const modes = ['Один', 'С другом-ботом', 'Вдвоём на экране'];
+  button('coop', W / 2, by + 245, 420, 84, modes[SAVE.coop], { size: 32 });
+  button('settings', 70, H - 60, 90, 90, null, { icon: 5 });
+  button('credits', W - 70, H - 60, 90, 90, null, { icon: 15 });
+  text('Тур ' + Math.min(300, SAVE.tour) + ' из 300 · сложность ' + SAVE.diff, W / 2, H - 50, 24, '#fff3c4', { font: 'n' });
 }
 function tapTitle(id) {
   if (id === 'play') { if (!SAVE.seenStory) go('story', { page: 0, panel: 0, next: 'map' }); else go('map'); }
   if (id === 'hangar') go('hangar', { back: 'title' });
+  if (id === 'shop') go('shop', { back: 'title' });
+  if (id === 'coop') { SAVE.coop = (SAVE.coop + 1) % 3; saveGame(); }
   if (id === 'settings') go('settings', { back: 'title' });
   if (id === 'credits') go('credits', { back: 'title' });
 }
@@ -80,106 +86,6 @@ function tapStory(id) {
   if (d.panel >= 3) { d.panel = 0; d.page++; if (d.page >= STORY.length) { SAVE.seenStory = true; saveGame(); go(d.next || 'map'); } }
 }
 
-// ---------------- карта мира ----------------
-const MAP_NODES = [{ x: 0.5, y: 0.8 }, { x: 0.42, y: 0.5 }, { x: 0.56, y: 0.2 }];
-function drawMap() {
-  drawCover(IMAGES.map, 0);
-  text('Мир 1 — Небо', W / 2, 60, 52, '#fff3d6');
-  for (let i = 0; i < LEVELS.length; i++) {
-    const n = MAP_NODES[i], x = W * n.x, y = H * n.y;
-    const open = i < SAVE.unlocked;
-    const pulse = open && i === SAVE.unlocked - 1 ? 1 + Math.sin(SCENE.t * 4) * 0.06 : 1;
-    button('lv' + i, x, y, 130 * pulse, 130 * pulse, null, { round: true });
-    if (open) text('' + (i + 1), x, y - 2, 60, '#fff3d6', { font: 'n' });
-    else spr('ui_parts', 8, x, y, 70);
-    for (let s = 0; s < 3; s++) spr('ui_parts', s < SAVE.stars[i] ? 6 : 7, x - 44 + s * 44, y + 82, 40);
-    text(LEVELS[i].name, x, y - 92, 30, '#fff3d6');
-  }
-  button('back', 70, H - 70, 100, 100, null, { icon: 8 });
-  button('hangar', W - 80, H - 70, 110, 110, null, { icon: 13 });
-  const P = PILOTS[SAVE.pilot];
-  spr('portraits', P.portrait, W - 80, H - 190, 110);
-  if (SCENE.data.sel !== undefined) drawLevelInfo(SCENE.data.sel);
-}
-function drawLevelInfo(i) {
-  const L = LEVELS[i];
-  ctx.fillStyle = 'rgba(20,10,4,0.55)'; ctx.fillRect(0, 0, W, H);
-  const y = H / 2;
-  panel(W / 2, y, 620, 640);
-  text('Уровень ' + (i + 1), W / 2, y - 250, 40, '#7a3a1a', { stroke: 0 });
-  text(L.name, W / 2, y - 195, 50, '#e2432a');
-  text(L.sub, W / 2, y - 140, 30, '#5a3a1a', { stroke: 0 });
-  const P = PILOTS[SAVE.pilot];
-  spr('portraits', P.portrait, W / 2 - 150, y + 10, 190);
-  text(P.name, W / 2 + 80, y - 30, 44, '#3b2210', { stroke: 0 });
-  text('«' + P.plane + '»', W / 2 + 80, y + 20, 30, '#7a5a3a', { stroke: 0 });
-  if (SAVE.best[i]) text('Рекорд: ' + SAVE.best[i], W / 2 + 80, y + 70, 26, '#7a5a3a', { stroke: 0, font: 'n' });
-  button('fly', W / 2, y + 200, 330, 110, 'Лететь!', { size: 50 });
-  button('pilot', W / 2 - 200, y + 200, 90, 90, null, { icon: 13 });
-  button('close', W / 2 + 260, y - 280, 80, 80, null, { icon: 8 });
-}
-function tapMap(id) {
-  const d = SCENE.data;
-  if (d.sel !== undefined) {
-    if (id === 'fly') { startLevel(d.sel); return; }
-    if (id === 'pilot') { go('hangar', { back: 'map', sel: d.sel }); return; }
-    if (id === 'close' || !id) { d.sel = undefined; sfx('click'); }
-    return;
-  }
-  if (id && id.startsWith('lv')) {
-    const i = +id.slice(2);
-    if (i < SAVE.unlocked) { d.sel = i; sfx('select'); } else { sfx('clank'); }
-  }
-  if (id === 'back') go('title');
-  if (id === 'hangar') go('hangar', { back: 'map' });
-}
-
-// ---------------- ангар ----------------
-function drawHangar() {
-  drawCover(IMAGES.hangar, 0.15);
-  const d = SCENE.data;
-  if (d.i === undefined) d.i = PILOT_ORDER.indexOf(SAVE.pilot);
-  const id = PILOT_ORDER[d.i], P = PILOTS[id];
-  text('Ангар', W / 2, 60, 56, '#fff3d6');
-  const t = SCENE.t;
-  // самолёт крупно, с покачиванием и креном туда-сюда
-  const bank = Math.sin(t * 0.9);
-  const fr = Math.abs(bank) > 0.75 ? { k: P.moves, i: 1 } : Math.abs(bank) > 0.4 ? { k: P.moves, i: 0 } : { k: P.fly, i: Math.floor(t * 14) % 4 };
-  const pyy = Math.min(H * 0.36, H - 900);
-  spr(fr.k, fr.i, W / 2, pyy + Math.sin(t * 2.4) * 10, 330, { flip: bank > 0 && fr.k === P.moves });
-  spr('fx_engine', Math.floor(t * 12) % 4, W / 2, pyy + 190, 60, { alpha: 0.8 });
-  const py = H - 520;
-  panel(W / 2, py + 40, 660, 560);
-  spr('portraits', P.portrait, W / 2 - 200, py - 70, 200);
-  text(P.name, W / 2 + 70, py - 160, 50, P.color);
-  text('Самолёт «' + P.plane + '»', W / 2 + 70, py - 110, 28, '#5a3a1a', { stroke: 0 });
-  const st = [['Скорострельность', P.stats.fire], ['Мощь', P.stats.power], ['Скорость', P.stats.speed]];
-  st.forEach(([n, v], k) => {
-    const yy = py - 60 + k * 40;
-    text(n, W / 2 - 60, yy, 24, '#5a3a1a', { stroke: 0, align: 'left' });
-    for (let j = 0; j < 5; j++) spr('ui_parts', j < v ? 6 : 7, W / 2 + 160 + j * 30, yy, 28);
-  });
-  wrapText(P.about, W / 2, py + 90, 27, 560, '#3b2210', 34, { stroke: 0 });
-  text('Супер: ' + P.super, W / 2, py + 180, 30, '#c2410c', { stroke: 0 });
-  text(P.superAbout, W / 2, py + 220, 22, '#7a5a3a', { stroke: 0 });
-  button('prev', 70, H * 0.36, 100, 100, null, { icon: 8 });
-  ctx.save(); ctx.translate(W - 70, H * 0.36); ctx.scale(-1, 1); spr('ui_icons', 8, 0, 0, 100); ctx.restore();
-  BUTTONS.push({ id: 'next', x: W - 120, y: H * 0.36 - 50, w: 100, h: 100 });
-  const chosen = SAVE.pilot === id;
-  button('choose', W / 2, H - 90, 380, 110, chosen ? 'Выбран ✓' : 'Выбрать', { size: 46, dim: chosen });
-  button('back', 70, H - 90, 100, 100, null, { icon: 8 });
-}
-function tapHangar(id) {
-  const d = SCENE.data;
-  if (id === 'prev') { d.i = (d.i + 2) % 3; sfx('whoosh'); SCENE.t = 0; }
-  if (id === 'next') { d.i = (d.i + 1) % 3; sfx('whoosh'); SCENE.t = 0; }
-  if (id === 'choose') {
-    SAVE.pilot = PILOT_ORDER[d.i]; saveGame(); sfx('powerup'); sfx('voice_power');
-    if (d.back === 'map') { go('map', { sel: d.sel }); }
-  }
-  if (id === 'back') go(d.back || 'title', d.back === 'map' ? { sel: d.sel } : {});
-}
-
 // ---------------- настройки и титры ----------------
 function drawSettings() {
   drawCover(IMAGES.cover, 0.55, 0.6);
@@ -194,7 +100,8 @@ function drawSettings() {
     ctx.fillStyle = '#3b2210'; roundRect(W / 2 - 130, y + 8, 260, 26, 13); ctx.fill();
     ctx.fillStyle = '#ffb23e'; roundRect(W / 2 - 126, y + 12, 252 * SAVE[k], 18, 9); ctx.fill();
   });
-  button('reset', W / 2, H / 2 + 170, 380, 90, SCENE.data.confirm ? 'Точно сбросить?' : 'Сбросить прогресс', { size: 30 });
+  button('diff', W / 2, H / 2 + 80, 380, 84, 'Сложность: ' + SAVE.diff, { size: 32 });
+  button('reset', W / 2, H / 2 + 180, 380, 84, SCENE.data.confirm ? 'Точно сбросить?' : 'Сбросить прогресс', { size: 30 });
   button('back', W / 2, H / 2 + 280, 300, 100, 'Готово', { size: 44 });
 }
 function tapSettings(id) {
@@ -206,16 +113,17 @@ function tapSettings(id) {
   }
   if (id === 'reset') {
     if (!d.confirm) d.confirm = true;
-    else { Object.assign(SAVE, { unlocked: 1, stars: [0, 0, 0], best: [0, 0, 0], coins: 0, seenStory: false, won: false }); saveGame(); d.confirm = false; sfx('poof'); }
+    else { const keep = { music: SAVE.music, sfx: SAVE.sfx, owned: SAVE.owned }; Object.assign(SAVE, SAVE_DEF(), keep, { migrated: true }); saveGame(); d.confirm = false; sfx('poof'); }
   }
+  if (id === 'diff') go('diff', { back: 'settings', backData: d });
   if (id === 'back') { if (d.fromPause) { SCENE = d.fromPause; } else go(d.back || 'title'); }
 }
 const CREDITS = [
-  'ОБЛАЧНЫЕ АСЫ — мир 1 «Небо»',
+  'ОБЛАЧНЫЕ АСЫ — 100 миров, 300 туров',
   '',
   'Идея и заказ — Создатель',
   'Код и сборка — Клауди',
-  'Вся графика — ChatGPT (6.2 Astra Pro)',
+  'Вся графика — ChatGPT (6.2 Astra Pro) на Маке',
   '',
   'Музыка: Kevin MacLeod (incompetech.com)',
   '«Hep Cats», «The Show Must Be Go», «Hot Swing»,',
@@ -235,16 +143,70 @@ function drawCredits() {
 }
 
 // ---------------- игра ----------------
-function startLevel(i, opts) {
+// загрузка мира по требованию: атлас wNNN.json; остальные миры выгружаются (память телефона)
+let LOADW = null;
+async function ensureWorld(n) {
+  for (const g of Object.keys(ATLAS.groups)) if (/^w\d{3}$/.test(g) && g !== wkey(n) && g !== 'w001') unloadGroup(g);
+  if (!ATLAS.groups.w001) await loadGroup('w001', 'w001.json');
+  if (n > 1) await loadGroup(wkey(n), wkey(n) + '.json', p => { if (LOADW) LOADW.p = p; });
+}
+async function startTour(num, opts) {
+  num = clamp(num, 1, 300);
+  LOADW = { num, p: 0 }; go('loadw', { num });
+  await ensureWorld(tourWorld(num));
+  try { await loadBossVoices(worldOf(tourWorld(num)).tours.map(t => t.boss.id)); } catch (e) { }
+  LOADW = null;
   SAVE.plays++; saveGame();
-  newGame(i, QS.get('pilot') || SAVE.pilot, opts);
-  if (QS.get('power')) G.player.power = +QS.get('power');
-  if (QS.get('god')) G.player.lives = 99;
+  const o = Object.assign({}, opts || {});
+  if (QS.get('pilot')) o.pilot = QS.get('pilot');
+  if (QS.get('plane')) o.plane = QS.get('plane');
+  if (QS.get('attack')) o.attack = QS.get('attack');
+  if (QS.get('supers')) o.supers = QS.get('supers').split(',');
+  if (QS.get('diff')) o.diff = +QS.get('diff');
+  if (QS.get('coop') !== null) o.coop = +QS.get('coop');
+  if (!o.supers && !SAVE.supers.some(x => x)) { SAVE.supers = defaultSupers(); SAVE.p2.supers = defaultSupers(); saveGame(); }
+  newGame(num, o);
+  if (QS.get('power')) for (const p of G.players) p.power = +QS.get('power');
+  if (QS.get('god')) for (const p of G.players) p.lives = 99;
+  if (QS.get('charge')) for (const p of G.players) p.charge = [1, 1, 1];
   go('play');
+}
+function startLevel(i, opts) { return startTour(i + 1, opts); }   // старое имя (автопрогоны)
+function drawLoadW() {
+  const n = tourWorld(SCENE.data.num || 1), Wd = worldOf(n);
+  drawCover(IMAGES.cover, 0.55, 0.6);
+  text('Мир ' + n, W / 2, H * 0.38, 44, '#fff3d6');
+  text(Wd.name, W / 2, H * 0.38 + 64, 56, '#ffd34d');
+  ctx.fillStyle = '#3b2210'; roundRect(W / 2 - 220, H * 0.55, 440, 34, 16); ctx.fill();
+  ctx.fillStyle = '#ffb23e'; roundRect(W / 2 - 214, H * 0.55 + 6, 428 * (LOADW ? LOADW.p : 1), 22, 11); ctx.fill();
+  text('Летим…', W / 2, H * 0.55 + 80, 32, '#fff3d6');
+}
+// кнопки суперов одного игрока: сильная внизу, над ней средняя и слабая
+function superButtons(p, sx, side) {
+  const sizes = [70, 82, 100], ys = [H - 300, H - 205, H - 96];
+  for (let s = 0; s < 3; s++) {
+    const S = p.supers[s]; if (!S) continue;
+    const r = sizes[s] / 2, y = ys[s], full = p.charge[s] >= 1, x = sx + side * (2 - s) * 8;
+    ctx.save();
+    ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(40,20,8,0.7)';
+    ctx.beginPath(); ctx.arc(x, y, r + 8, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = full ? ['#c8f0ff', '#ffe14d', '#ff7ab8'][s] : '#ffa31a';
+    ctx.beginPath(); ctx.arc(x, y, r + 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p.charge[s]); ctx.stroke();
+    ctx.restore();
+    const k = full ? 1 + Math.sin(G.t * 8 + s) * 0.06 : 1;
+    button('sup' + p.idx + s, x, y, sizes[s] * k, sizes[s] * k, null, { round: true });
+    superIcon(S, x, y, sizes[s] * 0.72 * k);
+    if (!full) { ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(x, y, r * 0.8, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+  }
+  if (G.players.length > 1) {
+    const y = H - 390, x = sx, ready = p.helpCd <= 0;
+    button('help' + p.idx, x, y, 84, 84, null, { round: true, dim: !ready });
+    text('SOS', x, y, 26, ready ? '#fff3d6' : '#9a8a70', { font: 'n' });
+    if (!ready) text('' + Math.ceil(p.helpCd), x, y + 54, 22, '#fff3d6', { font: 'n' });
+  }
 }
 function drawHud() {
   const p = G.player;
-  // верх: волна и комбо
   const barW = 380, bx = W / 2, by = 64;
   let prog, label;
   if (G.boss) {
@@ -253,45 +215,40 @@ function drawHud() {
     prog = b.state === 'enter' ? Math.min(1, b.stateT / 2) : Math.max(0, b.hp / b.maxHp);
     label = b.def.name + (ph > 1 ? ' · ' + (b.phase + 1) + '/' + ph : '');
   } else {
-    const n = G.lv.waves.length;
+    const n = G.waves.length;
     prog = Math.max(0, G.wave + 1) / n;
     label = 'Волна ' + Math.max(1, G.wave + 1) + '/' + n;
   }
-  text(label, bx, by - 34, 32, '#fff3d6');
+  text(label, bx, by - 34, 30, '#fff3d6');
   ctx.fillStyle = 'rgba(40,20,8,0.85)'; roundRect(bx - barW / 2 + 8, by - 10, barW - 16, 26, 12); ctx.fill();
-  ctx.fillStyle = G.boss ? '#d6336c' : '#ffa31a'; roundRect(bx - barW / 2 + 12, by - 6, (barW - 24) * prog, 18, 9); ctx.fill();
+  ctx.fillStyle = G.boss ? (G.boss.anger ? '#ff3c2a' : '#d6336c') : '#ffa31a'; roundRect(bx - barW / 2 + 12, by - 6, (barW - 24) * prog, 18, 9); ctx.fill();
   const fb = frameOf('ui_parts', 4);
   if (fb && ATLAS.pages[fb.p]) ctx.drawImage(ATLAS.pages[fb.p], fb.x, fb.y, fb.w, fb.h, bx - barW / 2 - 14, by - 26, barW + 28, 58);
   const mult = 1 + Math.floor(G.combo / 4);
   if (mult > 1) text('×' + Math.min(mult, 12), bx + barW / 2 + 42, by + 2, 36, '#ffd34d', { font: 'n' });
-  // слева: время, жизни, монеты
   spr('ui_icons', 11, 40, 50, 50);
   const tt = Math.floor(G.t);
   text(Math.floor(tt / 60) + ':' + ('0' + tt % 60).slice(-2), 98, 52, 30, '#fff3d6', { font: 'n' });
-  for (let i = 0; i < Math.min(p.lives, 6); i++) spr('ui_icons', 9, 34 + i * 40, 104, 40);
-  spr('ui_icons', 10, 34, 148, 36);
-  text('' + G.coins, 64, 150, 26, '#ffe27a', { font: 'n', align: 'left' });
+  // жизни: по строке на игрока
+  G.players.forEach((q, i) => {
+    const y = 104 + i * 42;
+    if (G.players.length > 1) text('' + (i + 1), 20, y, 22, i ? '#9fe3ff' : '#ffd34d', { font: 'n' });
+    for (let k = 0; k < Math.min(q.lives, 8); k++) spr('ui_icons', 9, (G.players.length > 1 ? 50 : 34) + k * 36, y, 36);
+  });
+  const cy = 104 + G.players.length * 42;
+  spr('ui_icons', 10, 34, cy, 34);
+  text('' + G.coins, 62, cy + 2, 26, '#ffe27a', { font: 'n', align: 'left' });
   text('' + G.score, W - 30, 116, 30, '#fff3d6', { font: 'n', align: 'right' });
-  // пауза
+  text('Сл. ' + G.D.lv, W - 30, 150, 22, '#ffd34d', { font: 'n', align: 'right' });
   button('pause', W - 56, 52, 80, 80, null, { icon: 0 });
-  // супер
-  const sx = W - 80, sy = H - 96, full = p.charge >= 1;
-  ctx.save();
-  ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(40,20,8,0.7)';
-  ctx.beginPath(); ctx.arc(sx, sy, 56, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = full ? '#ffe14d' : '#ffa31a';
-  ctx.beginPath(); ctx.arc(sx, sy, 56, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p.charge); ctx.stroke();
-  ctx.restore();
-  button('super', sx, sy, 96 * (full ? 1 + Math.sin(G.t * 8) * 0.06 : 1), 96, null, { icon: 14 });
-  if (!full) { ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(sx, sy, 44, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
-  // сила пушек
-  for (let i = 0; i < 4; i++) spr('ui_parts', i < p.power ? 6 : 7, 30 + i * 30, H - 40, 28);
-  // надписи состояний
+  superButtons(G.players[0], W - 70, 1);
+  if (G.players.length > 1 && G.players[1].ctrl === 'touch') superButtons(G.players[1], 70, -1);
+  for (let i = 0; i < 4; i++) spr('ui_parts', i < p.power ? 6 : 7, W / 2 - 45 + i * 30, H - 30, 26);
   if (G.state === 'intro') {
     const a = Math.min(1, G.stateT * 2) * Math.min(1, (2.2 - G.stateT) * 2);
-    text(G.checkpoint ? 'Снова к боссу!' : 'Уровень ' + G.lv.id, W / 2, H * 0.33, 44, '#fff3d6', { alpha: a });
-    text(G.lv.name, W / 2, H * 0.33 + 64, 64, '#ffd34d', { alpha: a });
-    if (!G.checkpoint) wrapText(G.lv.intro, W / 2, H * 0.33 + 140, 30, 600, '#fff3d6', 38, { alpha: a });
+    text(G.checkpoint ? 'Снова к боссу!' : 'Мир ' + G.T.n + ' · Тур ' + G.num, W / 2, H * 0.33, 42, '#fff3d6', { alpha: a });
+    text(G.lv.name, W / 2, H * 0.33 + 64, 60, '#ffd34d', { alpha: a });
+    if (!G.checkpoint && G.lv.intro) wrapText(G.lv.intro, W / 2, H * 0.33 + 140, 30, 600, '#fff3d6', 38, { alpha: a });
   }
   if (G.state === 'waveGap' && G.wave >= 0) {
     const a = Math.min(1, G.stateT * 3);
@@ -304,9 +261,9 @@ function drawHud() {
   }
   if (G.state === 'clear') {
     const a = Math.min(1, G.stateT * 2);
-    text(G.lv.boss === 'baron' ? 'Барон повержен!' : 'Уровень пройден!', W / 2, H * 0.38, 64, '#ffd34d', { alpha: a });
+    text('Тур пройден!', W / 2, H * 0.38, 64, '#ffd34d', { alpha: a });
   }
-  if (G.state === 'dead') text('Сбит!', W / 2, H * 0.4, 80, '#ff5a3c', { alpha: Math.min(1, G.stateT * 2) });
+  if (G.state === 'dead') text('Сбиты!', W / 2, H * 0.4, 80, '#ff5a3c', { alpha: Math.min(1, G.stateT * 2) });
 }
 function drawPause() {
   ctx.fillStyle = 'rgba(20,10,4,0.6)'; ctx.fillRect(0, 0, W, H);
@@ -321,105 +278,146 @@ function drawPause() {
 function tapPlay(id) {
   if (G.paused) {
     if (id === 'resume') { G.paused = false; if (AUDIO.ctx) AUDIO.ctx.resume(); sfx('click'); }
-    if (id === 'restart') { G.paused = false; startLevel(G.li); }
+    if (id === 'restart') { G.paused = false; startTour(G.num); }
     if (id === 'music') { SAVE.music = SAVE.music > 0 ? 0 : 0.7; applyVolumes(); saveGame(); }
     if (id === 'sound') { SAVE.sfx = SAVE.sfx > 0 ? 0 : 0.9; applyVolumes(); saveGame(); }
     if (id === 'tomap') { G = null; engineStop(); go('map'); }
     return;
   }
   if (id === 'pause') { G.paused = true; engineSet(1, 0); sfx('click'); }
-  if (id === 'super') trySuper();
+  if (id && id.startsWith('sup')) trySuper(G.players[+id[3]], +id[4]);
+  if (id && id.startsWith('help')) tryHelp(G.players[+id[4]]);
 }
 
 // ---------------- итоги ----------------
 function onLevelEnd(win) {
   engineStop();
+  const num = G.num;
   const r = {
-    win, li: G.li, score: G.score, coins: G.coins, kills: G.kills, spawned: G.spawned, hits: G.hits,
-    combo: G.maxCombo, time: G.t, stars: 0, boss: !!G.boss || G.wave >= G.lv.waves.length, pilot: G.pilotId,
-    events: G.events.slice(-60), allEvents: G.events.slice(), supers: G.superUsed, pickups: G.pickupsGot
+    win, li: G.li, num, score: G.score, coins: Math.round(G.coins * G.D.reward), kills: G.kills, spawned: G.spawned, hits: G.hits,
+    combo: G.maxCombo, time: G.t, stars: 0, boss: !!G.boss || G.wave >= G.waves.length, pilot: G.player.pilotId, plane: G.player.Pl.id,
+    events: G.events.slice(-60), allEvents: G.events.slice(), supers: G.superUsed, pickups: G.pickupsGot, diff: G.D.lv, adapt: G.adapt,
+    coop: G.coopMode, nWaves: G.waves.length
   };
   if (win) {
     const ratio = G.kills / Math.max(1, G.spawned);
     r.stars = 1 + (ratio >= 0.7 ? 1 : 0) + (G.hits <= 1 ? 1 : 0);
-    SAVE.stars[G.li] = Math.max(SAVE.stars[G.li], r.stars);
-    SAVE.best[G.li] = Math.max(SAVE.best[G.li], G.score);
-    SAVE.coins += G.coins;
-    SAVE.unlocked = Math.max(SAVE.unlocked, Math.min(LEVELS.length, G.li + 2));
-    if (G.li === LEVELS.length - 1) SAVE.won = true;
+    SAVE.stars[num] = Math.max(SAVE.stars[num] || 0, r.stars);
+    SAVE.best[num] = Math.max(SAVE.best[num] || 0, G.score);
+    SAVE.coins += r.coins; SAVE.wins++;
+    if (num >= SAVE.tour) {
+      // первое прохождение: награда тура
+      const rw = CONTENT.rewards[num - 1];
+      if (rw) {
+        r.reward = rw;
+        if (rw.kind === 'coins') SAVE.coins += rw.coins;
+        else grant({ attack: 'attacks', super: 'supers', plane: 'planes', pilot: 'pilots' }[rw.kind], rw.id);
+      }
+      SAVE.tour = Math.min(301, num + 1);
+    }
+    if (num === 300) SAVE.won = true;
+    if (SAVE.adaptOn) SAVE.adapt = clamp(SAVE.adapt + (G.hits <= 1 ? TUNE.adaptStepWin : G.hits <= 3 ? TUNE.adaptStepWin / 3 : 0), TUNE.adaptMin, TUNE.adaptMax);
     saveGame();
     playMusic('mus_win');
   } else {
+    SAVE.deaths++;
+    if (SAVE.adaptOn) SAVE.adapt = clamp(SAVE.adapt - TUNE.adaptStepLose, TUNE.adaptMin, TUNE.adaptMax);
+    saveGame();
     sfx('lose');
     stopMusic();
   }
+  r.adaptAfter = SAVE.adapt;
   STATS.runs.push(r);
   go('results', r);
+}
+function rewardName(rw) {
+  if (rw.kind === 'attack') return 'Новая атака: ' + attackDef(rw.id).name;
+  if (rw.kind === 'super') { const S = superDef(rw.id); return ['', 'Слабая', 'Средняя', 'Сильная'][S.tier] + ' супер: ' + S.name; }
+  if (rw.kind === 'plane') return 'Новый самолёт: ' + planeDef(rw.id).name;
+  if (rw.kind === 'pilot') return 'Новый пилот: ' + pilotDef(rw.id).name;
+  return 'Награда: ' + rw.coins + ' монет';
 }
 function drawResults() {
   if (G) drawGame();
   const r = SCENE.data, t = SCENE.t;
   ctx.fillStyle = 'rgba(20,10,4,' + Math.min(0.6, t) + ')'; ctx.fillRect(0, 0, W, H);
   const y0 = H / 2 - 40;
-  panel(W / 2, y0, 640, 820);
+  panel(W / 2, y0, 640, 880);
   if (r.win) {
-    text(r.li === LEVELS.length - 1 ? 'Победа!' : 'Уровень пройден!', W / 2, y0 - 330, 54, '#e2432a');
+    text(r.num === 300 ? 'Победа!' : 'Тур ' + r.num + ' пройден!', W / 2, y0 - 365, 50, '#e2432a');
     for (let s = 0; s < 3; s++) {
       const appear = t - 0.5 - s * 0.45;
       const on = s < r.stars && appear > 0;
       if (on && !r['st' + s]) { r['st' + s] = 1; sfx('star', { rate: 1 + s * 0.12, vary: 0 }); }
       const k = on ? easeOutBack(Math.min(1, appear * 3)) : 1;
-      spr('ui_parts', on ? 6 : 7, W / 2 - 150 + s * 150, y0 - 220 - (s === 1 ? 20 : 0), 120 * k);
+      spr('ui_parts', on ? 6 : 7, W / 2 - 150 + s * 150, y0 - 270 - (s === 1 ? 20 : 0), 110 * k);
     }
     const lines = [
       ['Очки', Math.floor(r.score * Math.min(1, t / 1.5))],
       ['Монеты', r.coins],
       ['Сбито врагов', r.kills + ' из ' + r.spawned],
-      ['Лучшее комбо', '×' + r.combo],
       ['Попаданий по вам', r.hits],
       ['Время', Math.floor(r.time / 60) + ':' + ('0' + Math.floor(r.time % 60)).slice(-2)]
     ];
     lines.forEach(([n, v], i) => {
-      text(n, W / 2 - 240, y0 - 90 + i * 52, 32, '#5a3a1a', { stroke: 0, align: 'left' });
-      text('' + v, W / 2 + 240, y0 - 90 + i * 52, 32, '#3b2210', { stroke: 0, align: 'right', font: 'n' });
+      text(n, W / 2 - 240, y0 - 160 + i * 48, 30, '#5a3a1a', { stroke: 0, align: 'left' });
+      text('' + v, W / 2 + 240, y0 - 160 + i * 48, 30, '#3b2210', { stroke: 0, align: 'right', font: 'n' });
     });
-    const hint = r.stars < 3 ? (r.hits > 1 ? '★ за полёт почти без попаданий' : '★ за 70% сбитых врагов') : 'Идеально!';
-    text(hint, W / 2, y0 + 245, 26, '#7a5a3a', { stroke: 0 });
-    button('next', W / 2, y0 + 330, 360, 104, r.li === LEVELS.length - 1 ? 'Финал' : 'Дальше', { size: 46 });
-    button('again', W / 2 - 230, y0 + 330, 90, 90, null, { icon: 7 });
-    button('tomap', W / 2 + 230, y0 + 330, 90, 90, null, { icon: 6 });
+    if (r.reward) {
+      const a = Math.min(1, Math.max(0, t - 1.6) * 2);
+      if (a > 0 && !r.rs) { r.rs = 1; sfx('powerup'); }
+      ctx.save(); ctx.globalAlpha = a;
+      card(W / 2, y0 + 165, 560, 150, true, false);
+      if (r.reward.kind !== 'coins') drawRewardIcon(r.reward, W / 2 - 200, y0 + 165, 110, false);
+      wrapText(rewardName(r.reward), W / 2 + 60, y0 + 145, 28, 380, '#c2410c', 32, { stroke: 0 });
+      ctx.restore();
+    } else text(r.stars < 3 ? (r.hits > 1 ? '★ за полёт почти без попаданий' : '★ за 70% сбитых врагов') : 'Идеально!', W / 2, y0 + 165, 26, '#7a5a3a', { stroke: 0 });
+    if (r.num === 3) text('Барон сбежал в мир 2! В погоню!', W / 2, y0 + 265, 26, '#c2410c', { stroke: 0 });
+    button('next', W / 2, y0 + 350, 360, 104, r.num === 300 ? 'Финал' : 'Дальше', { size: 46 });
+    button('again', W / 2 - 230, y0 + 350, 90, 90, null, { icon: 7 });
+    button('tomap', W / 2 + 230, y0 + 350, 90, 90, null, { icon: 6 });
   } else {
-    text('Сбит!', W / 2, y0 - 320, 70, '#e2432a');
-    const P = PILOTS[r.pilot];
-    spr(P.moves, 3, W / 2, y0 - 160, 200, { rot: Math.sin(t * 3) * 0.2 });
-    text('Очки: ' + r.score, W / 2, y0 - 10, 36, '#3b2210', { stroke: 0, font: 'n' });
-    text(r.boss ? 'Вы дошли до босса!' : 'Волна ' + Math.max(1, (r.events.filter(e => e.startsWith('wave:')).pop() || 'wave:1').split(':')[1] * 1) + ' из ' + LEVELS[r.li].waves.length, W / 2, y0 + 45, 32, '#5a3a1a', { stroke: 0 });
-    text('Не сдавайтесь, асы!', W / 2, y0 + 100, 30, '#7a5a3a', { stroke: 0 });
+    text('Сбиты!', W / 2, y0 - 340, 70, '#e2432a');
+    const Pl = planeDef(r.plane);
+    spr(Pl.moves, 3, W / 2, y0 - 180, 200, { rot: Math.sin(t * 3) * 0.2 });
+    text('Очки: ' + r.score, W / 2, y0 - 30, 36, '#3b2210', { stroke: 0, font: 'n' });
+    const lastW = Math.max(1, (r.events.filter(e => e.startsWith('wave:')).pop() || 'wave:1').split(':')[1] * 1);
+    text(r.boss ? 'Вы дошли до босса!' : 'Волна ' + lastW + ' из ' + r.nWaves, W / 2, y0 + 25, 32, '#5a3a1a', { stroke: 0 });
+    text(SAVE.adaptOn && r.adaptAfter < r.adapt ? 'Враги чуть ослабли. Ещё раз!' : 'Не сдавайтесь, асы!', W / 2, y0 + 80, 28, '#7a5a3a', { stroke: 0 });
     if (r.boss) {
       button('boss', W / 2, y0 + 190, 400, 104, 'Сразу к боссу', { size: 42 });
       button('again', W / 2, y0 + 310, 330, 90, 'С начала', { size: 36 });
     } else button('again', W / 2, y0 + 220, 360, 104, 'Ещё раз', { size: 46 });
-    button('tomap', W / 2 - 240, y0 + 340, 80, 80, null, { icon: 6 });
+    button('hangar', W / 2 + 240, y0 + 360, 80, 80, null, { icon: 13 });
+    button('tomap', W / 2 - 240, y0 + 360, 80, 80, null, { icon: 6 });
   }
 }
 function tapResults(id) {
   const r = SCENE.data;
-  if (id === 'next') { G = null; if (r.li === LEVELS.length - 1) go('final'); else go('map', { sel: r.li + 1 }); }
-  if (id === 'again') startLevel(r.li);
-  if (id === 'boss') startLevel(r.li, { atBoss: true });
-  if (id === 'tomap') { G = null; go('map'); }
+  if (id === 'next') { G = null; if (r.num === 300) go('final'); else { const nx = r.num + 1; go('map', { focus: tourWorld(nx), sel: tourWorld(nx), tour: nx }); } }
+  if (id === 'again') startTour(r.num);
+  if (id === 'boss') startTour(r.num, { atBoss: true });
+  if (id === 'tomap') { G = null; go('map', { focus: tourWorld(r.num) }); }
+  if (id === 'hangar') { G = null; go('hangar', { back: 'map', mapData: { focus: tourWorld(r.num), sel: tourWorld(r.num), tour: r.num } }); }
 }
 function drawFinal() {
   drawCover(IMAGES.win_story, 0);
   const a = Math.min(1, SCENE.t);
   panel(W / 2, H - 190, W - 40, 300);
-  wrapText('Солнышко снова светит над Пушистыми островами! Барон Громобой остался без зонтиков, а Облачные асы — герои неба.', W / 2, H - 290, 32, W - 120, '#3b2210', 40, { stroke: 0, alpha: a });
+  wrapText('Солнышко снова светит над всеми ста мирами! Громобой остался без зонтиков, а Облачные асы — герои неба.', W / 2, H - 290, 32, W - 120, '#3b2210', 40, { stroke: 0, alpha: a });
   if (SCENE.t > 1.5) button('ok', W / 2, H - 90, 320, 90, 'Ура!', { size: 44 });
 }
 
 // ---------------- главный цикл ----------------
 let lastT = performance.now();
 const FT = [];
+const SCENES = {
+  loading: [drawLoading], title: [drawTitle, tapTitle], story: [drawStory, tapStory, true], map: [drawMap, tapMap, true],
+  hangar: [drawHangar, tapHangar], shop: [drawShop, tapShop], diff: [drawDiff, tapDiff], loadw: [drawLoadW],
+  settings: [drawSettings, tapSettings], credits: [drawCredits, () => go(SCENE.data.back || 'title')],
+  final: [drawFinal, () => go('credits', { back: 'title' })]
+};
+let wasDown = false;
 function frame(now) {
   let dt = (now - lastT) / 1000; lastT = now;
   if (dt > 0.1) dt = 0.1;
@@ -427,41 +425,40 @@ function frame(now) {
   const ts = +(QS.get('ts') || 1);
   SCENE.t += dt;
   ctx.setTransform(VIEW.scale * VIEW.dpr, 0, 0, VIEW.scale * VIEW.dpr, 0, 0);
-  BUTTONS = [];
+  BUTTONS = []; SOFT = [];
+  const sc0 = SCENE;
   try {
-    if (SCENE.name === 'loading') drawLoading();
-    else if (SCENE.name === 'title') drawTitle();
-    else if (SCENE.name === 'story') drawStory();
-    else if (SCENE.name === 'map') drawMap();
-    else if (SCENE.name === 'hangar') drawHangar();
-    else if (SCENE.name === 'settings') drawSettings();
-    else if (SCENE.name === 'credits') drawCredits();
-    else if (SCENE.name === 'final') drawFinal();
+    if (SCENES[SCENE.name]) SCENES[SCENE.name][0]();
     else if (SCENE.name === 'results') { if (G) updateFx(G.fx, 0); drawResults(); }
     else if (SCENE.name === 'play' && G) {
       for (let i = 0; i < ts; i++) updateGame(dt);
       if (SCENE.name === 'play' && G) { drawGame(); if (G.paused) drawPause(); }
     }
+    if (SCENE.name !== 'play') drawMsg(dt);
   } catch (e) {
     STATS.err = (STATS.err || []); STATS.err.push(String(e && e.stack || e)); console.error(e);
   }
   const id = INPUT.taps.length ? takeTap() : null;
   const hadTap = INPUT.taps.length > 0;
   INPUT.taps = [];
-  if (hadTap) {
-    if (id) sfx('click', { vol: 0.6 });
-    try {
-      if (SCENE.name === 'title' && id) tapTitle(id);
-      else if (SCENE.name === 'story') tapStory(id);
-      else if (SCENE.name === 'map') tapMap(id);
-      else if (SCENE.name === 'hangar' && id) tapHangar(id);
-      else if (SCENE.name === 'settings' && id) tapSettings(id);
-      else if (SCENE.name === 'credits' && id) go(SCENE.data.back || 'title');
-      else if (SCENE.name === 'final' && id) go('credits', { back: 'title' });
-      else if (SCENE.name === 'play' && id) tapPlay(id);
-      else if (SCENE.name === 'results' && id && SCENE.t > 0.6) tapResults(id);
-    } catch (e) { STATS.err = (STATS.err || []); STATS.err.push(String(e && e.stack || e)); console.error(e); }
-  }
+  // отпускание пальца без сдвига — «мягкий» тап по карточкам списков
+  const release = wasDown && !INPUT.down && !INPUT.moved && SCENE === sc0;
+  wasDown = INPUT.down;
+  const relId = release ? softHit({ x: INPUT.x, y: INPUT.y }) : null;
+  try {
+    const sc = SCENES[SCENE.name];
+    if (hadTap && id) {
+      sfx('click', { vol: 0.6 });
+      if (sc && sc[1]) sc[1](id, false);
+      else if (SCENE.name === 'play') tapPlay(id);
+      else if (SCENE.name === 'results' && SCENE.t > 0.6) tapResults(id);
+    } else if (hadTap && sc && sc[2] && SCENE.name === 'story') sc[1](null, false);
+    if (relId && sc && sc[1]) sc[1](relId, true);
+    else if (release && sc && sc[1] && SCENE.name === 'map' && !relId && (SCENE.data.sel !== undefined || SCENE.data.tour !== undefined) && !INPUT.onUi) {
+      // тап мимо окна — закрыть его
+      const d = SCENE.data; if (d.tour !== undefined) d.tour = undefined; else d.sel = undefined;
+    }
+  } catch (e) { STATS.err = (STATS.err || []); STATS.err.push(String(e && e.stack || e)); console.error(e); }
   if (INPUT.keys.Escape && SCENE.name === 'play' && G && !G.paused) { G.paused = true; }
   requestAnimationFrame(frame);
 }
@@ -469,30 +466,38 @@ function frame(now) {
 async function boot() {
   requestAnimationFrame(frame);
   try { await document.fonts.load('40px Lobster'); await document.fonts.load('40px "Russo One"'); } catch (e) { }
-  await loadAssets(p => LOAD_P = p * 0.7);
+  await loadAssets(p => LOAD_P = p * 0.5);
+  await loadGroup('gear', 'gear.json', p => LOAD_P = 0.5 + p * 0.2);
+  loadGroup('mapi', 'mapi.json');
   try { SOUND_LIST = await fetch('sounds/manifest.json').then(r => r.json()); } catch (e) { SOUND_LIST = {}; }
   audioInit();
   await loadSounds(SOUND_LIST);
   LOAD_P = 1;
+  if (QS.get('dev') === 'all') { for (const k of ['planes', 'pilots', 'attacks', 'supers']) for (const it of CONTENT[k]) grant(k, it.id); SAVE.newItems = []; }
+  if (!SAVE.supers.some(x => x)) { SAVE.supers = defaultSupers(); SAVE.p2.supers = defaultSupers(); }
   if (QS.get('qa')) QA.on = true;
   if (QS.get('bot')) BOT.setup(QS.get('bot'));
-  if (QS.get('level')) { SAVE.unlocked = 3; startLevel(+QS.get('level') - 1, { atBoss: !!QS.get('atboss') }); }
+  if (QS.get('tour')) { SAVE.tour = Math.max(SAVE.tour, +QS.get('tour')); startTour(+QS.get('tour'), { atBoss: !!QS.get('atboss') }); }
+  else if (QS.get('level')) { startTour(+QS.get('level'), { atBoss: !!QS.get('atboss') }); }
   else if (QS.get('scene')) go(QS.get('scene'), JSON.parse(QS.get('data') || '{}'));
   else go('title');
   window.SA_READY = true;
 }
 // кнопка «Назад» Android: true — игра обработала сама
 window.androidBack = function () {
-  const n = SCENE.name;
+  const n = SCENE.name, d = SCENE.data;
   if (n === 'play' && G) { if (!G.paused) { G.paused = true; engineSet(1, 0); } else { G.paused = false; } return true; }
-  if (n === 'map') { if (SCENE.data.sel !== undefined) SCENE.data.sel = undefined; else go('title'); return true; }
-  if (n === 'hangar' || n === 'settings' || n === 'credits') { go(SCENE.data.back || 'title'); return true; }
+  if (n === 'map') { if (d.tour !== undefined) d.tour = undefined; else if (d.sel !== undefined) d.sel = undefined; else go('title'); return true; }
+  if (n === 'hangar') { tapHangar('back'); return true; }
+  if (n === 'shop') { if (d.buy) d.buy = null; else tapShop('back'); return true; }
+  if (n === 'diff') { tapDiff('back'); return true; }
+  if (n === 'settings' || n === 'credits') { go(d.back || 'title'); return true; }
   if (n === 'story') { SAVE.seenStory = true; saveGame(); go('map'); return true; }
   if (n === 'results') { G = null; go('map'); return true; }
   if (n === 'final') { go('title'); return true; }
   return false;
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden && SCENE.name === 'play' && G) G.paused = true; });
-window.SA = { get G() { return G; }, get scene() { return SCENE; }, STATS, QA, AUDIO, ATLAS, SAVE, go, startLevel, BOT, trySuper: () => trySuper() };
+window.SA = { get G() { return G; }, get scene() { return SCENE; }, STATS, QA, AUDIO, ATLAS, SAVE, go, startLevel, startTour, BOT, BOT2, CONTENT, TUNE, trySuper: (i, s) => trySuper(G.players[i || 0], s) };
 window.addEventListener('error', e => { STATS.err = (STATS.err || []); STATS.err.push(String(e.message)); });
 boot();

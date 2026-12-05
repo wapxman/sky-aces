@@ -1,7 +1,7 @@
 'use strict';
 // Облачные асы — автопилот для проверки (идеальный и «человек») и сторож ошибок.
 
-const BOT = {
+function makeBot() { return {
   on: false, mode: 'perfect', tx: W / 2, ty: 1000, next: 0, queue: [], last: {},
   rt: [0.2, 0.35], err: 0.07, noise: 28, look: 0.55,
   setup(mode) {
@@ -10,17 +10,20 @@ const BOT = {
     if (mode === 'perfect') { this.rt = [0, 0]; this.err = 0; this.noise = 0; this.look = 0.7; }
     if (mode === 'novice') { this.rt = [0.3, 0.5]; this.err = 0.15; this.noise = 45; this.look = 0.35; }
   },
-  update(dt) {
-    const p = G.player;
+  update(dt, p) {
+    p = p || G.player;
     this.next -= dt;
     if (this.next <= 0) {
-      const d = this.decide();
+      const d = this.decide(p);
       const delay = rnd(this.rt[0], this.rt[1]);
       this.next = Math.max(dt, delay * 0.6);
       this.queue.push({ at: G.t + delay, x: d.x, y: d.y });
     }
     while (this.queue.length && this.queue[0].at <= G.t) { const q = this.queue.shift(); this.tx = q.x; this.ty = q.y; }
-    if (p.charge >= 1 && (G.boss || G.enemies.length >= 5) && Math.random() < dt * 2) trySuper();
+    // суперы: слабую — сразу, среднюю — при толпе, сильную — на боссе
+    if (p.charge[0] >= 1 && G.enemies.length >= 3 && Math.random() < dt * 2) trySuper(p, 0);
+    if (p.charge[1] >= 1 && (G.boss || G.enemies.length >= 5) && Math.random() < dt * 2) trySuper(p, 1);
+    if (p.charge[2] >= 1 && (G.boss || G.enemies.length >= 7) && Math.random() < dt * 2) trySuper(p, 2);
   },
   danger(cx, cy, p) {
     // насколько опасно оказаться в (cx,cy) в ближайшие look секунд
@@ -47,6 +50,7 @@ const BOT = {
         if (h.type === 'bolt' && !(h.struck && h.t > h.warn + 0.55) && Math.abs(px - h.x) < h.w / 2 + 34) d += 40 / s;
         if (h.type === 'tornado' && dist2(px, py, h.x, h.y + 95 * t) < 110 * 110) d += 25 / s;
         if (h.type === 'anchor' && dist2(px, py, h.x, h.y) < 120 * 120) d += 25 / s;
+        if (h.type === 'meteor' && !h.struck && h.t > -0.3 && dist2(px, py, h.x, h.y) < 110 * 110) d += 40 / s;
       }
       if (G.boss && G.boss.vulnerable) {
         const bo = G.boss, dx = (px - bo.x) / (bo.rx + 40), dy = (py - bo.y) / (bo.ry + 40);
@@ -55,9 +59,9 @@ const BOT = {
     }
     return d;
   },
-  decide() {
-    const p = G.player;
-    let id = 0; for (const e of G.enemies) { if (!e.__id) e.__id = ++BOT.idc; }
+  decide(p) {
+    for (const e of G.enemies) { if (!e.__id) e.__id = ++BOTIDC.n; }
+    const f = G.players.find(q => q !== p && q.alive);
     // цель: под боссом или под ближайшим врагом
     let tx = W / 2;
     if (G.boss && G.boss.vulnerable) tx = G.boss.x;
@@ -76,13 +80,17 @@ const BOT = {
       s += Math.abs(cx - tx) * 0.9 + Math.abs(cy - H * 0.76) * 0.5;
       if (pk) s += Math.hypot(cx - pk.x, cy - pk.y) * 0.4;
       s += (Math.abs(dx) + Math.abs(dy)) * 0.15;
+      if (f && dist2(cx, cy, f.x, f.y) < 130 * 130) s += 200;   // не толкаться с другом
       if (s < bs) { bs = s; bestC = { x: cx, y: cy }; }
     }
     for (const e of G.enemies) this.last[e.__id] = { x: e.x, y: e.y };
     return { x: bestC.x + rnd(-this.noise, this.noise), y: bestC.y + rnd(-this.noise, this.noise) * 0.6 };
-  },
-  idc: 0
-};
+  }
+}; }
+const BOTIDC = { n: 0 };
+const BOT = makeBot();          // игрок 1 (автопрогон ?bot=)
+const BOT2 = makeBot();         // друг-бот (игрок 2)
+BOT2.setup('human');
 
 // Сторож: ловит невозможные состояния во время игры
 const QA = {
