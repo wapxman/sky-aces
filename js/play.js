@@ -32,7 +32,7 @@ function worldEnemies(n) {
     const A = ARCHE[en.arche] || ARCHE.form;
     const bk = wkey(n) + '_bul';
     if (has(en.key)) {
-      out[en.key] = { key: en.key, name: en.name, size: A.size, r: A.size * 0.38, hp: A.hp * 1.1, score: A.score, drop: A.drop, shield: !!A.shield, arche: en.arche, fns: A.fns, bul: has(bk) ? 'wb' + i : null, own: true };
+      out[en.key] = { key: en.key, name: en.name, size: A.size, r: A.size * 0.38, hp: A.hp * 1.1, score: A.score, drop: A.drop, shield: !!A.shield, arche: en.arche, fns: A.fns, bul: has(bk) ? 'wb' + i : null, own: true, trait: en.trait };
     }
   });
   return out;
@@ -124,7 +124,7 @@ function makePlayer(i, cfg) {
   return {
     idx: i, pilotId: cfg.pilot, Pl, A, supers: [sup[0] || null, sup[1] || null, sup[2] || null], charge: [0, 0, 0],
     x: W / 2 + (i === 0 ? 0 : 1) * 0, y: H + 120, tx: W / 2, ty: H - 260, vx: 0, vy: 0, bank: 0,
-    lives, maxLives: lives, inv: 0, hitT: 0, power: 1, shieldT: 0, poseT: 0, helpCd: 6,
+    lives, maxLives: lives, inv: 0, hitT: 0, power: 1, shieldT: Pl.shield ? Pl.shield + 2.2 : 0, poseT: 0, helpCd: 6,
     fireT: 0, exT: 0, alive: true, deadT: 0, frameT: 0, beamTop: null, beamFx: 0, dragX: 0, dragY: 0,
     ctrl: 'touch', ptr: null, rage: 0, ghost: 0, slowAura: 0, hits: 0
   };
@@ -133,8 +133,9 @@ function makePlayer(i, cfg) {
 function newGame(num, opts) {
   const o = opts || {};
   const T = tourInfo(num);
-  const D = CONTENT.diff[clamp((o.diff || SAVE.diff) - 1, 0, CONTENT.diff.length - 1)];
-  const adapt = SAVE.adaptOn ? SAVE.adapt : 1;
+  // сложность: сама подстраивается (SAVE.skill); ?diff=N и экран «Сложность (dev)» — для нас
+  const D = o.diff ? CONTENT.diff[clamp(o.diff - 1, 0, CONTENT.diff.length - 1)] : SAVE.adaptOn ? diffAt(SAVE.skill) : CONTENT.diff[clamp(SAVE.diff - 1, 0, CONTENT.diff.length - 1)];
+  const adapt = 1;
   const coop = o.coop !== undefined ? o.coop : SAVE.coop;
   G = {
     num, li: num - 1, lv: T, T, D, adapt, coop: !!coop, coopMode: coop,
@@ -165,9 +166,13 @@ function newGame(num, opts) {
     G.players[0].x = W * 0.35; G.players[1].x = W * 0.65;
   }
   G.player = G.players[0];
+  for (const B of [BOT, BOT2]) { B.queue = []; B.next = 0; B.last = {}; }
+  // незаметная помощь: после двух гибелей подряд — запасное сердечко
+  if (SAVE.adaptOn && (SAVE.loseStreak || 0) >= 2 && !o.diff) for (const p of G.players) { p.lives++; p.maxLives++; }   // автопилот не тащит план прошлого тура
   G.worldBul = false;
   if (T.n > 1) { worldBullets(T.n); G.worldBul = has(wkey(T.n) + '_bul'); }
   G.edefs = T.n === 1 ? Object.assign({}, ENEMIES) : worldEnemies(T.n);
+  funInit();
   G.waves = T.baseWaves ? scaleWaves(T.baseWaves, D.dens) : genWaves(num, G.edefs);
   if (o.atBoss) { G.wave = G.waves.length; G.state = 'intro'; }
   engineStart(G.player.Pl.engine || pilotEngine(G.player));
@@ -193,7 +198,10 @@ function spawnObj(y) {
   for (let k = 0; k < n && bad.includes(f); k++) f = (f + 1) % n;
   G.lastObj = f;
   const side = Math.random() < 0.5 ? -1 : 1;
-  G.objs.push({ f, x: W / 2 + side * rnd(160, 330), y: y === undefined ? -220 : y, size: rnd(170, 240), sp: rnd(0.9, 1.1), flip: Math.random() < 0.4 });
+  const o = { f, x: W / 2 + side * rnd(160, 330), y: y === undefined ? -220 : y, size: rnd(170, 240), sp: rnd(0.9, 1.1), flip: Math.random() < 0.4 };
+  if (y === undefined) funMark(o);
+  if (o.hit === undefined && o.fun) o.hit = false;
+  G.objs.push(o);
 }
 function spawnCloud(y) {
   const n = Math.min(5, nFrames(G.lv.clouds));
@@ -223,7 +231,7 @@ function drawBg() {
     const c = baked(key, W, hh, g => { g.drawImage(img, 0, 0, W, hh); return true; });
     for (let y = off - th; y < H; y += th) blit(c, 0, Math.floor(y), W, hh);
   } else { ctx.fillStyle = '#7ec8e3'; ctx.fillRect(0, 0, W, H); }
-  for (const o of G.objs) spr(G.lv.obj, o.f, o.x, o.y, o.size, { flip: o.flip });
+  for (const o of G.objs) { if (o.hit) continue; funDrawObjGlow(o); spr(G.lv.obj, o.f, o.x, o.y, o.size, { flip: o.flip }); }
   if (G.lv.tint) { ctx.fillStyle = G.lv.tint; ctx.fillRect(0, 0, W, H); }
   for (const c of G.clouds) spr(G.lv.clouds, c.f, c.x, c.y, c.size, { flip: c.flip, alpha: 0.7 });
 }
@@ -339,7 +347,7 @@ function updatePlayer(p, dt) {
   }
   p.tx = clamp(p.tx, 40, W - 40); p.ty = clamp(p.ty, 120, H - 70);
   if (G.state === 'clear') p.ty = p.y - 700 * dt * (G.stateT > 1.2 ? 1 : 0);
-  const follow = Math.min(1, dt * 16 * (p.Pl.speed || 1));
+  const follow = Math.min(1, dt * 16 * (p.Pl.speed || 1) * (G.followK || 1));   // лёд: самолёт скользит
   p.x += (p.tx - p.x) * follow; p.y += (p.ty - p.y) * follow;
   p.vx = (p.x - ox) / Math.max(dt, 1e-4); p.vy = (p.y - oy) / Math.max(dt, 1e-4);
   p.bank = lerp(p.bank, clamp(p.vx / 520, -1, 1), Math.min(1, dt * 10));
@@ -362,6 +370,12 @@ function playerHit(p, src) {
     eatBullets(p.x, p.y, 180);
     G.events.push('shieldBreak');
     return true;
+  }
+  // броня самолёта: часть попаданий отскакивает
+  if (p.Pl.armor && Math.random() < p.Pl.armor) {
+    p.inv = 0.6; sfx('clank', { vol: 0.8 }); popText('Броня!', p.x, p.y - 90, '#cfe3ff', 30);
+    for (let i = 0; i < 4; i++) spark(p.x + rnd(-30, 30), p.y + rnd(-30, 30), 40);
+    eatBullets(p.x, p.y, 120); G.events.push('armor'); return true;
   }
   p.lives--; G.hits++; p.hits++;
   p.inv = 2.0; p.hitT = 0.65;
@@ -418,6 +432,7 @@ function spawnEnemy(type, x, y, beh, extra) {
     type, def, x, y, beh, t: 0, hp: def.hp * G.hpMul, dead: false, falling: false,
     flash: 0, hitT: 0, sq: 0, fireT: rnd(1.0, 2.6) / G.fireMul, anim: rnd(0, 1), wave: G.wave, vx: 0, vy: 0, rot: 0, att: 0, vuln: false
   }, extra || {});
+  traitInit(e);
   G.enemies.push(e); G.spawned++;
   if (!G.seen) G.seen = {};
   if (!G.seen[type]) { G.seen[type] = 1; G.events.push('enemy:' + type); }
@@ -454,6 +469,11 @@ function runSpawn(cmd) {
 }
 
 function enemyFire(e) {
+  const n0 = G.eb.length;
+  enemyFire0(e);
+  if (e.trait === 'boomerang') for (let i = n0; i < G.eb.length; i++) traitBullet(e, G.eb[i]);
+}
+function enemyFire0(e) {
   const p = tgt(e.x, e.y), d = G.diff;
   if (!p.alive || e.y < 30 || e.y > H * 0.72) return;
   const aim = Math.atan2(p.y - e.y, p.x - e.x);
@@ -546,6 +566,8 @@ function updateEnemies(dtR) {
         break;
       }
     }
+    traitUpdate(e, dt, p);
+    if (e.gone) continue;
     // стрельба
     const shooter = e.def.own ? ['form', 'turret', 'shield', 'snake'].includes(e.def.arche) : (e.beh !== 'snake' && e.beh !== 'dive' && e.beh !== 'kami' || e.type === 'bee');
     if (shooter) {
@@ -560,6 +582,7 @@ function updateEnemies(dtR) {
         e.fireT -= dt;
         const rate = { cloudlet: [2.6, 4.4], bee: [3.0, 5.0], balloon: [2.1, 2.8], gramophone: [2.8, 3.4] }[e.type] || (e.def.arche === 'turret' ? [2.2, 2.9] : e.def.arche === 'snake' ? [3.2, 5.2] : [2.6, 4.4]);
         if (e.fireT < 0.35 && e.fireT + dt >= 0.35) e.att = 1;
+        if (e.fireT <= 0 && G.funDizzy > 0) e.fireT = 0.5;
         if (e.fireT <= 0) { enemyFire(e); e.att = 2; e.attT = 0.25; e.fireT = rnd(rate[0], rate[1]) / G.fireMul; }
         if (e.att === 2) { e.attT -= dt; if (e.attT <= 0) e.att = 0; }
       }
@@ -570,6 +593,7 @@ function updateEnemies(dtR) {
   G.enemies = G.enemies.filter(e => !e.gone);
 }
 function collideEnemy(e) {
+  if (e.hidden) return;
   for (const p of G.players) {
     if (!p.alive || e.dead) continue;
     if (dist2(e.x, e.y, p.x, p.y) < (e.def.r * 0.8 + 22) * (e.def.r * 0.8 + 22)) {
@@ -582,6 +606,8 @@ function collideEnemy(e) {
 function hurtEnemy(e, dmg, x, y, quiet, p) {
   if (e.dead) return;
   if (G.freeze > 0) dmg *= 1.5;
+  dmg = traitHurt(e, dmg);
+  if (!dmg) { if (Math.random() < 0.3) spark(x, y, 36); return; }
   e.hp -= dmg;
   G.dmgDealt += dmg;
   chargeSupers(p || G.player, dmg);
@@ -595,6 +621,7 @@ function hurtEnemy(e, dmg, x, y, quiet, p) {
 
 function killEnemy(e, p) {
   e.dead = true; e.falling = true; e.t = 0;
+  traitKill(e, p);
   e.vy = -rnd(120, 220); e.vx = rnd(-120, 120); e.vr = rnd(5, 9) * (Math.random() < 0.5 ? -1 : 1);
   G.kills++;
   G.combo++; G.comboT = 1.6; G.maxCombo = Math.max(G.maxCombo, G.combo);
@@ -630,8 +657,9 @@ function drawEnemies() {
     else fi = Math.floor(e.anim * 10) % 4;
     const q = e.sq;
     const sx = (1 + 0.22 * q) * (e.falling ? Math.cos(e.t * 13) : 1), sy = 1 - 0.18 * q;
-    const wob = e.falling ? 0 : Math.sin(e.anim * 4) * 0.05;
-    spr(e.def.key, fi, e.x, e.y, e.def.size, { rot: (e.rot || 0) + wob + (e.falling ? e.t * e.vr * 0.3 : 0), sx, sy, white: e.flash > 0 ? 0.85 : 0 });
+    const wob = e.falling ? 0 : Math.sin(e.anim * 4) * 0.05 + (e.taunting ? Math.sin(G.t * 20) * 0.12 : 0) + (e.fear > 0 ? Math.sin(G.t * 30) * 0.15 : 0);
+    spr(e.def.key, fi, e.x, e.y, e.def.size * (e.small || 1), { rot: (e.rot || 0) + wob + (e.falling ? e.t * e.vr * 0.3 : 0), sx, sy, white: e.flash > 0 ? 0.85 : 0, alpha: e.hidden ? 0.25 : undefined });
+    traitDraw(e);
   }
 }
 
@@ -817,8 +845,10 @@ function updateGame(dtReal) {
   }
   if (G.players.length > 1) assignPointers();
   for (const p of G.players) updatePlayer(p, dt);
+  funUpdate(dt);
   if (BOT2.on || G.players.some(p => p.ctrl === 'bot')) botHelp(dt);
   updateSupers(dt);
+  funTimers(dt);
   updatePB(dt);
   updateEnemies(dt);
   updateHazards(dt * G.slowE);
@@ -862,6 +892,9 @@ function drawGame() {
   drawBossBack();
   drawBoss();
   drawFx(G.fx);
+  funDrawMid();
+  funDrawNight();
+  if (G.mech.t === 'night') drawPickups();
   for (const p of G.players) drawBeamOf(p);
   drawPB();
   for (const p of G.players) { drawPlayer(p); drawOrbs(p); }

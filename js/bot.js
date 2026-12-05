@@ -47,7 +47,7 @@ function makeBot() { return {
         if (dist2(ex, ey, px, py) < rr * rr) d += 25 / s;
       }
       for (const h of G.hazards) {
-        if (h.type === 'bolt' && !(h.struck && h.t > h.warn + 0.55) && Math.abs(px - h.x) < h.w / 2 + 34) d += 40 / s;
+        if (h.type === 'bolt' && !(h.struck && h.t > (h.sweep ? h.life : h.warn + 0.55)) && Math.abs(px - (h.x + (h.vx && h.struck ? h.vx * t : 0))) < h.w / 2 + 34) d += 40 / s;
         if (h.type === 'tornado' && dist2(px, py, h.x, h.y + 95 * t) < 110 * 110) d += 25 / s;
         if (h.type === 'anchor' && dist2(px, py, h.x, h.y) < 120 * 120) d += 25 / s;
         if (h.type === 'meteor' && !h.struck && h.t > -0.3 && dist2(px, py, h.x, h.y) < 110 * 110) d += 40 / s;
@@ -64,7 +64,7 @@ function makeBot() { return {
     const f = G.players.find(q => q !== p && q.alive);
     // цель: под боссом или под ближайшим врагом
     let tx = W / 2;
-    if (G.boss && G.boss.vulnerable) tx = G.boss.x;
+    if (G.boss && G.boss.vulnerable) { const bo = G.boss; tx = bo.x + (bo.R && bo.R.weak === 'spot' ? bo.R.spot[0] * bo.rx : 0); }
     else {
       let best = null, by = -1e9;
       for (const e of G.enemies) if (!e.dead && e.y > 0 && e.y < p.y - 120 && e.y > by) { by = e.y; best = e; }

@@ -79,7 +79,8 @@ function drawMap() {
   if (img) {
     const th = W * img.height / img.width;
     const off = -((MAP_H - H - sc) % th);
-    for (let y = off - th; y < H + th; y += th) ctx.drawImage(img, 0, Math.floor(y), W, Math.ceil(th) + 1);
+    const c = baked('maptile:' + (IMAGES.journey ? 'j' : 'm'), W, Math.ceil(th) + 1, g => { g.drawImage(img, 0, 0, W, Math.ceil(th) + 1); return true; });
+    for (let y = off - th; y < H + th; y += th) blit(c, 0, Math.floor(y), W, Math.ceil(th) + 1);
   }
   // полосы-регионы: каждые 10 миров меняется оттенок неба
   // дорожка
@@ -192,10 +193,8 @@ function drawTourInfo(num) {
     if (S) superIcon(S, x, y + 45, 62);
   }
   // сложность
-  const D = CONTENT.diff[SAVE.diff - 1];
-  text('Сложность ' + SAVE.diff + ': ' + D.name, W / 2, y + 145, 32, '#3b2210', { stroke: 0 });
-  button('dminus', W / 2 - 270, y + 145, 70, 70, '−', { round: true, size: 44 });
-  button('dplus', W / 2 + 270, y + 145, 70, 70, '+', { round: true, size: 44, dim: SAVE.diff >= maxDiff() });
+  // сложность невидима: подстраивается сама (adaptSkill); для нас — только с ?dev=1
+  if (QS.get('dev')) text('dev: сложность ' + SAVE.skill, W / 2, y + 145, 26, '#7a5a3a', { stroke: 0, font: 'n' });
   const modes = ['Один', 'С другом-ботом', 'Вдвоём'];
   button('coop', W / 2, y + 230, 380, 76, modes[SAVE.coop], { size: 32 });
   if (SAVE.best[num]) text('Рекорд: ' + SAVE.best[num], W / 2, y + 290, 24, '#7a5a3a', { stroke: 0, font: 'n' });
@@ -209,8 +208,6 @@ function tapMap(id, soft_) {
   if (d.tour !== undefined) {
     if (id === 'fly') { startTour(d.tour); return; }
     if (id === 'pilot') { go('hangar', { back: 'map', mapData: { tour: d.tour, sel: d.sel, scroll: d.scroll } }); return; }
-    if (id === 'dminus') { SAVE.diff = Math.max(1, SAVE.diff - 1); saveGame(); }
-    if (id === 'dplus') { if (SAVE.diff < maxDiff()) SAVE.diff++; else popMsg('Откроется дальше по карте'); saveGame(); }
     if (id === 'coop') { SAVE.coop = (SAVE.coop + 1) % 3; saveGame(); }
     if (id === 'close') { d.tour = undefined; sfx('click'); }
     return;
@@ -278,20 +275,36 @@ function drawHangar() {
   // вкладки
   const ty = sy + 120;
   HANGAR_TABS.forEach(([k, n], i) => button('tab_' + k, 90 + i * 180, ty, 172, 74, n, { size: 28, dim: d.tab !== k }));
-  // список карточек
-  const list = hangarList(d);
-  const cols = d.tab === 'plane' || d.tab === 'pilot' ? 2 : 3, cw = (W - 40) / cols, ch = d.tab === 'plane' ? 230 : d.tab === 'pilot' ? 210 : 190;
-  const top = ty + 50, bottom = H - 230, rows = Math.ceil(list.length / cols);
+  // список карточек: самолёты, атаки, суперы — крупные строки с полосками и сравнением; пилоты — плитки
+  let list = hangarList(d);
+  const wide = d.tab !== 'pilot';
+  if (wide) {
+    // сортировка и фильтр (кнопки над списком)
+    if (d.sort === 'power') list = list.slice().sort((p, q) => (q.it.rating || 0) - (p.it.rating || 0));
+    if (d.only === 'open') list = list.filter(c => isOwned(c.kind, c.it));
+  }
+  const cols = wide ? 1 : 2, cw = (W - 40) / cols, ch = wide ? 176 : 210;
+  const top = ty + (wide ? 104 : 50), bottom = H - 230, rows = Math.ceil(list.length / cols);
+  if (wide) {
+    button('sort', W / 2 - 150, ty + 70, 290, 56, d.sort === 'power' ? 'Сильные сверху' : 'По порядку', { size: 24 });
+    button('only', W / 2 + 150, ty + 70, 290, 56, d.only === 'open' ? 'Только мои' : 'Все', { size: 24 });
+  }
   const sc = scrollUpdate(d, rows * ch - (bottom - top));
+  const cur = hangarCur(d);
   ctx.save(); ctx.beginPath(); ctx.rect(0, top, W, bottom - top); ctx.clip();
   list.forEach((c, i) => {
     const x = 20 + cw * (i % cols) + cw / 2, y = top + ch * Math.floor(i / cols) + ch / 2 - sc;
     if (y < top - ch || y > bottom + ch) return;
     const own = isOwned(c.kind, c.it);
     card(x, y, cw - 10, ch - 10, c.sel || d.info === c.it.id, !own);
-    drawItemIcon(c.kind, c.it, x, y - 22, ch * 0.5);
-    wrapText(c.it.name, x, y + ch * 0.27, 21, cw - 30, '#3b2210', 23, { stroke: 0 });
-    if (!own) { if (c.it.price) priceTag(c.it.price, x + cw / 2 - 60, y - ch / 2 + 30, 22); else text(lockInfo(c.kind, c.it), x, y - ch / 2 + 26, 20, '#fff3d6', { font: 'n' }); }
+    if (wide) itemRow(c, x, y, cw - 10, ch - 10, own, cur);
+    else {
+      DARK_ICONS = !own;
+      drawItemIcon(c.kind, c.it, x, y - 22, ch * 0.5);
+      DARK_ICONS = false;
+      wrapText(c.it.name, x, y + ch * 0.27, 21, cw - 30, own ? '#3b2210' : '#6a5a4a', 23, { stroke: 0 });
+      if (!own) lockBadge(c, x, y, ch);
+    }
     if (SAVE.newItems.includes(c.kind + ':' + c.it.id)) text('NEW', x - cw / 2 + 40, y - ch / 2 + 26, 20, '#ff5a3c', { font: 'n' });
     if (y > top - ch / 2 && y < bottom + ch / 2) soft('it:' + c.kind + ':' + c.it.id, x, clamp(y, top, bottom), cw - 10, ch - 10);
   });
@@ -305,6 +318,89 @@ function drawHangar() {
   } else text('Выберите, чем лететь', W / 2, H - 150, 28, '#3b2210', { stroke: 0 });
   button('back', 60, H - 50, 90, 90, null, { icon: 8 });
   button('shop', W - 80, H - 50, 150, 80, 'Магазин', { size: 28 });
+}
+// что сейчас стоит в слоте — с ним сравниваем
+function hangarCur(d) {
+  const cfg = hangarCfg(d);
+  if (d.tab === 'plane') return planeDef(cfg.plane);
+  if (d.tab === 'attack') return attackDef(cfg.attack);
+  if (d.tab === 'super') return superDef(cfg.supers[d.slot]);
+  return null;
+}
+function lockBadge(c, x, y, ch) {
+  spr('ui_parts', 8, x + ch * 0.22, y + 2, Math.min(50, ch * 0.26));
+  if (c.it.price) priceTag(c.it.price, x + 90, y - ch / 2 + 30, 22);
+  else { ctx.save(); ctx.fillStyle = 'rgba(40,20,8,0.85)'; roundRect(x - 62, y - ch / 2 + 12, 124, 32, 14); ctx.fill(); ctx.restore(); text(lockInfo(c.kind, c.it), x, y - ch / 2 + 28, 21, '#ffd34d', { font: 'n' }); }
+}
+// полоска характеристики: v 0..1, подпись слева
+function statBar(label, v, x, y, w, col) {
+  text(label, x, y, 17, '#5a3a1a', { stroke: 0, align: 'left', font: 'n' });
+  const bx = x + 104, bw = w - 104;
+  ctx.fillStyle = 'rgba(60,35,15,0.25)'; roundRect(bx, y - 7, bw, 14, 7); ctx.fill();
+  ctx.fillStyle = col || '#e8862a'; roundRect(bx, y - 7, Math.max(10, bw * clamp(v, 0, 1)), 14, 7); ctx.fill();
+}
+const PROP_RU = { homing: 'наводится', pierce: 'насквозь', area: 'по площади', long: 'далеко', rapid: 'быстро', guard: 'ловит пули', bounce: 'отскок' };
+function chip(str, x, y, col) {
+  TXT_MEASURE.font = '16px ' + FONT_N; const w = TXT_MEASURE.measureText(str).width + 18;
+  ctx.fillStyle = col || 'rgba(194,65,12,0.85)'; roundRect(x, y - 13, w, 26, 13); ctx.fill();
+  text(str, x + w / 2, y, 16, '#fff6df', { font: 'n', stroke: 0 });
+  return w + 6;
+}
+let STATMAX = null;
+function statMax() {
+  if (STATMAX) return STATMAX;
+  const A = CONTENT.attacks, S = CONTENT.supers;
+  STATMAX = { dps1: Math.max(...A.map(a => a.dps1 || 1)), dpsN: Math.max(...A.map(a => a.dpsN || 1)),
+    k: [0, 1, 2, 3].map(t => Math.max(1, ...S.filter(s => s.tier === t).map(s => s.k || 1))), dur: [0, 1, 2, 3].map(t => Math.max(1, ...S.filter(s => s.tier === t).map(s => s.dur || 1))),
+    lives: 7, speed: 1.25, fire: 1.4 };
+  return STATMAX;
+}
+// крупная строка: иконка, имя, уровень, сила со стрелкой сравнения, полоски, значки свойств
+function itemRow(c, x, y, w, h, own, cur) {
+  const it = c.it, L = x - w / 2, M = statMax();
+  DARK_ICONS = !own;
+  drawItemIcon(c.kind, it, L + 78, y - 6, c.kind === 'planes' ? 120 : 118);
+  DARK_ICONS = false;
+  if (!own) spr('ui_parts', 8, L + 120, y + 30, 46);
+  const tx = L + 160;
+  text(it.name, tx, y - h / 2 + 30, 25, own ? '#3b2210' : '#6a5a4a', { stroke: 0, align: 'left' });
+  // уровень и сила
+  const lv = it.lvl || 1;
+  text('Ур. ' + lv, tx, y - h / 2 + 62, 19, '#7a3a1a', { stroke: 0, align: 'left', font: 'n' });
+  for (let s = 0; s < 5; s++) spr('ui_parts', s < Math.ceil(lv / 2) ? 6 : 7, tx + 78 + s * 22, y - h / 2 + 62, 20);
+  if (it.rating) {
+    text('Сила ' + it.rating, x + w / 2 - 22, y - h / 2 + 30, 23, '#c2410c', { stroke: 0, align: 'right', font: 'n' });
+    if (cur && cur.rating && cur.id !== it.id) {
+      const dlt = it.rating / cur.rating - 1;
+      if (Math.abs(dlt) >= 0.03) text((dlt > 0 ? '▲ +' : '▼ ') + Math.round(dlt * 100) + '%', x + w / 2 - 22, y - h / 2 + 60, 20, dlt > 0 ? '#1f9d3a' : '#d12a1a', { stroke: 0, align: 'right', font: 'n' });
+      else text('= как ваше', x + w / 2 - 22, y - h / 2 + 60, 18, '#7a5a3a', { stroke: 0, align: 'right', font: 'n' });
+    } else if (cur && cur.id === it.id) text('✓ стоит', x + w / 2 - 22, y - h / 2 + 60, 20, '#1f9d3a', { stroke: 0, align: 'right', font: 'n' });
+  }
+  const bw = w - 180, by = y - h / 2 + 90;
+  if (c.kind === 'attacks') {
+    statBar('Урон', it.dps1 / M.dps1, tx, by, bw * 0.5 - 8, '#d9472b');
+    statBar('Скорость', Math.min(1, (it.rof || 1) / 20), tx + bw * 0.5, by, bw * 0.5 - 8, '#e8a02a');
+    statBar('Площадь', Math.max(it.area || 0, (it.dpsN || 0) / M.dpsN), tx, by + 26, bw * 0.5 - 8, '#7b5cd6');
+    statBar('Дальность', it.range || 0, tx + bw * 0.5, by + 26, bw * 0.5 - 8, '#2a8fbf');
+    let px = tx; for (const pr of (it.props || [])) px += chip(PROP_RU[pr] || pr, px, by + 52);
+  } else if (c.kind === 'supers') {
+    statBar('Сила', it.k / M.k[it.tier], tx, by, bw * 0.5 - 8, '#d9472b');
+    statBar('Время', it.dur / M.dur[it.tier], tx + bw * 0.5, by, bw * 0.5 - 8, '#2a8fbf');
+    statBar('Заряд', ((it.chg || 1) - 0.8) / 1.0, tx, by + 26, bw * 0.5 - 8, '#e8a02a');
+    chip(['', 'слабая', 'средняя', 'сильная'][it.tier], tx + bw * 0.5, by + 26, 'rgba(90,58,26,0.85)');
+  } else if (c.kind === 'planes') {
+    statBar('Жизни', planeLives(it) / M.lives, tx, by, bw * 0.5 - 8, '#d9472b');
+    statBar('Скорость', (it.speed - 0.8) / (M.speed - 0.8), tx + bw * 0.5, by, bw * 0.5 - 8, '#2a8fbf');
+    statBar('Огонь', (it.fire - 0.85) / (M.fire - 0.85), tx, by + 26, bw * 0.5 - 8, '#e8a02a');
+    statBar('Броня', (it.armor || 0) / 0.3, tx + bw * 0.5, by + 26, bw * 0.5 - 8, '#8d99a6');
+    let px = tx; px += chip(planeLives(it) + ' ♥', px, by + 52, 'rgba(209,42,26,0.85)');
+    if (it.shield) px += chip('щит ' + it.shield + ' с', px, by + 52, 'rgba(42,143,191,0.85)');
+    if (it.chg > 1) px += chip('заряд +' + Math.round((it.chg - 1) * 100) + '%', px, by + 52, 'rgba(232,160,42,0.9)');
+  }
+  if (!own) {
+    if (it.price) priceTag(it.price, x + w / 2 - 62, by + 52, 22);
+    else { ctx.save(); ctx.fillStyle = 'rgba(40,20,8,0.88)'; roundRect(x + w / 2 - 146, by + 36, 130, 32, 14); ctx.fill(); ctx.restore(); text(lockInfo(c.kind, it), x + w / 2 - 81, by + 52, 21, '#ffd34d', { font: 'n' }); }
+  }
 }
 function classRu(c) { return { light: 'Лёгкий', medium: 'Средний', heavy: 'Тяжёлый', royal: 'Королевский', legend: 'Легенда' }[c] || c; }
 function itemAbout(kind, it) {
@@ -325,6 +421,8 @@ function tapHangar(id, soft_) {
   if (id && id.startsWith('tab_')) { d.tab = id.slice(4); d.scroll = 0; d.info = null; d.infoKind = null; sfx('whoosh'); }
   if (id && id.startsWith('slot')) { d.tab = 'super'; d.slot = +id.slice(4); d.scroll = 0; sfx('whoosh'); }
   if (id === 'who') { d.who = d.who ? 0 : 1; d.preview = null; }
+  if (id === 'sort') { d.sort = d.sort === 'power' ? null : 'power'; d.scroll = 0; sfx('whoosh'); }
+  if (id === 'only') { d.only = d.only === 'open' ? null : 'open'; d.scroll = 0; sfx('whoosh'); }
   if (id === 'shop') go('shop', { back: 'hangar', hd: d });
   if (id === 'back') { saveGame(); if (d.back === 'map') go('map', d.mapData || {}); else go(d.back || 'title'); }
   if (soft_ && id && id.startsWith('it:')) {
@@ -441,12 +539,12 @@ function drawDiff() {
     soft('d' + D.lv, W / 2, y, W - 20, rh - 6);
   });
   ctx.restore();
-  button('adapt', W / 2 + 90, H - 70, 400, 84, 'Подстройка: ' + (SAVE.adaptOn ? 'вкл ×' + SAVE.adapt.toFixed(2) : 'выкл'), { size: 26 });
+  button('adapt', W / 2 + 90, H - 70, 400, 84, 'Сама: ' + (SAVE.adaptOn ? 'вкл, ур. ' + SAVE.skill : 'выкл'), { size: 26 });
   button('back', 60, H - 70, 90, 90, null, { icon: 8 });
 }
 function tapDiff(id, soft_) {
   const d = SCENE.data;
-  if (soft_ && id && id[0] === 'd') { const lv = +id.slice(1); if (lv <= maxDiff() || QS.get('dev')) { SAVE.diff = lv; saveGame(); sfx('select'); } else { sfx('clank'); popMsg('Откроется дальше по карте'); } }
+  if (soft_ && id && id[0] === 'd') { const lv = +id.slice(1); if (lv <= maxDiff() || QS.get('dev')) { SAVE.diff = lv; SAVE.skill = lv; saveGame(); sfx('select'); } else { sfx('clank'); popMsg('Откроется дальше по карте'); } }
   if (id === 'adapt') { SAVE.adaptOn = !SAVE.adaptOn; saveGame(); }
   if (id === 'back') go(d.back || 'settings', d.backData || {});
 }

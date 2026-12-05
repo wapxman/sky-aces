@@ -50,7 +50,7 @@ function drawTitle() {
   button('coop', W / 2, by + 245, 420, 84, modes[SAVE.coop], { size: 32 });
   button('settings', 70, H - 60, 90, 90, null, { icon: 5 });
   button('credits', W - 70, H - 60, 90, 90, null, { icon: 15 });
-  text('Тур ' + Math.min(300, SAVE.tour) + ' из 300 · сложность ' + SAVE.diff, W / 2, H - 50, 24, '#fff3c4', { font: 'n' });
+  text('Тур ' + Math.min(300, SAVE.tour) + ' из 300', W / 2, H - 50, 24, '#fff3c4', { font: 'n' });
 }
 function tapTitle(id) {
   if (id === 'play') { if (!SAVE.seenStory) go('story', { page: 0, panel: 0, next: 'map' }); else go('map'); }
@@ -106,7 +106,8 @@ function drawSettings() {
     ctx.fillStyle = '#3b2210'; roundRect(W / 2 - 130, y + 8, 260, 26, 13); ctx.fill();
     ctx.fillStyle = '#ffb23e'; roundRect(W / 2 - 126, y + 12, 252 * SAVE[k], 18, 9); ctx.fill();
   });
-  button('diff', W / 2, H / 2 + 80, 380, 84, 'Сложность: ' + SAVE.diff, { size: 32 });
+  button('testopen', W / 2, H / 2 + 80, 480, 84, 'Тест: всё открыто — ' + (SAVE.testOpen ? 'да' : 'нет'), { size: 30 });
+  if (QS.get('dev')) button('diff', W / 2, H / 2 - 290, 300, 60, 'Сложность (dev)', { size: 24 });
   button('reset', W / 2, H / 2 + 180, 380, 84, SCENE.data.confirm ? 'Точно сбросить?' : 'Сбросить прогресс', { size: 30 });
   button('back', W / 2, H / 2 + 280, 300, 100, 'Готово', { size: 44 });
 }
@@ -122,6 +123,7 @@ function tapSettings(id) {
     else { const keep = { music: SAVE.music, sfx: SAVE.sfx, owned: SAVE.owned }; Object.assign(SAVE, SAVE_DEF(), keep, { migrated: true }); saveGame(); d.confirm = false; sfx('poof'); }
   }
   if (id === 'diff') go('diff', { back: 'settings', backData: d });
+  if (id === 'testopen') { SAVE.testOpen = !SAVE.testOpen; ALL_OPEN = QS.get('dev') === 'all' || SAVE.testOpen; saveGame(); sfx('powerup'); popMsg(SAVE.testOpen ? 'Для теста открыто всё: миры, туры, самолёты, оружие' : 'Замки снова на месте'); }
   if (id === 'back') { if (d.fromPause) { SCENE = d.fromPause; } else go(d.back || 'title'); }
 }
 const CREDITS = [
@@ -154,14 +156,13 @@ let LOADW = null;
 async function ensureWorld(n) {
   for (const g of Object.keys(ATLAS.groups)) if (/^w\d{3}$/.test(g) && g !== wkey(n) && g !== 'w001') unloadGroup(g);
   if (!ATLAS.groups.w001) await loadGroup('w001', 'w001.json');
-  if (n > 1) await loadGroup(wkey(n), wkey(n) + '.json', p => { if (LOADW) LOADW.p = p; });
+  if (n > 1) await loadGroup(wkey(n), wkey(n) + '.json', p => { if (LOADW) LOADW.p = p * 0.5; });
 }
 async function startTour(num, opts) {
   num = clamp(num, 1, 300);
   LOADW = { num, p: 0 }; go('loadw', { num });
   await ensureWorld(tourWorld(num));
   try { await loadBossVoices(worldOf(tourWorld(num)).tours.map(t => t.boss.id)); } catch (e) { }
-  LOADW = null;
   SAVE.plays++; saveGame();
   const o = Object.assign({}, opts || {});
   if (QS.get('pilot')) o.pilot = QS.get('pilot');
@@ -172,10 +173,35 @@ async function startTour(num, opts) {
   if (QS.get('coop') !== null) o.coop = +QS.get('coop');
   if (!o.supers && !SAVE.supers.some(x => x)) { SAVE.supers = defaultSupers(); SAVE.p2.supers = defaultSupers(); saveGame(); }
   newGame(num, o);
+  await warmTour();
+  LOADW = null;
   if (QS.get('power')) for (const p of G.players) p.power = +QS.get('power');
   if (QS.get('god')) for (const p of G.players) p.lives = 99;
   if (QS.get('charge')) for (const p of G.players) p.charge = [1, 1, 1];
   go('play');
+}
+// прогрев: кадры врагов, босса, самолётов, пуль, бонусов и HUD нужных размеров — пока на экране «Летим…»
+async function warmTour() {
+  const jobs = [];
+  const add = (key, n, size, from) => { for (let i = from || 0; i < (from || 0) + n; i++) jobs.push([key, i, size]); };
+  for (const d of Object.values(G.edefs)) add(d.key, 8, d.size);
+  const bk = G.bossKey === 'gen' ? genBossDef() : BOSSES[G.bossKey];
+  if (bk) for (const ph of bk.phases) add(ph.key, ph.key === bk.phases[0].key && G.bossKey === 'gen' ? nFrames(ph.key) : 4, ph.size);
+  if (G.bossKey === 'goose') add('goose_moves', 6, 270);
+  if (G.bossKey === 'baron') add('boss_extra', 6, 330);
+  for (const p of G.players) { add(p.Pl.fly, 4, PLAYER_SIZE * (p.Pl.scale || 1)); add(p.Pl.moves, 6, PLAYER_SIZE * (p.Pl.scale || 1)); const ps = projSpr(p.A); add(ps[0], ps[2], p.A.size || 38, ps[1]); }
+  for (const p of G.players) for (const S of p.supers) { if (!S) continue; const fs = superFxSpr(S); if (fs) add(fs[0], fs[2], 200, fs[1]); }
+  for (const e of Object.values(EBUL)) add(e.sheet || 'shots_enemy', e.n || 2, e.size, e.f);
+  add('pickups', 8, 40); add('pickups', 8, 62);
+  add('ui_icons', 16, 36); add('ui_icons', 1, 80); add('ui_parts', 10, 26);
+  add('fx_explosion', 8, 140); add('fx_small', 16, 46); add('fx_engine', 16, 32);
+  add(G.lv.obj, nFrames(G.lv.obj), 200); add(G.lv.clouds, Math.min(5, nFrames(G.lv.clouds)), 220);
+  let t0 = performance.now();
+  for (let j = 0; j < jobs.length; j++) {
+    try { warmSpr(jobs[j][0], jobs[j][1], jobs[j][2]); } catch (e) { }
+    if (LOADW) LOADW.p = 0.5 + 0.5 * j / jobs.length;
+    if (performance.now() - t0 > 12) { await new Promise(r => setTimeout(r, 0)); t0 = performance.now(); }
+  }
 }
 function startLevel(i, opts) { return startTour(i + 1, opts); }   // старое имя (автопрогоны)
 function drawLoadW() {
@@ -219,17 +245,17 @@ function drawHud() {
     const b = G.boss;
     const ph = b.def.phases.length;
     prog = b.state === 'enter' ? Math.min(1, b.stateT / 2) : Math.max(0, b.hp / b.maxHp);
-    label = b.def.name + (ph > 1 ? ' · ' + (b.phase + 1) + '/' + ph : '');
+    label = b.def.name + (b.R && b.R.ph.length > 1 ? ' · фаза ' + (b.rph + 1) + '/' + b.R.ph.length : ph > 1 ? ' · ' + (b.phase + 1) + '/' + ph : '');
   } else {
     const n = G.waves.length;
     prog = Math.max(0, G.wave + 1) / n;
     label = 'Волна ' + Math.max(1, G.wave + 1) + '/' + n;
   }
-  text(label, bx, by - 34, 30, '#fff3d6');
+  text(label, bx, by - 34, Math.min(30, Math.floor(30 * 26 / Math.max(26, label.length))), '#fff3d6');
   ctx.fillStyle = 'rgba(40,20,8,0.85)'; roundRect(bx - barW / 2 + 8, by - 10, barW - 16, 26, 12); ctx.fill();
   ctx.fillStyle = G.boss ? (G.boss.anger ? '#ff3c2a' : '#d6336c') : '#ffa31a'; roundRect(bx - barW / 2 + 12, by - 6, (barW - 24) * prog, 18, 9); ctx.fill();
   const fb = frameOf('ui_parts', 4);
-  if (fb && ATLAS.pages[fb.p]) ctx.drawImage(ATLAS.pages[fb.p], fb.x, fb.y, fb.w, fb.h, bx - barW / 2 - 14, by - 26, barW + 28, 58);
+  if (fb && ATLAS.pages[fb.p]) { const c = baked('hudbar' + barW, barW + 28, 58, g => { g.drawImage(ATLAS.pages[fb.p], fb.x, fb.y, fb.w, fb.h, 0, 0, barW + 28, 58); return true; }); blit(c, bx - barW / 2 - 14, by - 26, barW + 28, 58); }
   const mult = 1 + Math.floor(G.combo / 4);
   if (mult > 1) text('×' + Math.min(mult, 12), bx + barW / 2 + 42, by + 2, 36, '#ffd34d', { font: 'n' });
   spr('ui_icons', 11, 40, 50, 50);
@@ -245,7 +271,7 @@ function drawHud() {
   spr('ui_icons', 10, 34, cy, 34);
   text('' + G.coins, 62, cy + 2, 26, '#ffe27a', { font: 'n', align: 'left' });
   text('' + G.score, W - 30, 116, 30, '#fff3d6', { font: 'n', align: 'right' });
-  text('Сл. ' + G.D.lv, W - 30, 150, 22, '#ffd34d', { font: 'n', align: 'right' });
+  if (QS.get('dev')) text('Сл. ' + G.D.lv, W - 30, 150, 22, '#ffd34d', { font: 'n', align: 'right' });
   button('pause', W - 56, 52, 80, 80, null, { icon: 0 });
   superButtons(G.players[0], W - 70, 1);
   if (G.players.length > 1 && G.players[1].ctrl === 'touch') superButtons(G.players[1], 70, -1);
@@ -255,6 +281,7 @@ function drawHud() {
     text(G.checkpoint ? 'Снова к боссу!' : 'Мир ' + G.T.n + ' · Тур ' + G.num, W / 2, H * 0.33, 42, '#fff3d6', { alpha: a });
     text(G.lv.name, W / 2, H * 0.33 + 64, 60, '#ffd34d', { alpha: a });
     if (!G.checkpoint && G.lv.intro) wrapText(G.lv.intro, W / 2, H * 0.33 + 140, 30, 600, '#fff3d6', 38, { alpha: a });
+    if (G.mech && G.mech.ru) text(G.mech.ru, W / 2, H * 0.33 + 250, 30, '#9fe3ff', { alpha: a });
   }
   if (G.state === 'waveGap' && G.wave >= 0) {
     const a = Math.min(1, G.stateT * 3);
@@ -302,7 +329,7 @@ function onLevelEnd(win) {
   const r = {
     win, li: G.li, num, score: G.score, coins: Math.round(G.coins * G.D.reward), kills: G.kills, spawned: G.spawned, hits: G.hits,
     combo: G.maxCombo, time: G.t, stars: 0, boss: !!G.boss || G.wave >= G.waves.length, pilot: G.player.pilotId, plane: G.player.Pl.id,
-    events: G.events.slice(-60), allEvents: G.events.slice(), supers: G.superUsed, pickups: G.pickupsGot, diff: G.D.lv, adapt: G.adapt,
+    events: G.events.slice(-60), allEvents: G.events.slice(), supers: G.superUsed, pickups: G.pickupsGot, diff: G.D.lv, adapt: G.D.lv,
     coop: G.coopMode, nWaves: G.waves.length
   };
   if (win) {
@@ -322,20 +349,37 @@ function onLevelEnd(win) {
       SAVE.tour = Math.min(301, num + 1);
     }
     if (num === 300) SAVE.won = true;
-    if (SAVE.adaptOn) SAVE.adapt = clamp(SAVE.adapt + (G.hits <= 1 ? TUNE.adaptStepWin : G.hits <= 3 ? TUNE.adaptStepWin / 3 : 0), TUNE.adaptMin, TUNE.adaptMax);
+    adaptSkill(true, G.hits, num);
     saveGame();
     playMusic('mus_win');
   } else {
     SAVE.deaths++;
-    if (SAVE.adaptOn) SAVE.adapt = clamp(SAVE.adapt - TUNE.adaptStepLose, TUNE.adaptMin, TUNE.adaptMax);
+    adaptSkill(false, G.hits, num);
     saveGame();
     sfx('lose');
     stopMusic();
   }
-  r.adaptAfter = SAVE.adapt;
+  r.adaptAfter = SAVE.skill;
   STATS.runs.push(r);
   go('results', r);
 }
+// невидимая сложность: растёт после побед (чистая победа — быстрее), падает после гибелей (серия — сильнее).
+// Растёт, пока игрок не начнёт погибать, — и держит его на грани. Игрок её не видит.
+function adaptSkill(win, hits, num) {
+  if (!SAVE.adaptOn) return;
+  const s0 = SAVE.skill;
+  if (win) {
+    SAVE.loseStreak = 0; SAVE.winStreak = (SAVE.winStreak || 0) + 1;
+    SAVE.skill += hits === 0 ? TUNE.skillWinClean : hits <= 1 ? TUNE.skillWinClean * 0.75 : hits <= 3 ? TUNE.skillWinClean * 0.45 : TUNE.skillWinClean * 0.15;
+  } else {
+    SAVE.winStreak = 0; SAVE.loseStreak = (SAVE.loseStreak || 0) + 1;
+    SAVE.skill -= TUNE.skillLose * (1 + 0.5 * Math.min(2, SAVE.loseStreak - 1));
+  }
+  SAVE.skill = Math.round(clamp(SAVE.skill, TUNE.skillMin, TUNE.skillMax) * 100) / 100;
+  SAVE.skillLog[num] = SAVE.skill;
+  G && G.events.push('skill:' + s0 + '>' + SAVE.skill);
+}
+const pick0 = (arr, n) => arr[(n || 0) % arr.length];
 function rewardName(rw) {
   if (rw.kind === 'attack') return 'Новая атака: ' + attackDef(rw.id).name;
   if (rw.kind === 'super') { const S = superDef(rw.id); return ['', 'Слабая', 'Средняя', 'Сильная'][S.tier] + ' супер: ' + S.name; }
@@ -389,7 +433,7 @@ function drawResults() {
     text('Очки: ' + r.score, W / 2, y0 - 30, 36, '#3b2210', { stroke: 0, font: 'n' });
     const lastW = Math.max(1, (r.events.filter(e => e.startsWith('wave:')).pop() || 'wave:1').split(':')[1] * 1);
     text(r.boss ? 'Вы дошли до босса!' : 'Волна ' + lastW + ' из ' + r.nWaves, W / 2, y0 + 25, 32, '#5a3a1a', { stroke: 0 });
-    text(SAVE.adaptOn && r.adaptAfter < r.adapt ? 'Враги чуть ослабли. Ещё раз!' : 'Не сдавайтесь, асы!', W / 2, y0 + 80, 28, '#7a5a3a', { stroke: 0 });
+    text(pick0(['Не сдавайтесь, асы!', 'Ещё разок — и победа!', 'Солнышко ждёт, асы!'], r.num), W / 2, y0 + 80, 28, '#7a5a3a', { stroke: 0 });
     if (r.boss) {
       button('boss', W / 2, y0 + 190, 400, 104, 'Сразу к боссу', { size: 42 });
       button('again', W / 2, y0 + 310, 330, 90, 'С начала', { size: 36 });
@@ -410,7 +454,7 @@ function drawFinal() {
   drawCover(IMAGES.win_story, 0);
   const a = Math.min(1, SCENE.t);
   panel(W / 2, H - 190, W - 40, 300);
-  wrapText('Солнышко снова светит над всеми ста мирами! Громобой остался без зонтиков, а Облачные асы — герои неба.', W / 2, H - 290, 32, W - 120, '#3b2210', 40, { stroke: 0, alpha: a });
+  wrapText('Солнышко снова светит над всеми ста мирами! фон Тандербальд остался без зонтиков, а Облачные асы — герои неба.', W / 2, H - 290, 32, W - 120, '#3b2210', 40, { stroke: 0, alpha: a });
   if (SCENE.t > 1.5) button('ok', W / 2, H - 90, 320, 90, 'Ура!', { size: 44 });
 }
 
@@ -474,6 +518,7 @@ function frame(now) {
 async function boot() {
   requestAnimationFrame(frame);
   try { await document.fonts.load('40px Lobster'); await document.fonts.load('40px "Russo One"'); } catch (e) { }
+  scClear('t|'); WRAP.clear();   // надписи, испечённые запасным шрифтом до загрузки, — заново
   await loadAssets(p => LOAD_P = p * 0.5);
   await loadGroup('gear', 'gear.json', p => LOAD_P = 0.5 + p * 0.2);
   loadGroup('mapi', 'mapi.json');

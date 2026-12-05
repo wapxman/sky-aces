@@ -3,21 +3,21 @@
 
 const PILOTS = {
   tosha: {
-    name: 'Тоша', plane: 'Рыжик', color: '#e2432a',
+    name: 'Бадди', plane: 'Ред Робин', color: '#e2432a',
     about: 'Щенок-бигль. Веер заклёпок: чем сильнее пушки, тем шире веер.',
     super: 'Звёздная карусель', superAbout: 'Звёзды кружат вокруг и бьют во все стороны.',
     fly: 'tosha_fly', moves: 'tosha_moves', portrait: 0, engine: 'engine_a',
     speed: 1.0, stats: { fire: 4, power: 3, speed: 4 }
   },
   murka: {
-    name: 'Мурка', plane: 'Ласточка', color: '#2aa198',
+    name: 'Китти Мэй', plane: 'Свифти', color: '#2aa198',
     about: 'Кошка-штурман. Самонаводящиеся ракеты с огнём сами находят цель.',
     super: 'Ракетный ливень', superAbout: 'Ракета-задира и рой ракет на всех врагов.',
     fly: 'murka_fly', moves: 'murka_moves', portrait: 1, engine: 'engine_b',
     speed: 1.1, stats: { fire: 3, power: 4, speed: 5 }
   },
   kvak: {
-    name: 'Квак', plane: 'Пузырь', color: '#d9a21b',
+    name: 'Хоппер', plane: 'Бабблер', color: '#d9a21b',
     about: 'Лягушонок-изобретатель. Пружинный луч бьёт без остановки всё, что над ним.',
     super: 'Шаровая молния', superAbout: 'Электрический шар катится вверх и жжёт всех.',
     fly: 'kvak_fly', moves: 'kvak_moves', portrait: 2, engine: 'engine_c',
@@ -29,13 +29,13 @@ const PILOT_ORDER = ['tosha', 'murka', 'kvak'];
 // Враги. size — высота на экране; r — радиус попадания; hp — здоровье.
 // Кадры листа: 0-3 полёт, 4 замах, 5 атака, 6 попадание, 7 сбит.
 const ENEMIES = {
-  cloudlet: { key: 'en_cloudlet', name: 'Хмурик', size: 84, r: 34, hp: 4, score: 100, drop: 0.18 },
-  bee: { key: 'en_bee', name: 'Жужа', size: 74, r: 28, hp: 3, score: 120, drop: 0.15 },
-  crow: { key: 'en_crow', name: 'Карр', size: 92, r: 30, hp: 5, score: 180, drop: 0.2 },
-  balloon: { key: 'en_balloon', name: 'Пушкарь', size: 126, r: 50, hp: 26, score: 500, drop: 0.7 },
-  umbrella: { key: 'en_umbrella', name: 'Зонтик', size: 112, r: 42, hp: 12, score: 350, drop: 0.4, shield: true },
-  bomb: { key: 'en_bomb', name: 'Бум-Бум', size: 68, r: 27, hp: 3, score: 150, drop: 0.1 },
-  gramophone: { key: 'en_gramophone', name: 'Патефон', size: 108, r: 42, hp: 20, score: 450, drop: 0.6 }
+  cloudlet: { key: 'en_cloudlet', name: 'Гримбл', size: 84, r: 34, hp: 4, score: 100, drop: 0.18 },
+  bee: { key: 'en_bee', name: 'Бзинки', size: 74, r: 28, hp: 3, score: 120, drop: 0.15 },
+  crow: { key: 'en_crow', name: 'Кроули', size: 92, r: 30, hp: 5, score: 180, drop: 0.2 },
+  balloon: { key: 'en_balloon', name: 'Бум-Бэлун', size: 126, r: 50, hp: 26, score: 500, drop: 0.7 },
+  umbrella: { key: 'en_umbrella', name: 'Мистер Амбрелло', size: 112, r: 42, hp: 12, score: 350, drop: 0.4, shield: true },
+  bomb: { key: 'en_bomb', name: 'Кабумчик', size: 68, r: 27, hp: 3, score: 150, drop: 0.1 },
+  gramophone: { key: 'en_gramophone', name: 'Граммо', size: 108, r: 42, hp: 20, score: 450, drop: 0.6 }
 };
 
 // Пули врагов: кадры в листе shots_enemy (по 2 на вид)
@@ -82,7 +82,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 2, name: 'Грозовой фронт', sub: 'Мини-босс: гусь Гоготун',
+    id: 2, name: 'Грозовой фронт', sub: 'Мини-босс: гусь Хонкинс',
     bg: 'bg2', obj: 'obj2', clouds: 'clouds_storm', tint: null, music: 'mus_level2',
     speed: 85, boss: 'goose', rain: true,
     intro: 'Гроза Барона! Берегитесь зонтиков и бомб.',
@@ -103,7 +103,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 3, name: 'Закатный Небоград', sub: 'Финал: Барон Громобой',
+    id: 3, name: 'Закатный Небоград', sub: 'Финал: Барон фон Тандербальд',
     bg: 'bg3', obj: 'obj3', clouds: 'clouds_near', tint: 'rgba(255,170,90,0.10)', music: 'mus_level3',
     speed: 95, boss: 'baron',
     intro: 'Небоград! Дирижабль Барона уже близко.',
@@ -126,11 +126,11 @@ const LEVELS = [
 
 const BOSSES = {
   goose: {
-    name: 'Гусь Гоготун', title: 'Мини-босс',
+    name: 'Гусь Хонкинс', title: 'Мини-босс',
     phases: [{ hp: 1500, key: 'goose_fly', moves: 'goose_moves', size: 270 }]
   },
   baron: {
-    name: 'Барон Громобой', title: 'Главный злодей',
+    name: 'Барон фон Тандербальд', title: 'Главный злодей',
     phases: [
       { hp: 1300, key: 'boss_p1', size: 330, name: 'Дирижабль' },
       { hp: 1200, key: 'boss_p2', size: 300, name: 'Летучая ванна' },
@@ -146,12 +146,12 @@ let SOUND_LIST = {};
 const STORY = [
   { img: 'story1', caps: [
     'Пушистые острова. Здесь всегда светит весёлое Солнышко.',
-    'Но злой Барон Громобой поймал Солнышко сетью!',
+    'Но злой Барон фон Тандербальд поймал Солнышко сетью!',
     'Небо затянула гроза, а Барон открыл лавку зонтиков. Хитрец!'
   ] },
   { img: 'story2', caps: [
     'На облачном аэродроме три друга-аса увидели тучи.',
-    'Тоша, Мурка и Квак — по самолётам!',
+    'Бадди, Китти и Хоппер — по самолётам!',
     'Вперёд, Облачные асы! Вернём Солнышко!'
   ] }
 ];

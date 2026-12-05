@@ -1,5 +1,5 @@
 'use strict';
-// Облачные асы — боссы: гусь Гоготун, Барон Громобой (3 фазы) и общий босс тура (300 боссов из CONTENT).
+// Облачные асы — боссы: гусь Хонкинс, Барон фон Тандербальд (3 фазы) и общий босс тура (300 боссов из CONTENT).
 
 function bossSprite(b) {
   // какой лист/кадр рисовать сейчас
@@ -36,9 +36,11 @@ function genBossDef() {
   const stands = ['en_cloudlet', 'en_balloon', 'en_gramophone', 'en_umbrella', 'en_crow', 'en_bee', 'en_bomb'];
   let h = 0; for (const c of B.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const sk = own ? (T.n > 1 ? sheet : 'w001_b1') : (T.n === 1 ? 'en_cloudlet' : stands[h % stands.length]);
-  const nph = B.phases || 1, hp = B.hp * G.bossHpMul * (nph > 1 ? 0.6 : 1);
-  const atks = QS.get('atks') === 'all' ? Object.keys(ATK).filter(a => a !== 'rage') : B.atks;
-  return { name: B.name, title: B.title, B, own, sheet: sk, atks, phases: Array.from({ length: nph }, () => ({ hp, key: sk, size: own ? 330 : 300 })) };
+  const nph = B.phases || 1, hp = B.hp * G.bossHpMul * (nph > 1 ? 0.6 : 1) * (B.r ? B.r.hpk : 1);
+  const atks = QS.get('atks') === 'all' ? Object.keys(ATK).filter(a => a !== 'rage' && a !== 'SIG') : B.atks;
+  // рецепт: размер задаёт и картинку, и хитбокс (setPhase берёт размеры кадра)
+  const size = B.r ? (own ? B.r.sz : B.r.sz * 0.9) : (own ? 330 : 300);
+  return { name: B.name, title: B.title, B, own, sheet: sk, atks, phases: Array.from({ length: nph }, () => ({ hp, key: sk, size })) };
 }
 function startBoss() {
   const def = G.bossKey === 'gen' ? genBossDef() : BOSSES[G.bossKey];
@@ -49,6 +51,12 @@ function startBoss() {
     vulnerable: false, anger: false, extra: 0, rx: 100, ry: 80, size: 300
   };
   if (b.key === 'gen') { b.own = def.own; b.sheet = def.sheet; }
+  if (b.key === 'gen' && def.B && def.B.r && QS.get('atks') !== 'all') {
+    const R = def.B.r; b.R = R; b.rph = 0; b.mvs = {}; b.qT = R.qt; b.sigT = 6 / R.spd; b.alpha = 1;
+    if (QS.get('rmove')) R.mv = R.mv.map(() => QS.get('rmove'));   // отладка: ?rmove=jump ?rsig=vacuum ?rquirk=nap ?rsize=giant
+    if (QS.get('rsig')) R.sig.t = QS.get('rsig');
+    if (QS.get('rquirk')) R.quirk = QS.get('rquirk');
+  }
   G.boss = b;
   setPhase(b, 0);
   playMusic('mus_boss');
@@ -90,7 +98,7 @@ function updateBoss(dt) {
   b.t += dt; b.stateT += dt;
   b.flash = Math.max(0, b.flash - dt); b.flashCd = Math.max(0, (b.flashCd || 0) - dt); b.hitT = Math.max(0, b.hitT - dt); b.sq = Math.max(0, b.sq - dt * 3);
   const p = tgt(b.x, b.y);
-  const homeY = b.key === 'goose' || b.key === 'gen' ? 250 : (b.phase === 2 ? 270 : 240);
+  const homeY = b.R ? bossHome(b).y : b.key === 'goose' || b.key === 'gen' ? 250 : (b.phase === 2 ? 270 : 240);
   if (b.state === 'enter') {
     b.vulnerable = false;
     b.y = lerp(-260, homeY, easeOutBack(Math.min(1, b.stateT / 2.4)));
@@ -99,8 +107,9 @@ function updateBoss(dt) {
   }
   if (b.state === 'trans') { updateTrans(b, dt); return; }
   if (b.state === 'dying') { updateDying(b, dt); return; }
-  // движение
-  const busy = b.atk && (b.atk.name === 'dive' || b.atk.name === 'charge');
+  // движение и атаки: у боссов с рецептом — своя система боя (boss2.js)
+  if (b.R) updateGenBoss(b, dt);
+  const busy = b.R || (b.atk && (b.atk.name === 'dive' || b.atk.name === 'charge'));
   if (!busy) {
     const spd = b.key === 'goose' ? 0.7 : b.key === 'gen' ? (b.anger ? 0.85 : 0.6) : [0.45, 0.9, 0.55][b.phase];
     const ax = b.phase === 1 ? 200 : 170;
@@ -109,7 +118,7 @@ function updateBoss(dt) {
     b.x = lerp(b.x, tx, Math.min(1, dt * 3)); b.y = lerp(b.y, ty, Math.min(1, dt * 3));
   }
   // атаки
-  if (!b.atk) {
+  if (b.R) { } else if (!b.atk) {
     b.cd -= dt * (b.anger ? 1.35 : 1) * Math.sqrt(G.fireMul);
     if (b.cd <= 0) {
       const list = bossAttacks(b).filter(a => a !== b.last);
@@ -122,17 +131,17 @@ function updateBoss(dt) {
     if (ATK[b.atk.name](b, b.atk, dt)) { b.atk = null; b.pose = null; b.cd = rnd(0.7, 1.3); }
   }
   // касание
-  if (p.alive && b.vulnerable) {
+  if (p.alive && b.vulnerable && !(b.qz && b.qz.name === 'nap')) {
     const dx = (p.x - b.x) / (b.rx * 0.85), dy = (p.y - b.y) / (b.ry * 0.85);
     if (dx * dx + dy * dy < 1) playerHit(p, 'boss');
   }
-  if (b.key === 'gen' && !b.anger && b.def.phases.length === 1 && b.hp < b.maxHp * 0.4) {
+  if (b.key === 'gen' && !b.R && !b.anger && b.def.phases.length === 1 && b.hp < b.maxHp * 0.4) {
     b.anger = true; bossVoice(b, 'anger'); sfx('alarm', { vol: 0.6 }); G.shake = 10;
   }
   // ярость гуся
   if (b.key === 'goose' && !b.anger && b.hp < b.maxHp * 0.5) {
     b.anger = true; b.pose = 4; b.atk = { name: 'rage', t: 0, n: 0 };
-    sfx('honk'); popText('Гоготун в ярости!', W / 2, 420, '#ff7a5c', 40);
+    sfx('honk'); popText('Хонкинс в ярости!', W / 2, 420, '#ff7a5c', 40);
   }
 }
 
@@ -306,7 +315,8 @@ function updateHazards(dt) {
     h.t += dt;
     if (h.type === 'bolt') {
       if (h.t >= h.warn && !h.struck) { h.struck = true; sfx('thunder', { vol: 0.9, gap: 0.05 }); G.lightning = 0.35; G.shake = Math.max(G.shake, 8); }
-      if (h.struck && h.t < h.warn + 0.55) for (const p of G.players) if (p.alive && Math.abs(p.x - h.x) < h.w / 2 + 6) playerHit(p, h.src || 'bolt');
+      if (h.vx && h.struck) { h.x += h.vx * dt; if (h.x < 40 || h.x > W - 40) { h.vx = -h.vx; h.x = clamp(h.x, 40, W - 40); } }
+      if (h.struck && h.t < (h.sweep ? h.life : h.warn + 0.55)) for (const p of G.players) if (p.alive && Math.abs(p.x - h.x) < h.w / 2 + 6) playerHit(p, h.src || 'bolt');
     }
     if (h.type === 'anchor') {
       const b = G.boss; if (!b) { h.t = h.life; continue; }
@@ -343,7 +353,7 @@ function drawHazards() {
         const wk = has('shots_boss2') ? 'shots_boss2' : 'fx_small', w0 = has('shots_boss2') ? 6 : 0, wn = has('shots_boss2') ? 2 : 4;
         spr(wk, w0 + Math.floor(h.t * 16) % wn, h.x, 50, 80);
         spr(wk, w0 + Math.floor(h.t * 16 + 1) % wn, h.x, H - 60, 60);
-      } else if (h.t < h.warn + 0.55) {
+      } else if (h.t < (h.sweep ? h.life : h.warn + 0.55)) {
         const seg = 190;
         if (has('shots_boss2')) for (let y = 0, i = 0; y < H + seg; y += seg * 0.96, i++) spr('shots_boss2', 4 + ((i + Math.floor(h.t * 20)) % 2), h.x, y + seg / 2, seg, { sx: 1.2 });
         else for (let y = 0, i = 0; y < H + seg; y += seg * 0.9, i++) spr('shots_boss', 4, h.x + (i % 2 ? 4 : -4), y, seg, { flip: (i + Math.floor(h.t * 20)) % 2 === 0, sx: 1.1 });
@@ -370,6 +380,7 @@ function hurtBoss(dmg, x, y, quiet, p) {
   const b = G.boss;
   if (!b || !b.vulnerable) return;
   if (G.freeze > 0) dmg *= 1.3;
+  if (b.R) { const m = bossDmgMul(b, x, y); dmg *= m; if (m < 0.7 && Math.random() < 0.05) sfx('clank', { vol: 0.3, gap: 0.2 }); if (b.qz && b.qz.name === 'nap' && b.qz.t < b.qz.dur - 0.6) { b.qz.t = QUIRK.nap.dur - 0.6; popText('Кто посмел?!', b.x, b.y - b.ry - 20, '#ff7a5c', 30); } }
   b.hp -= dmg;
   G.dmgDealt += dmg;
   chargeSupers(p || G.player, dmg * 0.55);
@@ -461,11 +472,13 @@ function drawBoss() {
   const [key, fi] = bossSprite(b);
   let size = b.size;
   if (key === 'boss_extra') size = [360, 300, 330, 380, 200, 300][fi];
+  drawGenBossExtras(b, true);
   if (b.key === 'gen' && b.anger && b.state === 'fight' && Math.floor(G.t * 6) % 2) spr('fx_engine', 12 + Math.floor(G.t * 8) % 4, b.x, b.y, size * 1.3, { alpha: 0.25 });
   const q = b.sq;
   const sx = 1 + 0.08 * q, sy = 1 - 0.07 * q;
   const rot = b.state === 'dying' && (b.key === 'goose' || b.key === 'gen') ? Math.sin(b.stateT * 5) * 0.4 : Math.sin(b.t * 1.7) * 0.03;
-  spr(key, fi, b.x, b.y, size, { sx, sy, rot, white: b.flash > 0 ? 0.45 : 0 });
+  spr(key, fi, b.x, b.y, size, { sx, sy, rot: rot + (b.qrot || 0), white: b.flash > 0 ? 0.45 : 0, alpha: b.alpha === undefined ? 1 : b.alpha });
+  drawGenBossExtras(b, false);
 }
 
 // ---------- новые приёмы боссов (общие для 300 боссов) ----------

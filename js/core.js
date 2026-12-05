@@ -3,10 +3,11 @@
 
 const W = 720;          // логическая ширина
 let H = 1280;           // логическая высота (зависит от экрана)
-const cv = document.getElementById('c');
-const ctx = cv.getContext('2d');
-let VIEW = { scale: 1, dpr: 1, ox: 0, oy: 0 };
 const QS = new URLSearchParams(location.search);
+const cv = document.getElementById('c');
+// непрозрачный холст: браузеру не нужно смешивать его со страницей (меньше работы на каждый кадр)
+const ctx = cv.getContext('2d', { alpha: !!QS.get('alpha'), desynchronized: false });
+let VIEW = { scale: 1, dpr: 1, ox: 0, oy: 0 };
 
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -21,12 +22,13 @@ function resize() {
   cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
   VIEW = { scale: s, dpr, ox: (vw - cw) / 2, oy: (vh - ch) / 2 };
   ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
+  // 06.12: спрайты и надписи берутся из кэша почти 1:1 — дорогое «high» (бикубика) тут только тормозит
+  ctx.imageSmoothingQuality = QS.get('hq') ? 'high' : 'low';
 }
-window.addEventListener('resize', () => { resize(); BAKE.clear(); });
+window.addEventListener('resize', () => { resize(); BAKE.clear(); if (typeof scClear === 'function') scClear(); });
 resize();
-// временно (тестовая сборка по просьбе Создателя 06.12): открыты все миры, туры, самолёты, пилоты, атаки, суперы
-const ALL_OPEN = true || QS.get('dev') === 'all';
+// «всё открыто» для теста: ?dev=all или переключатель в Настройках (SAVE.testOpen). По умолчанию — замки видны.
+let ALL_OPEN = QS.get('dev') === 'all';
 
 // ---------- запечённые картинки ----------
 // неподвижные куски интерфейса (фон с затемнением, панели, карточки) рисуются один раз в холст
@@ -73,7 +75,7 @@ const IMAGES = {};   // отдельные картинки (фоны, коми�
 function loadImage(src) {
   return new Promise((res) => {
     const im = new Image();
-    im.onload = () => res(im);
+    im.onload = () => { if (im.decode) im.decode().then(() => res(im), () => res(im)); else res(im); };
     im.onerror = () => { ATLAS.errors.push('img:' + src); res(null); };
     im.src = src;
   });
@@ -124,7 +126,7 @@ function unloadGroup(name) {
   const g = ATLAS.groups[name];
   if (!g) return;
   for (const p of g.pages) { ATLAS.pages[p] = null; ATLAS.white[p] = undefined; }
-  for (const k of g.keys) delete ATLAS.spr[k];
+  for (const k of g.keys) { delete ATLAS.spr[k]; scClear(k + '|'); }
   for (const k of g.ikeys) delete IMAGES[k];
   delete ATLAS.groups[name];
 }
@@ -144,6 +146,67 @@ function frameOf(key, i) {
 function has(key) { return !!ATLAS.spr[key]; }
 function nFrames(key) { const s = ATLAS.spr[key]; return s ? s.length : 1; }
 
+// ---------- кэш готовых спрайтов ----------
+// 06.12: каждый кадр уменьшать спрайт из листа 2048² с качеством high — главный тормоз боя (8 мс на монетку при ×4).
+// Кадр нужного размера рисуется один раз в маленький холст (по пикселям экрана, шаг размера 4 %) и дальше копируется.
+// Белая вспышка попадания — тоже из маленького холста (раньше — белая копия всей страницы атласа, 100 мс рывок).
+const SC = { map: new Map(), px: 0, budget: 14e6, hits: 0, miss: 0 };
+const LOG_Q = Math.log(1.04);
+const NOSC = !!QS.get('nosc'), NOTC = !!QS.get('notc');
+function scGet(key) {
+  const c = SC.map.get(key);
+  if (c) { SC.hits++; if (SC.hits % 64 === 0) { SC.map.delete(key); SC.map.set(key, c); } }   // изредка освежаем порядок (LRU)
+  return c;
+}
+function scPut(key, c) {
+  SC.miss++;
+  SC.map.set(key, c); SC.px += c.width * c.height;
+  // холст → ImageBitmap: картинка один раз уходит в видеопамять, дальше копируется без перезаливки
+  if (window.createImageBitmap && !QS.get('nobm')) createImageBitmap(c).then(bm => { if (SC.map.get(key) === c) { bm._k = c._k; bm._tw = c._tw; SC.map.set(key, bm); } }, () => { });
+  if (SC.px > SC.budget) {
+    for (const [k, v] of SC.map) { if (SC.px < SC.budget * 0.75) break; SC.map.delete(k); SC.px -= v.width * v.height; }
+  }
+}
+function scClear(prefix) {
+  for (const [k, v] of SC.map) if (!prefix || k.startsWith(prefix)) { SC.map.delete(k); SC.px -= v.width * v.height; }
+}
+// холст кадра: f — кадр атласа, ph — высота в пикселях экрана (уже округлена по шагу)
+function frameCanvas(key, i, f, ph, white) {
+  const ck = key + '|' + i + '|' + ph + (white === 'd' ? 'd' : white ? 'w' : '');
+  let c = scGet(ck);
+  if (c) return c;
+  if (white) {
+    const base = frameCanvas(key, i, f, ph, false); if (!base) return null;
+    c = darkOrWhite(base, white === 'd');
+  } else {
+    const img = ATLAS.pages[f.p]; if (!img) return null;
+    const k = ph / f.h;
+    c = document.createElement('canvas'); c.width = Math.max(1, Math.round(f.w * k)); c.height = Math.max(1, ph);
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, c.width, c.height);
+  }
+  scPut(ck, c);
+  return c;
+}
+
+// заранее приготовить кадр нужного размера (экран загрузки тура) — иначе первый показ босса/врага декодирует лист атласа (рывок 0,3 с)
+function warmSpr(key, i, size, sy) {
+  const f = frameOf(key, i);
+  if (!f || !ATLAS.pages[f.p]) return;
+  const h = f.h * (size ? size / f.H : f.s), m = VIEW.scale * VIEW.dpr * Math.abs(sy || 1);
+  const ph = Math.max(2, Math.round(Math.exp(Math.round(Math.log(Math.max(2, h * m)) / LOG_Q) * LOG_Q)));
+  if (ph <= 1400) frameCanvas(key, i, f, ph, false);
+}
+
+// белая (вспышка) или серая (закрыто) копия холста
+function darkOrWhite(base, dark) {
+  const c = document.createElement('canvas'); c.width = base.width; c.height = base.height;
+  const g = c.getContext('2d'); g.drawImage(base, 0, 0);
+  if (dark) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(52,46,50,0.86)'; }
+  else { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; }
+  g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
 // Рисует кадр по центру (x,y). size — высота в логических пикселях (или null — родной масштаб кадра).
 // opts: rot, sx, sy (растяжение), flip, alpha, white (0..1 вспышка)
 function spr(key, i, x, y, size, opts) {
@@ -152,28 +215,44 @@ function spr(key, i, x, y, size, opts) {
   const o = opts || {};
   const k = size ? size / f.H : f.s;   // f.H — опорная высота спрайта (по листу), f.s — родной масштаб
   const w = f.w * k, h = f.h * k;
-  const img = ATLAS.pages[f.p];
-  if (!img) return;
-  ctx.save();
-  ctx.translate(x, y);
-  if (o.rot) ctx.rotate(o.rot);
-  const sx = (o.sx || 1) * (o.flip ? -1 : 1), sy = o.sy || 1;
-  if (sx !== 1 || sy !== 1) ctx.scale(sx, sy);
-  if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
+  if (!ATLAS.pages[f.p]) return;
+  // высота в пикселях экрана с учётом растяжения по вертикали, шаг 4 %
+  const m = VIEW.scale * VIEW.dpr * Math.abs(o.sy || 1);
+  const ph = Math.max(2, Math.round(Math.exp(Math.round(Math.log(Math.max(2, h * m)) / LOG_Q) * LOG_Q)));
+  const c = ph <= 1400 && !NOSC ? frameCanvas(key, i, f, ph, false) : null;
   const dx = -w / 2 + f.ox * k, dy = -h / 2 + f.oy * k;
-  ctx.drawImage(img, f.x, f.y, f.w, f.h, dx, dy, w, h);
-  if (o.white) {
-    ctx.globalAlpha *= o.white;
-    const wp = whitePage(f.p); if (wp) ctx.drawImage(wp, f.x, f.y, f.w, f.h, dx, dy, w, h);
+  const sx = (o.sx || 1) * (o.flip ? -1 : 1), sy = o.sy || 1;
+  const plain = !o.rot && sx === 1 && sy === 1;
+  let a0;
+  if (plain) { if (o.alpha !== undefined) { a0 = ctx.globalAlpha; ctx.globalAlpha = a0 * o.alpha; } ctx.translate(x, y); }
+  else {
+    ctx.save(); ctx.translate(x, y);
+    if (o.rot) ctx.rotate(o.rot);
+    if (sx !== 1 || sy !== 1) ctx.scale(sx, sy);
+    if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
   }
-  ctx.restore();
+  if (c && (o.dark || DARK_ICONS)) ctx.drawImage(frameCanvas(key, i, f, ph, 'd') || c, dx, dy, w, h);
+  else if (c) ctx.drawImage(c, dx, dy, w, h);
+  else ctx.drawImage(ATLAS.pages[f.p], f.x, f.y, f.w, f.h, dx, dy, w, h);
+  if (o.white) {
+    const wc = c ? frameCanvas(key, i, f, ph, true) : null;
+    if (!c) { const wp = whitePage(f.p); if (wp) { const ga = ctx.globalAlpha; ctx.globalAlpha = ga * o.white; ctx.drawImage(wp, f.x, f.y, f.w, f.h, dx, dy, w, h); ctx.globalAlpha = ga; } }
+    if (wc) { const ga = ctx.globalAlpha; ctx.globalAlpha = ga * o.white; ctx.drawImage(wc, dx, dy, w, h); ctx.globalAlpha = ga; }
+  }
+  if (plain) { ctx.translate(-x, -y); if (a0 !== undefined) ctx.globalAlpha = a0; }
+  else ctx.restore();
 }
+let DARK_ICONS = false;   // рисовать иконки серыми силуэтами (закрытые карточки)
 // неподвижная иконка: запекается под свой размер, дальше копируется по пикселям
-function sprIcon(key, i, x, y, size) {
+function sprIcon(key, i, x, y, size, dark) {
   const f = frameOf(key, i);
   if (!f || !ATLAS.pages[f.p]) return;
   const k = size / f.H, w = f.w * k, h = f.h * k;
-  const c = baked('i:' + key + ':' + i + ':' + Math.round(size), w, h, g => { g.drawImage(ATLAS.pages[f.p], f.x, f.y, f.w, f.h, 0, 0, w, h); return true; });
+  dark = dark || DARK_ICONS;
+  const c = baked('i:' + key + ':' + i + ':' + Math.round(size) + (dark ? 'd' : ''), w, h, g => {
+    g.drawImage(ATLAS.pages[f.p], f.x, f.y, f.w, f.h, 0, 0, w, h);
+    if (dark) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(52,46,50,0.86)'; g.fillRect(0, 0, w, h); }
+    return true; });
   blit(c, x - w / 2 + f.ox * k, y - h / 2 + f.oy * k, w, h);
 }
 // размеры кадра в логических пикселях для заданной высоты
@@ -187,8 +266,46 @@ function sprSize(key, i, size) {
 // ---------- текст ----------
 const FONT_T = '"Lobster", "Georgia", serif';
 const FONT_N = '"Russo One", "Arial Black", sans-serif';
+// 06.12: надпись печётся в маленький холст (шрифт, обводка, заливка — один раз) и дальше копируется.
+// strokeText с толстой обводкой на каждый кадр (HUD, всплывающие очки) стоил 4–6 мс кадра.
+function textCanvas(str, size, color, o) {
+  const m = VIEW.scale * VIEW.dpr;
+  const ps = Math.max(4, Math.round(Math.exp(Math.round(Math.log(size * m) / LOG_Q) * LOG_Q)));
+  const lw = o.stroke === undefined ? Math.max(3, size * 0.16) : o.stroke;
+  const ck = 't|' + str + '|' + ps + '|' + color + '|' + (o.font || '') + '|' + (lw > 0 ? (lw / size).toFixed(3) + (o.strokeColor || '') : '0');
+  let c = scGet(ck);
+  if (c) return c;
+  const plw = lw * ps / size;
+  const font = ps + 'px ' + (o.font === 'n' ? FONT_N : FONT_T);
+  const mg = TXT_MEASURE; mg.font = font;
+  const tw = mg.measureText(str).width;
+  c = document.createElement('canvas');
+  c.width = Math.max(1, Math.ceil(tw + plw + 4)); c.height = Math.max(1, Math.ceil(ps * 1.45 + plw + 4));
+  const g = c.getContext('2d');
+  g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const cx = c.width / 2, cy = c.height / 2;
+  if (lw > 0) { g.lineJoin = 'round'; g.strokeStyle = o.strokeColor || '#2a1608'; g.lineWidth = plw; g.strokeText(str, cx, cy); }
+  g.fillStyle = color || '#fff6df'; g.fillText(str, cx, cy);
+  c._k = size / ps;          // логических пикселей на пиксель холста при заказанном размере
+  c._tw = tw;
+  scPut(ck, c);
+  return c;
+}
+const TXT_MEASURE = document.createElement('canvas').getContext('2d');
 function text(str, x, y, size, color, opts) {
   const o = opts || {};
+  if (str === '' || str === undefined || str === null) return;
+  str = '' + str;
+  if (!o.raw && !NOTC) {
+    const c = textCanvas(str, size, color, o);
+    const k = size / Math.max(4, Math.round(Math.exp(Math.round(Math.log(size * VIEW.scale * VIEW.dpr) / LOG_Q) * LOG_Q)));
+    const w = c.width * k, h = c.height * k, tw = c._tw * k;
+    const al = o.align || 'center';
+    const left = al === 'left' ? x - (w - tw) / 2 : al === 'right' ? x - tw - (w - tw) / 2 : x - w / 2;
+    if (o.alpha !== undefined) { const a = ctx.globalAlpha; ctx.globalAlpha = a * o.alpha; ctx.drawImage(c, left, y - h / 2, w, h); ctx.globalAlpha = a; }
+    else ctx.drawImage(c, left, y - h / 2, w, h);
+    return;
+  }
   ctx.save();
   ctx.font = (o.font === 'n' ? '' : '') + size + 'px ' + (o.font === 'n' ? FONT_N : FONT_T);
   ctx.textAlign = o.align || 'center';
@@ -205,17 +322,24 @@ function text(str, x, y, size, color, opts) {
   ctx.fillText(str, x, y);
   ctx.restore();
 }
+const WRAP = new Map();
 function wrapText(str, x, y, size, maxW, color, lineH, opts) {
-  ctx.save();
-  ctx.font = size + 'px ' + ((opts && opts.font === 'n') ? FONT_N : FONT_T);
-  const words = str.split(' ');
-  const lines = []; let cur = '';
-  for (const w of words) {
-    const t = cur ? cur + ' ' + w : w;
-    if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
+  str = '' + (str || '');
+  const wk = str + '|' + size + '|' + maxW + '|' + ((opts && opts.font) || '');
+  let lines = WRAP.get(wk);
+  if (!lines) {
+    const g = TXT_MEASURE;
+    g.font = size + 'px ' + ((opts && opts.font === 'n') ? FONT_N : FONT_T);
+    const words = str.split(' ');
+    lines = []; let cur = '';
+    for (const w of words) {
+      const t = cur ? cur + ' ' + w : w;
+      if (g.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
+    }
+    if (cur) lines.push(cur);
+    if (WRAP.size > 3000) WRAP.clear();
+    WRAP.set(wk, lines);
   }
-  if (cur) lines.push(cur);
-  ctx.restore();
   lines.forEach((l, i) => text(l, x, y + i * (lineH || size * 1.25), size, color, opts));
   return lines.length;
 }
@@ -232,7 +356,8 @@ const SAVE_DEF = () => ({
   pilot: 'tosha', plane: 'ryzhik', attack: 'a01', supers: [null, null, null],
   p2: { pilot: 'murka', plane: 'lastochka', attack: 'a02', supers: [null, null, null] },
   owned: { planes: [], pilots: [], attacks: [], supers: [] }, newItems: [],
-  diff: 3, adapt: 1.0, adaptOn: true, coop: 0, deaths: 0, wins: 0, mapY: null
+  diff: 3, adapt: 1.0, adaptOn: true, coop: 0, deaths: 0, wins: 0, mapY: null,
+  skill: 2.5, loseStreak: 0, winStreak: 0, skillLog: {}
 });
 const SAVE = (() => {
   const s = Object.assign(SAVE_DEF(), readSave(SAVE_KEY) || {});
@@ -247,6 +372,18 @@ const SAVE = (() => {
   }
   return s;
 })();
+ALL_OPEN = ALL_OPEN || !!SAVE.testOpen;
+if (SAVE.skill === undefined || SAVE.skill === null) SAVE.skill = Math.min(4, SAVE.diff || 3);
+if (!SAVE.skillLog) SAVE.skillLog = {};
+// невидимая сложность (06.12): дробный уровень 1…20, строка таблицы CONTENT.diff по нему плавно смешивается
+const DIFF0 = { lv: 0, name: 'Штиль', hp: 0.55, fire: 0.5, bspeed: 0.72, boss: 0.55, dens: 0.65, reward: 1 };   // ниже 1-го: для тех, кто только учится
+function diffAt(lv) {
+  if (lv < 1) { const a = DIFF0, b = CONTENT.diff[0], f = Math.max(0, lv), o = { lv: Math.round(lv * 10) / 10, name: a.name }; for (const k of ['hp', 'fire', 'bspeed', 'boss', 'dens', 'reward']) o[k] = a[k] + (b[k] - a[k]) * f; return o; }
+  const T = CONTENT.diff, x = Math.max(1, Math.min(T.length, lv)), i = Math.min(T.length - 2, Math.floor(x) - 1), f = x - 1 - i;
+  const a = T[i], b = T[i + 1], o = { lv: Math.round(x * 10) / 10, name: f < 0.5 ? a.name : b.name };
+  for (const k of ['hp', 'fire', 'bspeed', 'boss', 'dens', 'reward']) o[k] = a[k] + (b[k] - a[k]) * f;
+  return o;
+}
 function saveGame() {
   const s = JSON.stringify(SAVE);
   try { localStorage.setItem(SAVE_KEY, s); } catch (e) { }
@@ -425,10 +562,9 @@ function button(id, x, y, w, h, label, opts) {
   const kind = o.round ? 2 : (pressed ? 1 : 0);
   const f = frameOf('ui_parts', kind);
   if (f && ATLAS.pages[f.p]) {
-    ctx.save();
-    ctx.translate(x, y + (pressed ? 3 : 0));
-    ctx.drawImage(ATLAS.pages[f.p], f.x, f.y, f.w, f.h, -w / 2, -h / 2, w, h);
-    ctx.restore();
+    // запечённая кнопка нужного размера (растяжка из листа атласа каждый кадр стоила 18 мс на кадр боя)
+    const c = baked('btn' + kind + ':' + Math.round(w) + 'x' + Math.round(h), w, h, g => { g.drawImage(ATLAS.pages[f.p], f.x, f.y, f.w, f.h, 0, 0, w, h); return true; });
+    blit(c, x - w / 2, y - h / 2 + (pressed ? 3 : 0), w, h);
   } else {
     ctx.fillStyle = '#a0522d'; ctx.fillRect(x - w / 2, y - h / 2, w, h);
   }

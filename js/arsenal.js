@@ -66,7 +66,7 @@ const PERIOD = {
 const NINC = { fan: 1.3, stream: 0.4, twin: 0, spread: 1, homing: 0.67, wave: 0.5, boomerang: 0.34, chain: 0, mine: 0.34, ricochet: 0.67, pierce: 0.34, shotgun: 1.5, spiral: 0.34, burst: 0.67, rain: 0.5, split: 0.34, flame: 0.34, side: 0.67, orbit: 0.67 };
 
 function pdmg(p, A) {
-  return A.dmg * (1 + 0.18 * (p.power - 1)) * TUNE.playerDmg * (G.coop ? TUNE.coopDmg : 1) * (p.rage > 0 ? 1.15 : 1);
+  return A.dmg * (1 + 0.18 * (p.power - 1)) * TUNE.playerDmg * (G.coop ? TUNE.coopDmg : 1) * (p.rage > 0 ? 1.15 : 1) * (G.spotBuff ? 1.3 : 1);
 }
 function pushPB(p, o) {
   const b = Object.assign({ kind: 'shot', own: p, t: 0, vx: 0, vy: -1200, r: 13, size: 38, dmg: 1, pierce: 0 }, o);
@@ -311,6 +311,7 @@ function pbHits(b) {
   for (const e of G.enemies) {
     if (e.dead || e.y < -40) continue;
     if (multi && b.hitSet && b.hitSet.has(e)) continue;
+    if (e.hidden) continue;
     const rr = e.def.r + b.r;
     if (dist2(b.x, b.y, e.x, e.y) < rr * rr) {
       if (e.def.shield && !e.vuln && b.y > e.y && b.kind !== 'rain' && b.kind !== 'flame') {
@@ -540,7 +541,7 @@ const SUPER = {
 // эффект по имени; неизвестный — «кольцо»
 function startSuper(p, S) {
   const eff = SUPER[S.effect] ? S.effect : 'nova';
-  const k = [0, 1, 1.8, 3.2][S.tier] * (0.85 + 0.15 * (S.power || 1));
+  const k = S.k || [0, 1, 1.8, 3.2][S.tier];   // сила растёт с туром выдачи (gen_content.py rate_supers)
   const a = { p, S, k, t: 0, dur: S.dur || [0, 2, 3.5, 5][S.tier], st: {}, eff, dm: TUNE.playerDmg * (G.coop ? TUNE.coopDmg : 1) };
   G.sups.push(a);
   if (SUPER[eff].start) SUPER[eff].start(a);
@@ -574,7 +575,9 @@ function updateSupers(dt) {
 function drawSupers() { for (const a of G.sups) if (SUPER[a.eff].draw) SUPER[a.eff].draw(a); }
 function chargeSupers(p, dmg) {
   if (!p) return;
-  for (let s = 0; s < 3; s++) if (p.supers[s]) p.charge[s] = Math.min(1, p.charge[s] + dmg * TUNE.charge[s]);
+  // быстрее копится: у сильных суперов (S.chg) и у лучших самолётов (Pl.chg)
+  const pk = (p.Pl && p.Pl.chg) || 1;
+  for (let s = 0; s < 3; s++) { const S = p.supers[s]; if (S) p.charge[s] = Math.min(1, p.charge[s] + dmg * TUNE.charge[s] * (S.chg || 1) * pk); }
 }
 
 // ---------- помощь другу ----------
