@@ -385,7 +385,7 @@ cv.addEventListener('pointerdown', e => {
   INPUT.ptrs[e.pointerId] = { x: p.x, y: p.y, sx: p.x, sy: p.y, onUi, owner: null, t: performance.now() };
   if (INPUT.id === null) {
     INPUT.onUi = onUi;
-    INPUT.id = e.pointerId; INPUT.down = true; INPUT.x = INPUT.sx = p.x; INPUT.y = INPUT.sy = p.y; INPUT.moved = false;
+    INPUT.id = e.pointerId; INPUT.down = true; INPUT.x = INPUT.sx = p.x; INPUT.y = INPUT.sy = p.y; INPUT.moved = false; INPUT.stopTap = false;
   }
   try { cv.setPointerCapture(e.pointerId); } catch (err) { }
   e.preventDefault();

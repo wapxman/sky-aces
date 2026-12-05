@@ -448,7 +448,7 @@ function frame(now) {
   const hadTap = INPUT.taps.length > 0;
   INPUT.taps = [];
   // отпускание пальца без сдвига — «мягкий» тап по карточкам списков
-  const release = wasDown && !INPUT.down && !INPUT.moved && SCENE === sc0;
+  const release = wasDown && !INPUT.down && !INPUT.moved && !INPUT.stopTap && SCENE === sc0;
   wasDown = INPUT.down;
   const relId = release ? softHit({ x: INPUT.x, y: INPUT.y }) : null;
   try {

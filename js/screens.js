@@ -16,7 +16,7 @@ function scrollUpdate(d, max, key) {
   const vk = '_v' + key;
   if (INPUT.down && !INPUT.onUi) {
     if (d._lastY !== undefined && INPUT.moved) { const dy = INPUT.y - d._lastY; d[key] -= dy; d[vk] = dy * 0.7 + (d[vk] || 0) * 0.3; }
-    else d[vk] = 0;
+    else { if (Math.abs(d[vk] || 0) > 1.5) INPUT.stopTap = true; d[vk] = 0; } // палец остановил катящийся список — это не выбор
     d._lastY = INPUT.y;
   } else {
     d._lastY = undefined;
@@ -24,7 +24,7 @@ function scrollUpdate(d, max, key) {
     if (Math.abs(d[vk] || 0) > 0.4) { d[key] -= d[vk]; d[vk] *= 0.93; } else d[vk] = 0;
   }
   if (INPUT.wheel) { d[key] += INPUT.wheel * 0.8; INPUT.wheel = 0; }
-  d[key] = clamp(d[key], 0, Math.max(0, max));
+  const cl = clamp(d[key], 0, Math.max(0, max)); if (cl !== d[key]) d[vk] = 0; d[key] = cl;
   return d[key];
 }
 
